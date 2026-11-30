@@ -293,7 +293,7 @@ M = mgr
 M=(2)(9.81)(0.4)\approx7.85\text{ N·m}
 \]
 
-This is only the payload contribution. The mass of the arm and other components must also be considered.
+This is only the payload contribution about a **horizontal axis** when the payload is 0.4 m from that axis. It is not the static gravity torque about a level, vertical J1 yaw axis. For J1, evaluate rotational inertia and acceleration, friction, cable forces, and transmission losses; separately check bearing and structure loads from the arm's overhang. The mass and inertia of the arm and other components must also be considered.
 
 ### Output
 
