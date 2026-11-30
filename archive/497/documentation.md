@@ -34,7 +34,7 @@ This included reorganizing files and directories, removing obsolete or unnecessa
 
 Professor-facing and archival material was reorganized as well. The `For-Rosa` material was moved into the professor documentation area and subsequently normalized to the `for-professor-Das` directory naming convention. Class, proposal, planning, and archive documentation were also reorganized.
 
-Some large repository changes involved line-ending normalization rather than substantive modifications. This affected portions of the August 21 documentation and source changes, as well as existing notebooks, simulation files, and log files. I identified these changes so that repository history would not incorrectly suggest that large amounts of source material had been rewritten.
+Some large repository changes involved line-ending normalization rather than substantive modifications. This affected portions of earlier documentation and source files, as well as existing notebooks, simulation files, and log files. I identified these changes so that repository history would not incorrectly suggest that large amounts of source material had been rewritten.
 
 ## Teensy 4.1 and ESP32 Development
 
@@ -159,13 +159,13 @@ The current material strategy is to use different materials for different engine
 | PETG                      | Initial prototypes and functional validation                         |
 | PLA-CF                    | Stiffness-critical structural components                             |
 | PC                        | High-load, tough, creep-sensitive, and higher-temperature components |
-| PET-CF                    | Optional higher-performance structural material                      |
+| PET-CF                    | Calibrated material candidate for final arm geometry and structural parts |
 | TPU                       | Compliant components such as gripper pads and bumpers                |
 | Steel                     | Shafts and fasteners                                                 |
 | Commercial steel bearings | Important rotating joints                                            |
 | Steel BBs                 | Rolling elements for large custom printed bearings                   |
 
-The research showed that material selection must be based on the actual loading requirements of each component. PLA-CF is being considered primarily where stiffness and dimensional stability are important, while PC is being considered for components where toughness, strength, creep resistance, or temperature resistance are more important. PET-CF may be used selectively where its additional stiffness and strength justify the additional cost and printing considerations.
+The research showed that material selection must be based on the actual loading requirements of each component. PLA-CF is being considered primarily where stiffness and dimensional stability are important, while PC is being considered for components where toughness, strength, creep resistance, or temperature resistance are more important. I calibrated PET-CF print settings and added it as a candidate for the final arm geometry, considering its material properties and printing requirements when selecting components.
 
 I also researched annealing and determined that it should not automatically be applied to every PLA-CF component. Structural components such as long arm beams and large non-precision plates may benefit from annealing, while bearing seats, gears, motor mounts, pulley bores, shaft bores, and other precision interfaces should generally not be annealed unless they will subsequently be machined and requalified.
 
@@ -178,6 +178,16 @@ I printed a simple arbor press intended for installing heat-set threaded inserts
 This was a useful mechanical-development project because threaded inserts will allow printed components to use more reliable threaded connections than repeatedly threading directly into plastic. The arbor press provides a more controlled way to install the inserts consistently and reduces the risk of installing them at an angle or applying excessive force.
 
 This work also supports the broader structural-printing strategy by allowing printed parts to incorporate mechanical fastening methods appropriate for higher-load robotic assemblies.
+
+I also tested printed hole dimensions and fit for heat-set threaded inserts to establish suitable geometry for reliable installation. This helps ensure that insert locations in future arm components can be designed around the actual hardware rather than nominal dimensions alone.
+
+## NEMA 17 Motor Mounts
+
+I designed and printed brackets and mounts for NEMA 17 stepper motors. These parts provide practical experience with motor mounting patterns, clearances, and integrating printed structures with the robot's actuators.
+
+## Soldering Fume Extraction
+
+I built a fume-extraction setup for soldering using a sealed window insert and 3D-printed ducting to route fumes outside. This improves the soldering workspace and supports safer electronics prototyping.
 
 ## 3D Scanning and Turntable Development
 
@@ -205,7 +215,7 @@ In parallel with the direct project work, I continued studying robotics concepts
 
 This work has been helping establish the background needed to connect the individual parts of the project together. Rather than treating the mechanical, electrical, embedded, and software systems as separate tasks, the goal is to develop an understanding of how they interact as one robotic system.
 
-## Current Project Status (late Sept 2026)
+## Current Project Status
 
 The project has progressed from primarily planning and repository setup into active development of the embedded, mechanical, manufacturing, and testing infrastructure.
 
@@ -238,3 +248,19 @@ I documented the Arduino IDE setup and connection procedures for the supported d
 The documentation covers connecting the board to the computer, selecting the correct board and associated settings in Arduino IDE, opening the appropriate test sketch, uploading the firmware, and checking the output through the serial monitor. Board-specific differences were documented where necessary so that the process could be followed consistently across the supported hardware.
 
 This work provides an additional firmware-development and testing workflow outside the Docker-based environment. It also makes the board-testing procedures easier to reproduce and provides a practical reference for future development, initial hardware validation, and troubleshooting.
+
+## Development Environment and ROS 2 Software
+
+I continued refining the ROS 2 Humble development container and its setup documentation. Python development packages are installed in an isolated virtual environment with pinned versions, while the container provides the ROS, firmware, and development tools used by the project. ROS dependency initialization and updates are also handled explicitly during setup.
+
+I created and refined a setup-check script to check the ROS environment, workspace files, Python and PlatformIO tools, and optional hardware, serial, and graphics availability. Its full mode also runs workspace build and test checks.
+
+I reorganized `robot_control` so that `RobotNode` is a reusable library component with a separate executable. I added Google Test cases for ROS context initialization and the expected node name. The node currently provides a minimal software starting point by logging that it is running; hardware communication and motor control have not yet been implemented.
+
+## J1 Design Planning and Next Steps
+
+I prepared a focused design plan for J1 that prioritizes detailed CAD, first-pass engineering checks, and measuring the actual hardware. The other joints are scoped as a simplified architecture showing axes, interfaces, and component envelopes. Simulation is a lower priority and will only be considered if the core design work is complete.
+
+I also clarified the payload torque example in the 497 plan. The approximately 7.85 N·m gravity moment applies to a horizontal axis with a 2 kg payload 0.4 m away; it is not the static gravity torque about a level vertical J1 yaw axis. J1 design work must also consider rotational inertia and acceleration, friction, cable forces, transmission losses, and the loads on its bearings and supporting structure.
+
+Detailed J1 CAD, full-arm mechanical integration, and CAD-to-URDF or simulation remain future work. The immediate priority is to establish a mechanically credible J1 design and a lightweight six-joint architecture.

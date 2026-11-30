@@ -67,20 +67,28 @@ Build the physical robot and full mechanical structure.
 **Objective:**  
 Miscellaneous hardware, bearings, and sensors needed for the robot.
 
-**Total:** **~$84**
+**Estimated Total:** **~$148.26 + three bearing-pack prices to verify**
+
+Bearing quantities below are a prototyping inventory, not final joint assignments. The quoted pack prices come from the supplied comparison and should be rechecked before ordering; shipping and tax are excluded. These are sealed deep-groove radial bearings. Verify manufacturer static/dynamic load ratings, shaft and housing fits, speed, and bearing spacing before using any size in a loaded joint. The 6808 is the large-bore option, not automatically the highest-load option.
 
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
 | M4 Screw Kit | 1 | Have | [560PCS M4 Grade 12.9 Alloy Steel Screw Assortment, 6–30mm](https://www.amazon.com/Metric-Assortment-Screws-Socket-Washers/dp/B0FQNV11TB/) | ~$15 | Main mechanical fastener assortment for assembling the robot |
 | M4 Heat Set Inserts | 1 | Have | [Ktehloy 100Pcs M4x6x6mm Brass Heat Set Inserts](https://www.amazon.com/Ktehloy-Inserts-Printing-Components-M4xL6xD6/dp/B0D3VS3F76/) | ~$8 | Creates reusable M4 threaded mounting points in 3D-printed parts |
-| 608 2RS Ball Bearings | 1 | Have | [SHKI 20 Pcs 608 2RS Ball Bearings, 8×22×7mm](https://www.amazon.com/SHKI/dp/B09PKD8QZZ/) | ~$14 | Supports rotating shafts and printed pulley/gear assemblies |
-| 608 2RS Ball Bearings | 1 | **Buy Later** | [SHKI 12 Pcs 6001 Ball Bearings, 12×28×8mm](https://www.amazon.com/SHKI/dp/B0BRQRD5HR/) | ~$9 | Additional bearing supply for the robot |
-| M2–M5 Screw Assortment | 1 | **Buy Later** | [LuKaiSen 860Pcs M2 M3 M4 M5 12.9 Alloy Steel Hex Socket Head Cap Screw, Nut & Washer Kit](https://www.amazon.com/Assortment-M2-M3-M4-M5/dp/B0DBLCHK48/) | ~$22 | General-purpose metric fastener kit covering M2, M3, M4, and M5 in 8, 10, 16, and 20mm lengths; includes nuts, flat/lock washers, and Allen wrenches |
+| 608-2RS Ball Bearings | 1 pack (20) | Have | [SHKI 20 Pcs 608 2RS Ball Bearings, 8×22×7mm](https://www.amazon.com/SHKI/dp/B09PKD8QZZ/) | ~$14 | Already owned; compact 8 mm shaft bearing |
+| 698-2RS Ball Bearings | 1 pack (10; target 8) | Buy Later | 698-2RS, 8×19×6 mm | TBD | Compact 8 mm bore option |
+| 628-2RS Ball Bearings | 1 pack (10; target 8) | Buy Later | 628-2RS, 8×24×8 mm | TBD | Larger 8 mm bore option |
+| 6903-2RS Ball Bearings | 1 pack (10; target 4) | Buy Later | 6903-2RS, 17×30×7 mm | ~$13.19 | 17 mm bore; price shown is for a 10-pack |
+| 6003-2RS Ball Bearings | 1 pack (10; target 4) | Buy Later | 6003-2RS, 17×35×10 mm | ~$11.19 | 17 mm bore; price shown is for a 10-pack |
+| 6203-2RS Ball Bearings | 1 pack (10; target 4) | Buy Later | 6203-2RS, 17×40×12 mm | TBD | 17 mm bore; check price and load rating |
+| 6001-2RS Ball Bearings | 1 pack (10; target 4–6) | Buy Later | 6001-2RS, 12×28×8 mm | ~$9.99 | Price shown is for a 10-pack |
+| 6808-2RS Ball Bearings | 1 pack (10) | Buy Later | 6808-2RS, 40×52×7 mm | ~$16.89 | Large 40 mm bore for hollow-shaft concepts |
+| M2–M5 Screw Assortment | 1 | Have | [LuKaiSen 860Pcs M2 M3 M4 M5 12.9 Alloy Steel Hex Socket Head Cap Screw, Nut & Washer Kit](https://www.amazon.com/Assortment-M2-M3-M4-M5/dp/B0DBLCHK48/) | ~$22 | General-purpose metric fastener kit covering M2, M3, M4, and M5 in 8, 10, 16, and 20mm lengths; includes nuts, flat/lock washers, and Allen wrenches |
 | MPU-6050 IMU | 1 | Have | [HiLetgo 3pcs GY-521 MPU-6050 6-DOF Accelerometer/Gyroscope](https://www.amazon.com/HiLetgo-MPU-6050-Accelerometer-Gyroscope-Converter/dp/B00LP25V1A/) | ~$12 | Measures robot acceleration and angular velocity for motion/orientation feedback |
 | VL53L0X ToF Sensors | 1 | Have | [DWEII 4pcs VL53L0X Time-of-Flight Distance Sensors](https://www.amazon.com/DWEII-VL53L0X-Distance-Measurement-Breakout/dp/B09VB5KDV2/) | ~$10 | Short-range distance sensing and obstacle detection |
 | Thin Film Pressure Sensors | 1 | Have | [2Pcs RP-S40-ST Thin Film Pressure Sensors](https://www.amazon.com/RP-S40-ST-Pressure-Accuracy-Resistor-Intelligent/dp/B0DKJPNR2N/) | ~$16 | Detects contact/force at the robot's feet or mechanical interfaces |
 
-**Estimated Buy-Later Total:** **~$61**
+**Estimated Buy-Later Total:** **~$73.26 + three bearing-pack prices to verify**
 
 ---
 
@@ -122,7 +130,8 @@ Essential tools for building, wiring, testing, and troubleshooting the robot.
 |----|----:|
 | Cart 1 — Electronics / Brain | ~$364 |
 | Cart 2 — Mechanics / Structure | ~$153 |
-| **Total Project Cost** | **~$517** |
+| Cart 3 — Other / Bearings | ~$148.26 + three bearing-pack prices to verify |
+| **Listed Cart Subtotal** | **~$665.26 + three bearing-pack prices to verify** |
 
 ---
 
