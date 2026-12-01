@@ -37,7 +37,7 @@ git switch -c feature/my-feature
 cd /workspace/Robot
 git add .
 git commit -m "..."
-git push -u origin feature/my-feature
+git push -u origin dev
 ```
 
 ## Get an Existing GitHub Branch

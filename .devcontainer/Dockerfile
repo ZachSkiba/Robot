@@ -68,7 +68,16 @@ RUN groupadd --gid $USER_GID $USERNAME \
 # ------------------------------------------------------------
 RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi
 
+
 USER $USERNAME
+
+# ------------------------------------------------------------
+# 4. Install Codex CLI and Initialize rosdep
+# ------------------------------------------------------------
+RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+ENV PATH="/home/devuser/.local/bin:${PATH}"
+
 RUN rosdep update
 
 # ------------------------------------------------------------
