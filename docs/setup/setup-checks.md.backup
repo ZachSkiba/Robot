@@ -29,7 +29,7 @@ check_val() {
     local actual="$3"
 
     if [[ -z "$expected" ]]; then
-        echo "  ❌ FAIL: $label — expected value is empty"
+        echo "  ❌ FAIL: $label - expected value is empty"
         ((++FAIL))
     elif [[ "$actual" == *"$expected"* ]]; then
         echo "  ✅ PASS: $label → $actual"
@@ -49,7 +49,7 @@ check_set() {
         echo "  ✅ PASS: $label → $actual"
         ((++PASS))
     else
-        echo "  ❌ FAIL: $label — variable is unset or empty"
+        echo "  ❌ FAIL: $label - variable is unset or empty"
         ((++FAIL))
     fi
 }
@@ -62,7 +62,7 @@ check_optional() {
         echo "  ✅ PASS: $label"
         ((++PASS))
     else
-        echo "  ⚠️ WARN: $label — optional capability unavailable"
+        echo "  ⚠️ WARN: $label - optional capability unavailable"
         ((++WARN))
     fi
 }
@@ -187,7 +187,7 @@ if (
     echo "  ✅ PASS: colcon build succeeds"
     ((++PASS))
 else
-    echo "  ❌ FAIL: colcon build fails — inspect output above"
+    echo "  ❌ FAIL: colcon build fails - inspect output above"
     ((++FAIL))
 fi
 
@@ -200,7 +200,7 @@ if [[ -f "$WORKSPACE_ROOT/install/setup.bash" ]]; then
     check "robot_node executable registered" \
         "ros2 pkg executables robot_control | grep -qE '(^|[[:space:]])robot_node$'"
 else
-    echo "  ❌ FAIL: Cannot source workspace — setup.bash missing"
+    echo "  ❌ FAIL: Cannot source workspace - setup.bash missing"
     ((++FAIL))
 fi
 

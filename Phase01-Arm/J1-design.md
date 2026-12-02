@@ -1,4 +1,4 @@
-# J1 Mechanical Design Summary — Updated Design Direction
+# J1 Mechanical Design Summary - Updated Design Direction
 
 * **Course:** MMAE 497 – Special Topics
 * **Professor:** Ersin Das
@@ -90,7 +90,7 @@ Mounting the encoder directly on the J1 output shaft is the better choice when t
 * Mount the sensor PCB to the stationary bearing housing or base plate so it cannot rotate with the shaft.
 * Maintain concentricity and keep the magnet-to-sensor air gap within the manufacturer's specification.
 
-Use the **MT6701** as the preliminary choice if your breakout board exposes its I²C or SSI interface, which provides the 14-bit absolute angle output. Keep in mind that 14-bit resolution is not the same as 14-bit absolute accuracy—check the datasheet for angular nonlinearity and error limits.
+Use the **MT6701** as the preliminary choice if your breakout board exposes its I²C or SSI interface, which provides the 14-bit absolute angle output. Keep in mind that 14-bit resolution is not the same as 14-bit absolute accuracy-check the datasheet for angular nonlinearity and error limits.
 
 > **Important Distinction:** Output-shaft feedback does not replace a homing routine or travel limits. Pair the encoder with a dedicated home/limit switch or reference method, and include mechanical travel stops where appropriate.
 
@@ -161,11 +161,11 @@ I would not use one material for the entire robot. Different components have dif
 
 ### Material Breakdown
 
-* **Polycarbonate (PC)** — *Preferred for loaded structural parts*
+* **Polycarbonate (PC)** - *Preferred for loaded structural parts*
   * Good toughness and impact resistance.
   * Suitable for motor mounts, structural brackets, and pulley hubs.
   * Requires careful printing and dimensional control.
-* **PET-CF** — *Preferred for stiff structural components*
+* **PET-CF** - *Preferred for stiff structural components*
   * High stiffness and good dimensional stability.
   * Useful for bearing housings, brackets, and rigid structural components.
   * Can be more brittle than PC depending on formulation and print orientation.

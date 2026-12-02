@@ -1,4 +1,4 @@
-# J1 Mechanical Design — Complete Project Workflow
+# J1 Mechanical Design - Complete Project Workflow
 
 * **Course:** MMAE 497 – Special Topics
 * **Professor:** Ersin Das
@@ -10,7 +10,7 @@ The important distinction is that we can establish a preliminary J1 architecture
 
 ---
 
-## Phase 1 — Establish the Complete Robot's Design Requirements
+## Phase 1 - Establish the Complete Robot's Design Requirements
 
 **Objective:** Establish what the entire robotic arm must do before sizing J1.
 
@@ -61,7 +61,7 @@ We should not size a robot solely around static loads. Acceleration and decelera
 
 ---
 
-## Phase 2 — Calculate the Arm's Mechanical Requirements
+## Phase 2 - Calculate the Arm's Mechanical Requirements
 
 **Objective:** Determine the loads that the joints and motors must handle.
 
@@ -110,7 +110,7 @@ The actual torque calculation must account for the direction of gravity and join
 
 ---
 
-## Phase 3 — Determine the Motor and Transmission Requirements
+## Phase 3 - Determine the Motor and Transmission Requirements
 
 **Objective:** Establish whether the available motors can meet the calculated requirements.
 
@@ -159,7 +159,7 @@ At the end of this phase, we should have a defensible starting point for J1's re
 
 ---
 
-## Phase 4 — Develop the J1 Mechanical Design
+## Phase 4 - Develop the J1 Mechanical Design
 
 **Objective:** Convert the calculated mechanical requirements into an actual mechanical assembly.
 
@@ -236,7 +236,7 @@ Critical bearing interfaces and highly loaded connections should not rely on wea
 
 ---
 
-## Phase 5 — CAD Assembly and Mechanical Validation
+## Phase 5 - CAD Assembly and Mechanical Validation
 
 **Objective:** Verify that the assembly works geometrically and structurally.
 
@@ -286,7 +286,7 @@ Before releasing the design, document any remaining assumptions or limitations. 
 
 ---
 
-## Phase 6 — Finalize the MMAE 497 Design Report
+## Phase 6 - Finalize the MMAE 497 Design Report
 
 **Objective:** Present a concise engineering design report showing the design process and justification.
 

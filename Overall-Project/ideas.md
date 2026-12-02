@@ -1,4 +1,4 @@
-# Robot Project — Ideas
+# Robot Project - Ideas
 
 ## LiDAR
 

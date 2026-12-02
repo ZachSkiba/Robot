@@ -1,4 +1,4 @@
-# Arduino IDE — Quick Workflow for All Boards
+# Arduino IDE - Quick Workflow for All Boards
 
 ## 1. Standard Workflow
 
@@ -45,4 +45,4 @@ If uploading fails:
 4. Check that the required board package and drivers are installed.
 5. Follow any board-specific upload instructions.
 
-**Official reference:** [Arduino IDE — Upload a Sketch](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE)
+**Official reference:** [Arduino IDE - Upload a Sketch](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE)

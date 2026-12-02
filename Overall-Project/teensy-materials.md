@@ -121,9 +121,9 @@ Essential tools for building, wiring, testing, and troubleshooting the robot.
 
 | Phase | Estimated Cost |
 |----|----:|
-| Cart 1 — Electronics / Brain | ~$364 |
-| Cart 2 — Mechanics / Structure | ~$153 |
-| Cart 3 — Other / Bearings | ~$132.37 |
+| Cart 1 - Electronics / Brain | ~$364 |
+| Cart 2 - Mechanics / Structure | ~$153 |
+| Cart 3 - Other / Bearings | ~$132.37 |
 | **Total (Carts 1–3 only)** | **~$649.25** |
 
 **Combined total excluding Cart 4 and Cart 5:** **~$649.25**
