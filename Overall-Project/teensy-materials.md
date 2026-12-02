@@ -7,8 +7,6 @@
 **Objective:**  
 Master the code stack, single-motor control, differential sensing, and the PID loop.
 
-**Estimated Total:** **$363.88**
-
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
 | Brain | 1 |  [Teensy 4.1](https://www.amazon.com/PJRC-Teensy-4-1-with-Pins/dp/B08CTM3279/ref=sr_1_1?crid=2TJ2YHN5DTQ11&dib=eyJ2IjoiMSJ9.SbX6rnuR22BHW7UQV6IYcRfEldjXU-uzJLrZ64_j3J-T9MZOutc6v8JDNGdhQhbixMWC9uuihTdk0x4GHAkdJrCKzQgTRCbGnSkhqkwfX__L2AvpVX0HzoVyeQ3wgKHKSyP6f_M5tN8t4-ci4llKIBgajjeAoMhB2AjBJKyuZL-6rMI2lSqAcunHQz0eH_1Lc_7AhMqE62FOAUsCjbMIym_qPg-sWrkegYo7fx51pEc.uNGn1SRHn5yFKGrl9Ku0LcvE4UKk5NNWAd4lYQj8deI&dib_tag=se&keywords=teensy+4.1+with+pins&qid=1769753762&sprefix=teensy+4.1%2Caps%2C122&sr=8-1) | Teensy 4.1 with Pins | $48.99 | Main 600 MHz real-time controller |
@@ -39,12 +37,12 @@ Master the code stack, single-motor control, differential sensing, and the PID l
 | Electrolytic Capacitor Kit (ALLECIN Alternate) | 1 | - | [Electrolytic Capacitors 1000uf 50V](https://www.amazon.com/ALLECIN-Electrolytic-Capacitor-0-32x0-47in-Capacitors/dp/B0CMQB8F2B/ref=sr_1_1_sspa?crid=L8WLWBYVLAX5&dib=eyJ2IjoiMSJ9.ylS09CkL5h-DjfqseJuShOaSEeYghk1RKyAJko0NrJqnE_dt4we8hTraYKhrpUIq0hJz2ad2nOSkiFLN1QmkDlBTX2JU9KVTntCnCW8bXOWTTPuk1_SiU6xGQEcdyKToj2-h-OPo4HZmdbsW4cnXZZRRxDqi95uKFt0qxznScsGy_JZzpJioDNN7lpEb-I8y275COayObJCmIr8FhzRyObO2IKOSpYnM0sAatkdcbvs.bmAdEhpRmgpEiEkkpZhDHkfqKhgR0ePNfsrTjz1ZFjI) | $8.99 | Saftey and Filter |
 | TVS Diode (1.5KE24CA) | 20 | - | [20-Pieces 1.5KE24CA DO-201AD Bidirectional TVS Diodes](https://www.amazon.com/20-Pieces-1-5KE24CA-DO-201AD-Bidirectional/dp/B079KKJJ1Q/ref=sr_1_1?crid=1ZIBQYJZLDFXW&dib=eyJ2IjoiMSJ9.VIJ-ncluW9LstgmjesEjM6CfA9HKxfu-ycC04_E1spuof7t7m8AvsKsPtkGSaIS0URdjohScJHhufI0W-QDt6eD1PtOYrWOhfKwz13NMWwBiyVlNCKe11uAvMmfklocjhNKQThzyXUoXCBbLHDf4kjSkvFGR7r3Igfd8ZgBUOtFU1tbi8laKt5LPP0nunkxYAUAwcVU8HI3ZFlxbWzw2-MaDpDCYrMKyzyS-h93F3X4.8qHVSZAE3_spAJfgIae7ZtptNnF-k9xwU21vbQpuVI4) | $6.99 | TVS diodes, protects circuits from voltage spikes |
 
+**Section Total:** **$363.88**
+
 ## 🛒 Cart 2: The “Heavy Metal” Kit (Buy Later)
 
 **Objective:**  
 Build the physical robot and full mechanical structure.
-
-**Estimated Total:** **~$153**
 
 > **Note:** Gears are listed as filament + grease since they are 3D printed.
 
@@ -60,14 +58,14 @@ Build the physical robot and full mechanical structure.
 | USB-C Cable | 1 | [Amazon Basics 2-Pack USB-C to USB-A 2.0 Fast Charging Cable](https://www.amazon.com/Amazon-Basics-Charging-Transfer-Certified/dp/B085S9XQ2M/ref=sr_1_9?crid=ZI9RNKBH45BY&dib=eyJ2IjoiMSJ9.nxXijPTlz_qYgBLOo7hy-zPsdu_M74I_kynZOlUOUdfc6szpRZ1ydbbzHUsmK9VCHygi6Ms4u_inFLJGFzDbBk6j8aSvJygSWwxhnjA_7J12kwefPJUQCzHPZaWxX2Z_eRH9F17bcqeFpafouXCWPpYFE08PGmbcpAoEaQPxaSoRhmpuziAuDh0YsqqxE0cvB_pj_ednlOEBHhmfeobZZWfGsxLsxMlHCMx8O9yHP8U.EPkQ8noAK3r71WTnPKUAxlV2dfJ_UybR34lK6ATv2fE&dib_tag=se&keywords=usbc%2Bto%2Busb%2Bcable%2B480mbps&qid=1771872994&sprefix=usbc%2Bto%2Busb%2Bdata%2Bcable%2B480MBps%2Caps%2C267&sr=8-9&th=1) | Amazon Basics | $8.99 | Connect ESP32/Teensy to PC |
 | Buck Converter | 1 | [DC 12V/24V to 5V 5A Converter - Voltage Reducer Regulator](https://www.amazon.com/BINZET-Converter-Regulator-Regulated-Transformer/dp/B00J3MHTYG/ref=sr_1_1_sspa?crid=2W8OMZUHY060H&dib=eyJ2IjoiMSJ9.zpeh-CJUKhb3agcpTi4f0zhX1ypG16h35k24z-WOpBPCuT38vSRd78d-kls_BGWHzZFLnVmTSKaMX9pC9qS6qkXw6sNXLIgdlvxFKNiyW23zitwBzvm74sAJc_Ry02WFfvpSEvBB5644jwaVIeQwACbbTouaat261qGA5c8mXvyvHWLlrSSH_zKmR8NuL0P5yVORZ6pPu7iIl2Pezghp9TPVX-SIvreT7IAWKHOhMu4.Uq9cQ_5_IGB1tp684iFALVkqkWm_BVDWwOuh7dsC3bA&dib_tag=se&keywords=binzet%2Bdc%2B12v%2B24v%2Bto%2B5v%2B5a&qid=1772164730&sprefix=binzet%2Bdc%2B12v%2B24v%2Bto%2B5v%2B5a%2Caps%2C122&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1) | VOLRANTISE | 10 | Powers 5V logic boards |
 
+**Section Total:** **~$153**
+
 ---
 
 ### **🛒 Cart 3: “Other”**
 
 **Objective:**  
 Miscellaneous hardware, bearings, and sensors needed for the robot.
-
-**Estimated Total:** **~$132.37**
 
 The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING assortment is listed as one package; its other included sizes are not additional final bearing selections. Prices are from the supplied listings and may change; shipping and tax are excluded. These are sealed deep-groove radial bearings. Verify manufacturer static/dynamic load ratings, shaft and housing fits, speed, and bearing spacing before using any size in a loaded joint.
 
@@ -86,6 +84,8 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 
 **Estimated Buy-Later Total:** **~$35.37**
 
+**Section Total:** **~$132.37**
+
 ---
 
 ## 🛒 Cart 4: “Already Have”
@@ -99,7 +99,7 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 | Solderless Breadboard Kit | 1 | Have | [ELEGOO 4PC Solderless Breadboard Kit, 830 & 400 Tie Points](https://www.amazon.com/ELEGOO-Breadboard-Solderless-Breadboards-Electronics/dp/B0CXF1B6GB/) | ~$9 | Allows rapid prototyping and testing of robot electronics |
 | Universal Power Adapter | 1 | Have | [Wefomey Universal Variable 3–24V 3A 72W Power Supply](https://www.amazon.com/Universal-Adjustable-Variable-100V-240V-Converter/dp/B0DMSDX732/) | ~$14 | Provides adjustable DC power for testing electronics and components |
 
-**Estimated Total:** **~$59**
+**Section Total:** **~$59**
 
 ---
 
@@ -108,15 +108,12 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 **Objective:**  
 Essential tools for building, wiring, testing, and troubleshooting the robot.
 
-**Estimated Total:** **~$80**
-
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
 | Soldering Iron Kit | 1 | Have | [Plusivo 21-in-1 60W Digital Soldering Iron Kit](https://www.amazon.com/Soldering-Iron-Kit-Desoldering-Heatshrink/dp/B0D92PVDQH/) | ~$23 | Soldering, desoldering, and general electronics assembly |
 | Digital Multimeter | 1 | Have | [KAIWEETS 20,000-Count Auto-Ranging Digital Multimeter](https://www.amazon.com/KAIWEETS-Multimeter-Auto-Ranging-Capacitance-Temperature/dp/B0B7WFPB4T/) | ~$43 | Measures voltage, current, resistance, continuity, capacitance, and frequency |
-| Variable DC Power Supply | 1 | Have | [Wefomey Universal Variable 3–24V 3A 72W Power Supply](https://www.amazon.com/Universal-Adjustable-Variable-100V-240V-Converter/dp/B0DMSDX732/) | ~$14 | Adjustable bench power source for testing motors, sensors, and electronics |
 
-**Estimated Total:** **~$80**
+**Section Total:** **~$66**
 
 ---
 
@@ -127,7 +124,9 @@ Essential tools for building, wiring, testing, and troubleshooting the robot.
 | Cart 1 — Electronics / Brain | ~$364 |
 | Cart 2 — Mechanics / Structure | ~$153 |
 | Cart 3 — Other / Bearings | ~$132.37 |
-| **Listed Cart Subtotal** | **~$649.37** |
+| **Total (Carts 1–3 only)** | **~$649.25** |
+
+**Combined total excluding Cart 4 and Cart 5:** **~$649.25**
 
 ---
 
