@@ -112,7 +112,7 @@ Error Metrics Plot & Save
 - **Weekly availability:** 20 hours/week  
 - **Total duration:** 68 ÷ 20 ≈ 3.4 weeks  
 
-✅ Realistic estimate: **~3.5–4 weeks** at your combined pace.
+Realistic estimate: **~3.5–4 weeks** at your combined pace.
 
 ---
 

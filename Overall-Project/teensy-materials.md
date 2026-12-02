@@ -1,8 +1,8 @@
-# 🛒 Procurement Plan
+# Procurement Plan
 
 ---
 
-## 🛒 Cart 1: The “Mini-Project” Kit (Buy Now)
+## Cart 1: The “Mini-Project” Kit (Buy Now)
 
 **Objective:**  
 Master the code stack, single-motor control, differential sensing, and the PID loop.
@@ -39,7 +39,7 @@ Master the code stack, single-motor control, differential sensing, and the PID l
 
 **Section Total:** **$363.88**
 
-## 🛒 Cart 2: The “Heavy Metal” Kit (Buy Later)
+## Cart 2: The “Heavy Metal” Kit (Buy Later)
 
 **Objective:**  
 Build the physical robot and full mechanical structure.
@@ -62,7 +62,7 @@ Build the physical robot and full mechanical structure.
 
 ---
 
-### **🛒 Cart 3: “Other”**
+### **Cart 3: “Other”**
 
 **Objective:**  
 Miscellaneous hardware, bearings, and sensors needed for the robot.
@@ -88,7 +88,7 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 
 ---
 
-## 🛒 Cart 4: “Already Have”
+## Cart 4: “Already Have”
 
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
@@ -103,7 +103,7 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 
 ---
 
-## 🛠️ Cart 5: “Tools” (Have)
+## Cart 5: “Tools” (Have)
 
 **Objective:**  
 Essential tools for building, wiring, testing, and troubleshooting the robot.
@@ -117,7 +117,7 @@ Essential tools for building, wiring, testing, and troubleshooting the robot.
 
 ---
 
-## 💰 Grand Total
+## Grand Total
 
 | Phase | Estimated Cost |
 |----|----:|
@@ -130,7 +130,7 @@ Essential tools for building, wiring, testing, and troubleshooting the robot.
 
 ---
 
-## ⚠️ Critical Build Rules
+## Critical Build Rules
 
 - **Capacitor Rule**  
   Every **TMC2209** used on a breadboard **must** have a capacitor across **VM/GND**.  

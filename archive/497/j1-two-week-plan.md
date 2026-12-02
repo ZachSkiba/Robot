@@ -13,7 +13,7 @@ Simulation is deliberately out of scope unless the primary deliverables are comp
 ## Before starting: settle the inputs
 
 1. Confirm the course-required deliverables and review date with Professor Das.
-2. Confirm the working system targets from the 497 plan: 6 DOF, 2 kg payload, approximately 400 mm reach. Record any updated constraints.
+2. Confirm the working system targets from the 497 plan: 6 DOF, 2 kg payload, approximately 500 mm reach. Record any updated constraints.
 3. Use a belt-driven transmission as the current design assumption: the 497 plan and project change log support belts, but the older master blueprint still lists gear reductions. Record the selected J1 ratio and why; do not silently combine both architectures.
 4. Confirm the J1 axis orientation, required rotation range, base mounting surface, J2 mounting interface, and how cables will pass through or around the base. Decide whether continuous rotation is required before selecting a cable/slip-ring arrangement.
 5. Identify the actual J1 motor and its datasheet. The materials list shows NEMA 23 motors as a planned mechanical purchase, not a confirmed on-hand item. If the intended motor is unavailable, design around a clearly labeled envelope and do not invent dimensions.
@@ -59,13 +59,13 @@ The generic [Phase 1 materials checklist](../../Phase01-Arm/materials.md) still 
 
 ## J1 engineering checks
 
-- Distinguish the base's **vertical yaw axis** from shoulder/elbow axes. A stationary payload's gravity moment of `m g r = 2 × 9.81 × 0.4 ≈ 7.85 N·m` applies to a horizontal axis with the payload 0.4 m from it; it is **not** the static gravity torque about a level vertical J1 axis.
+- Distinguish the base's **vertical yaw axis** from shoulder/elbow axes. A stationary payload's gravity moment of `m g r = 2 × 9.81 × 0.5 ≈ 9.81 N·m` applies to a horizontal axis with the payload 0.5 m from it; it is **not** the static gravity torque about a level vertical J1 axis.
 - For J1, estimate required torque from rotating inertia and angular acceleration, friction, cable forces, and transmission losses. Also check the bearing/structure for the arm's overhung radial and overturning loads; motor torque alone does not size the support bearings.
 - Include the moving arm's mass and inertia, not only the 2 kg payload. State assumptions and keep preliminary estimates separate from verified component ratings.
 - For a belt, record pitch/profile, tooth count, center distance, wrap, ratio, belt width, tensioning method, and pulley shaft interfaces. Estimate belt tension difference from transmitted torque and pulley pitch radius, then check the belt manufacturer's rating.
 - Check motor torque at the intended speed against its torque-speed curve. Do not treat a stepper's holding torque or the 3.0 N·m catalog value as available torque at speed.
 - Verify bearing type and spacing, shaft support, base/J2 bolt patterns, fastener access, assembly order, cable route, rotation limits, and collision/clearance.
-- Use the 2 kg / 400 mm target as an arm-level requirement. Record whether it is static or dynamic and what payload pose/configuration is intended.
+- Use the 2 kg / 500 mm target as an arm-level requirement. Record whether it is static or dynamic and what payload pose/configuration is intended.
 
 ## Final review checklist
 

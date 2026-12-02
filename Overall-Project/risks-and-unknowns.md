@@ -1,4 +1,4 @@
-# ⚠️ Risks and Unknowns
+# Risks and Unknowns
 
 **Context:** Aligned to the Split-Brain architecture  
 **Purpose:** Captures the specific engineering gambles inherent in the architecture. These are not bugs; they are the constraints we have chosen to accept.
@@ -160,7 +160,7 @@ DS may optimize trajectories that work only on this exact robot configuration.
 
 ---
 
-## 🛡️ Risk Management Strategy
+## Risk Management Strategy
 
 **“Fail Fast, Fail Cheap”**
 

@@ -23,7 +23,7 @@ At the end of Phase 0, you should have:
 * Defined a **data schema** for telemetry, logging, and potential ML applications
 * Added plots and metrics to verify correctness and physical realism
 
-> ✅ This is **resume-worthy** and ensures Phase 1 proceeds smoothly.
+> This is **resume-worthy** and ensures Phase 1 proceeds smoothly.
 
 ---
 

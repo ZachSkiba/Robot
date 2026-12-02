@@ -36,12 +36,12 @@ Networking / ROS2 domains | Easy to isolate. | Works, but Windows firewall rules
 
 Summary Factor | Ubuntu Setup | Windows-Only Setup
 --- | --- | ---
-Ease of ROS2/Gazebo integration | ✅ Excellent | ⚠️ Partial / unstable
-MCU USB timing reliability | ✅ High | ⚠️ Moderate, can break high-speed loops
-MATLAB + Python workflow | ✅ Seamless | ⚠️ Requires tweaks
-Docker / Dev Container | ✅ Full isolation | ⚠️ WSL2-dependent, GPU tricky
-Simulation fidelity / performance | ✅ High | ⚠️ Slower, physics may differ
-Safety for hardware bring-up | ✅ Very safe | ⚠️ Less predictive, risk of wrong PID
+Ease of ROS2/Gazebo integration | Excellent | Partial / unstable
+MCU USB timing reliability | High | Moderate, can break high-speed loops
+MATLAB + Python workflow | Seamless | Requires tweaks
+Docker / Dev Container | Full isolation | WSL2-dependent, GPU tricky
+Simulation fidelity / performance | High | Slower, physics may differ
+Safety for hardware bring-up | Very safe | Less predictive, risk of wrong PID
 
 ## Verdict
 
@@ -161,7 +161,7 @@ No hardware needed yet - everything is software-only.
 - Reinstall Docker and VS Code extensions in native Ubuntu - container configs usually transfer with minor changes.  
 - Keep the Python venv or recreate it with the same versions to ensure consistency.
 
-✅ **Bottom Line**  
+**Bottom Line**  
 
 Start in a VM now - low-risk, fast start, both partners can code and simulate.  
 Switch to dual-boot when you want full Gazebo performance or to connect and control the actual arm.

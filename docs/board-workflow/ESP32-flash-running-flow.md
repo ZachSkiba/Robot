@@ -57,7 +57,7 @@
 // STEP 2 - BUILD THE CODE
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Run:
 //
@@ -80,7 +80,7 @@
 // STEP 3 - VERIFY USB ACCESS
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Check that the ESP32 serial adapter is visible:
 //
@@ -114,7 +114,7 @@
 // STEP 4 - FLASH THE NEW FIRMWARE
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Run:
 //
@@ -180,7 +180,7 @@
 // STEP 6 - VERIFY SERIAL OUTPUT
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 // The serial device may appear as:
 //
@@ -283,7 +283,7 @@
 // QUICK VERSION
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 //     Edit src/main.cpp
 //         ↓
@@ -299,7 +299,7 @@
 //         ↓
 //     ESP32 reboots and runs the selected firmware
 //
-// 🟩 SERIAL OUTPUT
+// SERIAL OUTPUT
 //
 //     Read the test summary and result markers.
 //     Verify PASS, FAIL, INFO, or PASS_WITH_SKIPS.

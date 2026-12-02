@@ -146,8 +146,8 @@
 
 | Area                   | Zach (DS) | Nicholas (MechE) |
 |------------------------|-----------|----------------|
-| Data pipeline           | ✅        | ➖             |
-| Learning models         | ✅        | ➖             |
-| Physical error analysis | ➖        | ✅             |
-| Safety & constraints    | ➖        | ✅             |
-| Evaluation              | ✅        | ✅             |
+| Data pipeline           | Yes | - |
+| Learning models         | Yes | - |
+| Physical error analysis | - | Yes |
+| Safety & constraints    | - | Yes |
+| Evaluation              | Yes | Yes |

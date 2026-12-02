@@ -17,6 +17,6 @@
 
 ## Not Needed Yet
 
-- ❌ Encoders (Phase 3)  
-- ❌ Vision  
-- ❌ RL  
+- Out of scope: Encoders (Phase 3)  
+- Out of scope: Vision  
+- Out of scope: RL  

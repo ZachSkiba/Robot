@@ -24,6 +24,6 @@
 
 ## Not Needed Yet
 
-- ❌ Mobile base  
-- ❌ Multi-arm coordination  
-- ❌ Full household autonomy  
+- Out of scope: Mobile base  
+- Out of scope: Multi-arm coordination  
+- Out of scope: Full household autonomy  

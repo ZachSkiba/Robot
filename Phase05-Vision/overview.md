@@ -148,9 +148,9 @@
 
 | Area                 | Zach (DS) | Nicholas (MechE) |
 |----------------------|-----------|----------------|
-| Vision algorithms     | ✅        | ➖             |
-| Calibration math      | ✅        | ➖             |
-| Mechanical mounting   | ➖        | ✅             |
-| Motion feasibility    | ➖        | ✅             |
-| System integration    | ✅        | ✅             |
-| Evaluation            | ✅        | ✅             |
+| Vision algorithms     | Yes | - |
+| Calibration math      | Yes | - |
+| Mechanical mounting   | - | Yes |
+| Motion feasibility    | - | Yes |
+| System integration    | Yes | Yes |
+| Evaluation            | Yes | Yes |

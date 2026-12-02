@@ -7,7 +7,7 @@ from mock_motor import MockMotor
 import inspect
 
 # ============================================================
-# 📂 PATH SETUP
+# PATH SETUP
 # ============================================================
 script_dir = os.path.dirname(os.path.abspath(__file__))
 BASE_LOG_DIR = os.path.normpath(os.path.join(script_dir, "..", "..", "logs"))
@@ -24,10 +24,10 @@ else:
 
 RUN_LOG_DIR = os.path.join(BASE_LOG_DIR, f"arm_run_3d_{next_run}")
 os.makedirs(RUN_LOG_DIR, exist_ok=True)
-print(f"\n📂 Logging 3D Digital Twin to: {RUN_LOG_DIR}\n")
+print(f"\nLogging 3D Digital Twin to: {RUN_LOG_DIR}\n")
 
 # ============================================================
-# ⚙️ HARDWARE CONFIG (HEAVY LIFT 3D PRINTED EDITION)
+# HARDWARE CONFIG (HEAVY LIFT 3D PRINTED EDITION)
 # ============================================================
 # Robot Geometry
 L_BASE = 10.0   # cm
@@ -39,7 +39,7 @@ MAX_REACH = L1 + L2 - 0.1
 HZ = 1000
 DT = 1.0 / HZ 
 
-# 🏗️ DYNAMICS CONSTFANTS (MASS & GRAVITY)
+# DYNAMICS CONSTFANTS (MASS & GRAVITY)
 G = 9.81  # m/s^2
 
 # Link 1 (Shoulder)
@@ -82,7 +82,7 @@ MATERIAL_STIFFNESS_K = 0.15
 BELT_STIFFNESS_NM_RAD = 800.0
 
 # ============================================================
-# 🧠 PHYSICS ENGINE (KINEMATICS + DYNAMICS)
+# PHYSICS ENGINE (KINEMATICS + DYNAMICS)
 # ============================================================
 def forward_kinematics(theta_base, theta_shoulder, theta_elbow):
     """Computes (x, y, z) from (base, shoulder, elbow) angles in radians."""
@@ -196,7 +196,7 @@ def calculate_gravity_torques(theta_shoulder, theta_elbow):
     return torque_shoulder, torque_elbow
 
 # ============================================================
-# 🎨 3D PATH DEFINITIONS
+# 3D PATH DEFINITIONS
 # ============================================================
 
 def path_360_spin(num_points=400):
@@ -356,7 +356,7 @@ def path_stress_test_max_reach(num_points=400):
     return np.concatenate([x_out, x_in]), np.concatenate([y_out, y_in]), np.concatenate([z_out, z_in])
 
 # ============================================================
-# 🔧 3D TRAJECTORY GENERATOR (Smooth Motion)
+# 3D TRAJECTORY GENERATOR (Smooth Motion)
 # ============================================================
 def generate_smooth_joint_trajectory_3d(path_x, path_y, path_z, cartesian_speed, dt):
     """
@@ -470,7 +470,7 @@ def enforce_constraints(x_arr, y_arr, z_arr):
     min_z = 0.5 
     mask_floor = z_arr < min_z
     if np.any(mask_floor):
-        print(f"⚠️  WARNING: {np.sum(mask_floor)} points were underground. Clamping to Z={min_z}.")
+        print(f"  WARNING: {np.sum(mask_floor)} points were underground. Clamping to Z={min_z}.")
         z_arr[mask_floor] = min_z
 
     # --- Reach Constraint ---
@@ -479,7 +479,7 @@ def enforce_constraints(x_arr, y_arr, z_arr):
     mask_reach = dist > MAX_REACH
     
     if np.any(mask_reach):
-        print(f"⚠️  WARNING: {np.sum(mask_reach)} points exceeded max reach. Clamping.")
+        print(f"  WARNING: {np.sum(mask_reach)} points exceeded max reach. Clamping.")
         scale = MAX_REACH / dist[mask_reach]
         x_arr[mask_reach] *= scale
         y_arr[mask_reach] *= scale
@@ -519,7 +519,7 @@ def apply_structural_deflection(real_x, real_y, real_z, torque_shoulder, torque_
     return real_x, real_y, real_z + sag_z
 
 # ============================================================
-# ▶️ SIMULATION RUNNER (DYNAMICS ENABLED)
+# SIMULATION RUNNER (DYNAMICS ENABLED)
 # ============================================================
 
 def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolution=200):
@@ -527,10 +527,10 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
     global last_base_angle_rad
     last_base_angle_rad = 0.0
 
-    print(f"🎨 3D Path: {path_function.__name__}")
+    print(f"3D Path: {path_function.__name__}")
     
     # ==========================================
-    # 🔧 MOTOR CONFIG
+    # MOTOR CONFIG
     # ==========================================
     # UPDATED: We now pass belt_stiffness to the motors
     motor_base = MockMotor("Base (Nema 23)", gear_ratio=5.0, max_torque_nm=2.8, belt_stiffness=BELT_STIFFNESS_NM_RAD)
@@ -549,7 +549,7 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
     #    We need to know the torque at home to know how much to aim up.
     home_angs_pure = inverse_kinematics(home_x, home_y, home_z)
     if home_angs_pure[0] is None:
-        print("❌ Home position unreachable!")
+        print("Home position unreachable!")
         return
     
     # Calculate Sag at Home
@@ -560,9 +560,9 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
     # This is the VITAL fix: We aim higher right from the start (Z + Sag)
     target_z_home = home_z + sag_home
     
-    print(f"🏠 Home Target: {home_z:.2f} cm")
-    print(f"📐 Compensating for {sag_home:.2f} cm of droop...")
-    print(f"🎯 Initializing Arm Angles for Z = {target_z_home:.2f} cm")
+    print(f"Home Target: {home_z:.2f} cm")
+    print(f"Compensating for {sag_home:.2f} cm of droop...")
+    print(f"Initializing Arm Angles for Z = {target_z_home:.2f} cm")
 
     # C. Get the Angles for this "Aiming High" position
     start_base, start_sh, start_el = inverse_kinematics(home_x, home_y, target_z_home)
@@ -608,9 +608,9 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
     full_x, full_y, full_z = enforce_constraints(full_x, full_y, full_z)
 
     # =========================================================
-    # 🆕 STEP 3.5: EXACT MODEL-BASED GRAVITY COMPENSATION
+    # STEP 3.5: EXACT MODEL-BASED GRAVITY COMPENSATION
     # =========================================================
-    print("⚖️  Calculating Exact Gravity Compensation...")
+    print("  Calculating Exact Gravity Compensation...")
     
     # full_z    = The "Perfect" line we want to draw visually.
     # command_z = The "Distorted" line we feed the motors to fight gravity.
@@ -638,9 +638,9 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
 
 
     # =========================================================
-    # 🆕 FIX: PRE-TENSION THE ARM (Eliminate Start Droop)
+    # FIX: PRE-TENSION THE ARM (Eliminate Start Droop)
     # =========================================================
-    print("💪 Pre-tensioning motors to compensated home...")
+    print("Pre-tensioning motors to compensated home...")
     start_base, start_sh, start_el = inverse_kinematics(full_x[0], full_y[0], command_z[0])
     
     if start_sh is not None:
@@ -654,7 +654,7 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
      j1_p, j1_v, 
      j2_p, j2_v) = generate_smooth_joint_trajectory_3d(full_x, full_y, command_z, cartesian_speed, DT)
     
-    print(f"⏱️  Duration: {times[-1]:.2f}s ({len(times)} steps)")
+    print(f"  Duration: {times[-1]:.2f}s ({len(times)} steps)")
     
     # 5. Execute Loop
     log_data = []
@@ -734,7 +734,7 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
         real_degs = [pos_base, pos_sh, pos_el]
         
         if motor_shoulder.failed or motor_elbow.failed:
-            print(f"💥 FAILURE at t={times[i]:.2f}s")
+            print(f"FAILURE at t={times[i]:.2f}s")
             break
             
         phys_rads = [np.radians(m.actual_pos) for m in motors]
@@ -778,7 +778,7 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
         
     filename = os.path.join(RUN_LOG_DIR, "arm_dynamics_log.csv")
     pd.DataFrame(log_data).to_csv(filename, index=False)
-    print(f"✅ Data saved to: {filename}")
+    print(f"Data saved to: {filename}")
     
     
     # Quick Stats
@@ -791,7 +791,7 @@ def run_digital_twin_simulation(path_function, cartesian_speed=15.0, path_resolu
         print(f"   Max Elbow Torque:    {max(torques_e):.2f} Nm (Limit: {motor_elbow.max_torque_output:.2f})")
 
 # ============================================================
-# 🚀 MAIN EXECUTION (Menu System)
+# MAIN EXECUTION (Menu System)
 # ============================================================
 if __name__ == "__main__":
     
@@ -819,7 +819,7 @@ if __name__ == "__main__":
 
     # 3. Display Menu
     print("\n" + "="*70)
-    print("🤖 3D ROBOT ARM SIMULATION (RESEARCH PHYSICS ENGINE)")
+    print("3D ROBOT ARM SIMULATION (RESEARCH PHYSICS ENGINE)")
     print("="*70)
     
     for i, (name, func) in enumerate(path_functions, 1):
@@ -839,6 +839,6 @@ if __name__ == "__main__":
                 run_digital_twin_simulation(sel_func, speed, res)
                 break
             else:
-                print("❌ Invalid number.")
+                print("Invalid number.")
         except ValueError:
-            print("❌ Enter a number.")
+            print("Enter a number.")

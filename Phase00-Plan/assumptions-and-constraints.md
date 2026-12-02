@@ -1,8 +1,8 @@
-# ⚙️ Phase 0 – Assumptions & Constraints
+# Phase 0 – Assumptions & Constraints
 
 ---
 
-## 1️⃣ Assumptions
+## 1. Assumptions
 
 ### General Architecture
 The "Split-Brain" Reality assumes a distributed control topology:
@@ -43,7 +43,7 @@ The "Split-Brain" Reality assumes a distributed control topology:
 
 ---
 
-## 2️⃣ Constraints
+## 2. Constraints
 
 ### Scope & Timebox
 - **Hardware-Free Zone:** Phase 0 is strictly Calculation, Simulation, and Protocol Definition. No soldering or machining.  
@@ -83,7 +83,7 @@ The "Split-Brain" Reality assumes a distributed control topology:
 
 ---
 
-## 3️⃣ Next Steps (Phase 0 Execution)
+## 3. Next Steps (Phase 0 Execution)
 1. Define the **DH Parameters table** for the 6 joints  
 2. Write the **Python Class Structure** (e.g., `RobotController`, `TrajectoryPlanner`, `SafetyMonitor`)  
 3. Simulate a `"Move J1 to 90°"` command and plot the **Trapezoidal Velocity Profile vs. Time**

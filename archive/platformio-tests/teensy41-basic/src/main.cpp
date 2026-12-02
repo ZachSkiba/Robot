@@ -266,7 +266,7 @@ void loop()
 // STEP 2 - BUILD THE CODE
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Run:
 //
@@ -285,7 +285,7 @@ void loop()
 // STEP 3 - COPY THE NEW HEX OUT OF DOCKER
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 // Find the Robot container:
 //
@@ -306,7 +306,7 @@ void loop()
 // STEP 4 - COPY THE HEX INTO WSL
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     wsl cp /mnt/c/Users/Nick/teensy-flash/firmware.hex ~/teensy-flash/firmware.hex
 //
@@ -332,7 +332,7 @@ void loop()
 // STEP 6 - ATTACH HALF KAY TO WSL
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     usbipd list
 //
@@ -350,7 +350,7 @@ void loop()
 // STEP 7 - FLASH THE NEW FIRMWARE
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 //     lsusb -d 16c0:0478
 //
@@ -375,7 +375,7 @@ void loop()
 //
 // After flashing, the Teensy reboots into your new program.
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     usbipd list
 //
@@ -394,7 +394,7 @@ void loop()
 //
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 // Check that the Teensy is available:
 //
@@ -418,7 +418,7 @@ void loop()
 //
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 // Run from WSL or the development environment:
 //
@@ -473,18 +473,18 @@ void loop()
 // QUICK VERSION
 // ============================================================
 //
-// 🟧 DEV CONTAINER
+// DEV CONTAINER
 //     Edit code
 //     → pio run
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //     docker cp ...
 //     → wsl cp ...
 //     → press PROGRAM button
 //     → usbipd list
 //     → usbipd attach --wsl --busid <bus-id>
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //     teensy_loader_cli ...
 //     → reattach if necessary
 //     → cd /workspace/Robot/archive/platformio-tests

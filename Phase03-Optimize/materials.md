@@ -20,6 +20,6 @@
 
 ## Not Needed Yet
 
-- ❌ Vision  
-- ❌ RL  
-- ❌ Force sensors  
+- Out of scope: Vision  
+- Out of scope: RL  
+- Out of scope: Force sensors  

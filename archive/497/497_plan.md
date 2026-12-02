@@ -10,7 +10,7 @@ The primary objective is to create a **parametric 6-DOF Inventor assembly**, com
 
 - 6 degrees of freedom
 - 2 kg end-effector payload
-- ~400 mm working radius
+- ~500 mm working radius
 - Actual purchased hardware used where practical
 - Parametric CAD suitable for future iteration
 - Belt-based transmission architecture
@@ -68,7 +68,7 @@ J2–J6 do **not** need to be fully fabrication-ready.
 
 ### Engineering Validation
 
-- 2 kg payload at ~400 mm
+- 2 kg payload at ~500 mm
 - Torque requirements
 - Motor capability
 - Transmission ratio
@@ -116,7 +116,7 @@ J2–J6 do **not** need to be fully fabrication-ready.
 - Confirm:
   - 6 DOF
   - 2 kg end-effector payload
-  - ~400 mm working radius
+  - ~500 mm working radius
   - Motor assignments
   - Encoder assignments
   - Transmission philosophy
@@ -180,7 +180,7 @@ Define:
 
 Check:
 
-- ~400 mm working radius
+- ~500 mm working radius
 - Basic workspace
 - Reach in important configurations
 - Obvious self-intersections
@@ -290,10 +290,10 @@ M = mgr
 \]
 
 \[
-M=(2)(9.81)(0.4)\approx7.85\text{ N·m}
+M=(2)(9.81)(0.5)\approx9.81\text{ N·m}
 \]
 
-This is only the payload contribution about a **horizontal axis** when the payload is 0.4 m from that axis. It is not the static gravity torque about a level, vertical J1 yaw axis. For J1, evaluate rotational inertia and acceleration, friction, cable forces, and transmission losses; separately check bearing and structure loads from the arm's overhang. The mass and inertia of the arm and other components must also be considered.
+This is only the payload contribution about a **horizontal axis** when the payload is 0.5 m from that axis. It is not the static gravity torque about a level, vertical J1 yaw axis. For J1, evaluate rotational inertia and acceleration, friction, cable forces, and transmission losses; separately check bearing and structure loads from the arm's overhang. The mass and inertia of the arm and other components must also be considered.
 
 ### Output
 

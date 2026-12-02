@@ -15,10 +15,10 @@ check() {
     local cmd="$2"
 
     if bash -o pipefail -c "$cmd" >/dev/null 2>&1; then
-        echo "  ✅ PASS: $label"
+        echo "  PASS: $label"
         ((++PASS))
     else
-        echo "  ❌ FAIL: $label"
+        echo "  FAIL: $label"
         ((++FAIL))
     fi
 }
@@ -29,13 +29,13 @@ check_val() {
     local actual="$3"
 
     if [[ -z "$expected" ]]; then
-        echo "  ❌ FAIL: $label - expected value is empty"
+        echo "  FAIL: $label - expected value is empty"
         ((++FAIL))
     elif [[ "$actual" == *"$expected"* ]]; then
-        echo "  ✅ PASS: $label → $actual"
+        echo "  PASS: $label → $actual"
         ((++PASS))
     else
-        echo "  ❌ FAIL: $label → got: '$actual' (expected substring: '$expected')"
+        echo "  FAIL: $label → got: '$actual' (expected substring: '$expected')"
         ((++FAIL))
     fi
 }
@@ -46,10 +46,10 @@ check_set() {
     local actual="${!var_name:-}"
 
     if [[ -n "$actual" ]]; then
-        echo "  ✅ PASS: $label → $actual"
+        echo "  PASS: $label → $actual"
         ((++PASS))
     else
-        echo "  ❌ FAIL: $label - variable is unset or empty"
+        echo "  FAIL: $label - variable is unset or empty"
         ((++FAIL))
     fi
 }
@@ -59,10 +59,10 @@ check_optional() {
     local cmd="$2"
 
     if bash -o pipefail -c "$cmd" >/dev/null 2>&1; then
-        echo "  ✅ PASS: $label"
+        echo "  PASS: $label"
         ((++PASS))
     else
-        echo "  ⚠️ WARN: $label - optional capability unavailable"
+        echo "  WARN: $label - optional capability unavailable"
         ((++WARN))
     fi
 }
@@ -85,8 +85,8 @@ echo ""
 echo "[ ROS 2 ]"
 check_val "ROS_DISTRO = humble"        "humble"              "$ROS_DISTRO"
 check_val "RMW = CycloneDDS"           "rmw_cyclonedds_cpp"  "$RMW_IMPLEMENTATION"
-echo "  ℹ️ ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-NOT SET}"
-echo "  ℹ️ ROS_NAMESPACE=${ROS_NAMESPACE:-NOT SET}"
+echo "  Info: ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-NOT SET}"
+echo "  Info: ROS_NAMESPACE=${ROS_NAMESPACE:-NOT SET}"
 check     "ROS 2 sourced (ros2 cli)"   "ros2 --help"
 check     "ros2_control installed"     "ros2 pkg list | grep -q ros2_control"
 check     "ros2_controllers installed" "ros2 pkg list | grep -q ros2_controllers"
@@ -184,10 +184,10 @@ if (
     source /opt/ros/humble/setup.bash &&
     colcon build --symlink-install
 ); then
-    echo "  ✅ PASS: colcon build succeeds"
+    echo "  PASS: colcon build succeeds"
     ((++PASS))
 else
-    echo "  ❌ FAIL: colcon build fails - inspect output above"
+    echo "  FAIL: colcon build fails - inspect output above"
     ((++FAIL))
 fi
 
@@ -200,7 +200,7 @@ if [[ -f "$WORKSPACE_ROOT/install/setup.bash" ]]; then
     check "robot_node executable registered" \
         "ros2 pkg executables robot_control | grep -qE '(^|[[:space:]])robot_node$'"
 else
-    echo "  ❌ FAIL: Cannot source workspace - setup.bash missing"
+    echo "  FAIL: Cannot source workspace - setup.bash missing"
     ((++FAIL))
 fi
 
@@ -398,10 +398,10 @@ check_optional "System NumPy installed" \
     "python3 -c 'import numpy; assert \"/usr/lib/python3/dist-packages/\" in numpy.__file__'"
 
 if [[ -n "${VIRTUAL_ENV:-}" ]]; then
-    echo "  ⚠️ WARN: Virtual environment active: $VIRTUAL_ENV"
+    echo "  WARN: Virtual environment active: $VIRTUAL_ENV"
     ((++WARN))
 else
-    echo "  ✅ PASS: No virtual environment active"
+    echo "  PASS: No virtual environment active"
     ((++PASS))
 fi
 
@@ -420,9 +420,9 @@ echo "  SKIPPED: $SKIP"
 echo "════════════════════════════════════════"
 
 if (( FAIL == 0 )); then
-    echo "  🟢 All mandatory checks passed."
+    echo "  All mandatory checks passed."
 else
-    echo "  🔴 $FAIL mandatory check(s) failed."
+    echo "  $FAIL mandatory check(s) failed."
 fi
 
 echo ""

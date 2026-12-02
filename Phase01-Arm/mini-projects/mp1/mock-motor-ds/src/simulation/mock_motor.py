@@ -4,7 +4,7 @@ import os
 import re
 
 # ============================================================
-# ⚙️ MOTOR SPECS (Global Constants - Safe to Import)
+# MOTOR SPECS (Global Constants - Safe to Import)
 # ============================================================
 
 # Step / Resolution
@@ -21,7 +21,7 @@ ENCODER_RES = 0.088
 ENCODER_NOISE = 0.05
 
 # ============================================================
-# 🔧 MOTOR MODEL (CLASS - Now with FRICTION)
+# MOTOR MODEL (CLASS - Now with FRICTION)
 # ============================================================
 
 class MockMotor:
@@ -139,7 +139,7 @@ class MockMotor:
         if abs(total_required_torque) > self.max_torque_output:
             self.failed = True
             self.fail_reason = (f"Over Torque: {total_required_torque:.2f} Nm > {self.max_torque_output:.2f} Nm")
-            print(f"🔥 {self.name} STALLED: {self.fail_reason}")
+            print(f"{self.name} STALLED: {self.fail_reason}")
             return self.actual_pos
 
         # ==========================================
@@ -162,7 +162,7 @@ class MockMotor:
         return self.actual_pos
 
 # ============================================================
-# ▶️ TRAPEZOIDAL PROFILE GENERATOR (Unchanged)
+# TRAPEZOIDAL PROFILE GENERATOR (Unchanged)
 # ============================================================
 
 def generate_trapezoidal_profile(target_pos, commanded_speed, dt):
@@ -203,11 +203,11 @@ def generate_trapezoidal_profile(target_pos, commanded_speed, dt):
 
 
 # ============================================================
-# 🚀 EXECUTION BLOCK (Standalone Test Runner)
+# EXECUTION BLOCK (Standalone Test Runner)
 # ============================================================
 if __name__ == "__main__":
     
-    # --- 📂 PATH SETUP ---
+    # --- PATH SETUP ---
     script_dir = os.path.dirname(os.path.abspath(__file__))
     BASE_LOG_DIR = os.path.normpath(os.path.join(script_dir, "..", "..", "logs"))
 
@@ -226,7 +226,7 @@ if __name__ == "__main__":
 
     RUN_LOG_DIR = os.path.join(BASE_LOG_DIR, f"run{next_run}")
     os.makedirs(RUN_LOG_DIR, exist_ok=True)
-    print(f"\n📂 Logging Single-Motor simulation to: {RUN_LOG_DIR}\n")
+    print(f"\nLogging Single-Motor simulation to: {RUN_LOG_DIR}\n")
 
     def get_next_filename():
         files = os.listdir(RUN_LOG_DIR)
@@ -278,7 +278,7 @@ if __name__ == "__main__":
 
             filename = get_next_filename()
             pd.DataFrame(data_log).to_csv(filename, index=False)
-            print(f"✅ Data saved to: {filename}, time-to-target={time_points[len(time_points)-hold_steps-1]:.3f} s")
+            print(f"Data saved to: {filename}, time-to-target={time_points[len(time_points)-hold_steps-1]:.3f} s")
 
     # Actually Run it
     run_simulation()

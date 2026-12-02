@@ -121,9 +121,9 @@
 
 | Area                   | Zach (DS) | Nicholas (MechE) |
 |------------------------|-----------|----------------|
-| Monitoring & logging    | ✅        | ➖             |
-| Reliability analysis    | ✅        | ➖             |
-| Mechanical durability   | ➖        | ✅             |
-| Safety design           | ➖        | ✅             |
-| System polish           | ✅        | ✅             |
-| Presentation            | ✅        | ✅             |
+| Monitoring & logging    | Yes | - |
+| Reliability analysis    | Yes | - |
+| Mechanical durability   | - | Yes |
+| Safety design           | - | Yes |
+| System polish           | Yes | Yes |
+| Presentation            | Yes | Yes |

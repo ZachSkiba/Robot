@@ -1,4 +1,4 @@
-# 🔹 6-DOF Robotic Arm - Project Overview
+# 6-DOF Robotic Arm - Project Overview
 
 This project is a **research-grade, 6-DOF robotic arm** designed for safe, repeatable motion experiments, targeting high repeatability and precision. It combines modular mechanical design, robust electronics, and a split-brain control architecture, supporting both autonomous and teleoperated operation. The platform serves as a testbed for trajectory optimization, control experiments, and data-driven analysis.
 

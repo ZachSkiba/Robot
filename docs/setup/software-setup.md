@@ -434,9 +434,9 @@ Thumbs.db
 On GitHub: **Settings → Branches → Add branch protection rule**
 
 - Branch pattern: `main`
-- ✅ Require a pull request before merging
-- ✅ Require at least 1 approval
-- ✅ Require status checks to pass before merging
+- Require a pull request before merging
+- Require at least 1 approval
+- Require status checks to pass before merging
 
 ### 13.4 Dependency Protocol
 
@@ -665,20 +665,20 @@ Teensy 4.1
 
 | Feature | Status |
 |---|:---:|
-| Gazebo Fortress (Ignition) | ✅ |
-| ROS 2 Humble + MoveIt2 | ✅ |
-| ros2_control + Hardware Interface | ✅ |
-| Foxglove 3D Telemetry | ✅ |
-| GPU-accelerated simulation | ✅ |
-| Stable USB + Teensy integration | ✅ |
-| CycloneDDS WSL2 stability | ✅ |
-| Persistent build cache (ccache) | ✅ |
-| GitHub + Git LFS | ✅ |
-| VS Code Dev Container | ✅ |
-| TF / Kinematics consistency | ✅ |
-| Python + C++ formatting (black) | ✅ |
-| ROS_DOMAIN_ID isolation | ✅ |
-| Branch protection on main | ✅ |
-| Dockerfile dependency protocol | ✅ |
-| VS Code Live Share pair programming | ✅ |
-| Sim-to-Real hardware abstraction | ✅ |
+| Gazebo Fortress (Ignition) | Yes |
+| ROS 2 Humble + MoveIt2 | Yes |
+| ros2_control + Hardware Interface | Yes |
+| Foxglove 3D Telemetry | Yes |
+| GPU-accelerated simulation | Yes |
+| Stable USB + Teensy integration | Yes |
+| CycloneDDS WSL2 stability | Yes |
+| Persistent build cache (ccache) | Yes |
+| GitHub + Git LFS | Yes |
+| VS Code Dev Container | Yes |
+| TF / Kinematics consistency | Yes |
+| Python + C++ formatting (black) | Yes |
+| ROS_DOMAIN_ID isolation | Yes |
+| Branch protection on main | Yes |
+| Dockerfile dependency protocol | Yes |
+| VS Code Live Share pair programming | Yes |
+| Sim-to-Real hardware abstraction | Yes |

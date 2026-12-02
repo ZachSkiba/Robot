@@ -1,11 +1,11 @@
-# 🤖 6-DOF Robotic Arm - Phase 0 Planning & Goals
+# 6-DOF Robotic Arm - Phase 0 Planning & Goals
 
 **Project Phase 0: Planning, Simulation, and Pre-Hardware Validation**  
 *Research-grade, safety-conscious, and resume-worthy.*
 
 ---
 
-## 1️⃣ Primary Goal
+## 1. Primary Goal
 
 - Fully define and validate a **3-DOF stepper motor robotic arm** in simulation before any hardware assembly.  
 - Ensure **kinematics, trajectories, motor constraints, and data logging structures** are accurate, realistic, and measurable.  
@@ -13,7 +13,7 @@
 
 ---
 
-## 2️⃣ Specific Goals
+## 2. Specific Goals
 
 ### Mechanical & Design
 - Define **link lengths, joint limits, and torque requirements** for J1–J3.  
@@ -62,7 +62,7 @@
 
 ---
 
-## 3️⃣ Secondary Goals
+## 3. Secondary Goals
 - Identify **risks and constraints** related to stepper motor control.  
 - Validate **all design choices before hardware commitment**.  
 - Ensure **mechanical engineer and data scientist collaboration** on simulation, analysis, and design decisions.  
@@ -70,24 +70,24 @@
 
 ---
 
-## 4️⃣ Notes & Phase 0 Scope
+## 4. Notes & Phase 0 Scope
 - Strictly for **planning and simulation**, separate from skill unlock mini-projects.  
 - Completion enables **Phase 1 hardware execution** to proceed with confidence.  
 - Focused on **3-DOF (J1–J3) arm subset**, leaving wrist and gripper for later phases.  
 
 ---
 
-## 5️⃣ Alignment With Overall 6-DOF Blueprint
+## 5. Alignment With Overall 6-DOF Blueprint
 
 | Feature / Task | Phase 0 Focus | Later Phases |
 |----------------|---------------|--------------|
-| Kinematics | ✅ FK & IK derivation, Python implementation | Phase 1–2: Extend to 6 DOF |
-| Stepper Motor Specs | ✅ Torque, microstepping, speed | Phase 1: Hardware validation |
-| Trajectory Planning | ✅ Simulation only | Phase 2–5: PID + S-Curve + optimization |
-| Safety Constraints | ✅ Motion limits in sim | Phase 1: Hardware watchdog & E-Stop |
-| Data Logging | ✅ Schema design & simulation logs | Phase 3–5: Real sensor integration & benchmarking |
-| Teleoperation | ❌ Not Phase 0 | Phase 3–4: PS5 / manual control |
-| Calibration & PID | ❌ Not Phase 0 | Phase 2–5: Joint tuning & trajectory verification |
+| Kinematics | FK & IK derivation, Python implementation | Phase 1–2: Extend to 6 DOF |
+| Stepper Motor Specs | Torque, microstepping, speed | Phase 1: Hardware validation |
+| Trajectory Planning | Simulation only | Phase 2–5: PID + S-Curve + optimization |
+| Safety Constraints | Motion limits in sim | Phase 1: Hardware watchdog & E-Stop |
+| Data Logging | Schema design & simulation logs | Phase 3–5: Real sensor integration & benchmarking |
+| Teleoperation | Not Phase 0 | Phase 3–4: PS5 / manual control |
+| Calibration & PID | Not Phase 0 | Phase 2–5: Joint tuning & trajectory verification |
 
 ---
 

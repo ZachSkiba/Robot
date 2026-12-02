@@ -20,11 +20,11 @@ It is **test ammunition** for Mini-Project 3.
 
 | Old C Requirement | MP3 Status |
 |------------------|------------|
-| FK correctness | ✅ prerequisite |
-| IK correctness | ✅ prerequisite |
-| Visualization | ✅ already exceeded |
-| Smooth trajectories | ⚠️ insufficient |
-| “Looks right” | ❌ irrelevant |
+| FK correctness | Met prerequisite |
+| IK correctness | Met prerequisite |
+| Visualization | already exceeded |
+| Smooth trajectories | insufficient |
+| “Looks right” | irrelevant |
 
 These provide **inputs**, not **judgment**.
 

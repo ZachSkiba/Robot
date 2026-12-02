@@ -1,10 +1,10 @@
-# 🤖 6-DOF Robotic Arm - Final Master Blueprint
+# 6-DOF Robotic Arm - Final Master Blueprint
 
 Split-Brain, Hard Real-Time, Safety-Critical
 
 ---
 
-## 1️⃣ Robot Specifications (Comprehensive)
+## 1. Robot Specifications (Comprehensive)
 
 | Parameter | Value / Design |
 |-----------|----------------|
@@ -20,7 +20,7 @@ Split-Brain, Hard Real-Time, Safety-Critical
 
 ---
 
-## 2️⃣ Mechanical Layout (Verified Stack)
+## 2. Mechanical Layout (Verified Stack)
 
 **Note:** The Elbow (Joint 3) is the critical load point.
 
@@ -35,7 +35,7 @@ Split-Brain, Hard Real-Time, Safety-Critical
 
 ---
 
-## 3️⃣ Electronics & Control (The “Hardened” Stack)
+## 3. Electronics & Control (The “Hardened” Stack)
 
 **Changes:** Added power-dominant E-Stop authority, autonomous motion disable, and watchdog-safe shutdown.
 
@@ -53,11 +53,11 @@ Split-Brain, Hard Real-Time, Safety-Critical
 
 ---
 
-## 4️⃣ The “Strategic” Software Pipeline
+## 4. The “Strategic” Software Pipeline
 
 This defines the path from “Moving” → “Research Grade.”
 
-### 🧠 1. Motion Strategy (Teensy 4.1)
+### 1. Motion Strategy (Teensy 4.1)
 
 **Phase 1 (MVP): Trapezoidal Ramps**  
 - Library: TeensyStep or AccelStepper (used only as trajectory planners)  
@@ -86,7 +86,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-### 👁️ 2. Sensor Strategy (Encoders)
+### 2. Sensor Strategy (Encoders)
 
 **Hardware:** All 6 "Star" I2C topology or, better yet, use encoders with SPI (like the AS5048A or AS5047P) wired using differential I²C (PCA9615/LTC4311)
 
@@ -120,7 +120,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-### 🐍 3. Python Strategy (The Planner)
+### 3. Python Strategy (The Planner)
 
 - Protocol: Streams time-parameterized motion segments  
 - Packet Format: `<SegID=102, J1_Vel=50, J2_Vel=20, Duration=50ms>`  
@@ -149,7 +149,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-### 🎮 PS5 Controller Integration
+### PS5 Controller Integration
 
 **Phase:** 3–4  
 
@@ -174,7 +174,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-## 5️⃣ Wiring Guide (The “Noise-Proof” Standard)
+## 5. Wiring Guide (The “Noise-Proof” Standard)
 
 **Failure to follow this results in phantom steps and jitter.**
 
@@ -197,7 +197,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-## 6️⃣ Build Phases
+## 6. Build Phases
 
 **Phase 1: Dry Run (Electrical Validation)**  
 - Wire Teensy, level shifters, and one driver  
@@ -208,8 +208,8 @@ This defines the path from “Moving” → “Research Grade.”
 - Flash Teensy with buffered motion engine + watchdog  
 - Send motion commands from Python  
 - Kill Python abruptly  
-- ✅ Success: Motion completes or decelerates safely, drivers disable  
-- 🚫 Do not connect motors until this works  
+- Success: Motion completes or decelerates safely, drivers disable  
+- Do not connect motors until this works  
 
 **Phase 3: Tractor (Base Assembly)**  
 - Connect J1/J2 (DM556T)  
@@ -232,7 +232,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ---
 
-### 🔹 Wi-Fi / Antenna Notes
+### Wi-Fi / Antenna Notes
 
 - Custom antennas improve signal stability, throughput, and effective latency.  
 - High-gain RP-SMA recommended for lab telemetry 100–500 Hz.  
@@ -244,16 +244,16 @@ This defines the path from “Moving” → “Research Grade.”
 
 | Feature | Included | Phase |
 |---------|----------|-------|
-| PID Control | ✅ | 2–3 |
-| System Identification | ✅ | 4–5 |
-| Optimal Control | ✅ | late 5 |
-| Calibration Pipeline | ⭐ | 3–4 |
-| Constraint-Aware Motion | ⭐ | 4–5 |
-| Data Infrastructure | ⭐ | 3–5 |
-| Benchmarking Suite | ⭐ | 5 |
-| Model Validation | ⭐ | 5 |
-| Teleoperation (PS5) | ✅ | 3–4 |
-| LiDAR (optional) | ✅ | 4–5 |
+| PID Control | Yes | 2–3 |
+| System Identification | Yes | 4–5 |
+| Optimal Control | Yes | late 5 |
+| Calibration Pipeline | Priority | 3–4 |
+| Constraint-Aware Motion | Priority | 4–5 |
+| Data Infrastructure | Priority | 3–5 |
+| Benchmarking Suite | Priority | 5 |
+| Model Validation | Priority | 5 |
+| Teleoperation (PS5) | Yes | 3–4 |
+| LiDAR (optional) | Yes | 4–5 |
 
 **Later on:**  
 - Reinforcement learning  

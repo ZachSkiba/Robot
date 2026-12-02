@@ -141,9 +141,9 @@
 
 | Area                 | Zach (DS) | Nicholas (MechE) |
 |----------------------|-----------|----------------|
-| RL algorithms         | ✅        | ➖             |
-| Simulator             | ✅        | ➖             |
-| Reward design         | ✅        | ✅             |
-| Safety constraints    | ➖        | ✅             |
-| Real-world deployment | ➖        | ✅             |
-| Evaluation            | ✅        | ✅             |
+| RL algorithms         | Yes | - |
+| Simulator             | Yes | - |
+| Reward design         | Yes | Yes |
+| Safety constraints    | - | Yes |
+| Real-world deployment | - | Yes |
+| Evaluation            | Yes | Yes |

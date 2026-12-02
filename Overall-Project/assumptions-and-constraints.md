@@ -1,4 +1,4 @@
-# 📜 Assumptions & Constraints
+# Assumptions & Constraints
 
 ---
 
@@ -9,7 +9,7 @@ These are the simplifications we accept to make the math solvable.
 
 ---
 
-### ⚙️ Mechanical
+### Mechanical
 
 - **Finite Stiffness**  
   We assume links are rigid, but we acknowledge **Joint 3 (Elbow)** will exhibit elastic deflection under the **2.0 kg max load**.  
@@ -28,7 +28,7 @@ These are the simplifications we accept to make the math solvable.
 
 ---
 
-### ⚡ Electrical & Signal
+### Electrical & Signal
 
 - **Noisy Environment**  
   The chassis is assumed to be an EMI-hostile environment.  
@@ -43,7 +43,7 @@ These are the simplifications we accept to make the math solvable.
 
 ---
 
-### 🧠 Control & Software
+### Control & Software
 
 - **Host is Non-Deterministic**  
   The Python host (PC) is not real-time.  
@@ -62,7 +62,7 @@ Violating any constraint risks hardware damage or safety failure.
 
 ---
 
-### 🛑 Safety & Hardware Protection
+### Safety & Hardware Protection
 
 - **Logic Voltage Cap**  
   Strictly **3.3V logic only**.  
@@ -78,7 +78,7 @@ Violating any constraint risks hardware damage or safety failure.
 
 ---
 
-### 🔌 Electrical & Communication
+### Electrical & Communication
 
 - **Power Budget**  
   - 24V DC Rail  
@@ -97,7 +97,7 @@ Violating any constraint risks hardware damage or safety failure.
 
 ---
 
-### 💻 Real-Time Performance
+### Real-Time Performance
 
 - **Tick Rate**  
   Motion Planner on the Teensy must run at **≥ 1 kHz (1000 Hz)**.
@@ -116,16 +116,16 @@ Violating any constraint risks hardware damage or safety failure.
 
 ---
 
-### 📐 Motion & Physics
+### Motion & Physics
 
 - **Payload Envelope**  
   - 2.0 kg dynamic payload  
-  - Within a **400 mm radius**
+  - Within a **500 mm reach from the J1 axis to the tool center point**
 
 - **Velocity & Acceleration Limits**
   - Max joint velocity: **60°/sec** (hard safety cap)
-  - Max acceleration:  
-    Determined by *slip threshold*  
+  - Max acceleration:
+    **60°/sec² preliminary target**, subject to the *slip threshold*
     \[
     \text{Required torque} < 80\% \text{ of motor pull-out torque}
     \]

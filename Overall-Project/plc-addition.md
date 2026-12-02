@@ -39,14 +39,14 @@ All hardware already in your inventory.
 
 | Component | From Your Inventory | Role |
 |-----------|-------------------|------|
-| Mega 2560 | ✅ Already owned | PLC brain running OpenPLC |
-| Teensy 4.1 | ✅ Already owned | Motion controller for arm |
-| KW12-3 Limit Switches | ✅ Already owned | Part present sensor + home detection |
-| E-Stop Button | ✅ Already owned | Safety input to PLC |
-| TMC2209 + NEMA 17s | ✅ Already owned | Arm joints |
-| AS5600 Encoders | ✅ Already owned | Joint feedback |
-| 24V PSU | ✅ Already owned | Main power |
-| Capacitors + TVS Diodes | ✅ Already owned | Noise protection |
+| Mega 2560 | Already owned | PLC brain running OpenPLC |
+| Teensy 4.1 | Already owned | Motion controller for arm |
+| KW12-3 Limit Switches | Already owned | Part present sensor + home detection |
+| E-Stop Button | Already owned | Safety input to PLC |
+| TMC2209 + NEMA 17s | Already owned | Arm joints |
+| AS5600 Encoders | Already owned | Joint feedback |
+| 24V PSU | Already owned | Main power |
+| Capacitors + TVS Diodes | Already owned | Noise protection |
 
 **Total additional cost: $0**
 

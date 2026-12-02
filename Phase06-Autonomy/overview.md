@@ -139,9 +139,9 @@
 
 | Area                 | Zach (DS) | Nicholas (MechE) |
 |----------------------|-----------|----------------|
-| Planning & autonomy   | ✅        | ➖             |
-| Control & odometry    | ✅        | ➖             |
-| Mechanical design     | ➖        | ✅             |
-| Stability & dynamics  | ➖        | ✅             |
-| System integration    | ✅        | ✅             |
-| Evaluation & demos    | ✅        | ✅             |
+| Planning & autonomy   | Yes | - |
+| Control & odometry    | Yes | - |
+| Mechanical design     | - | Yes |
+| Stability & dynamics  | - | Yes |
+| System integration    | Yes | Yes |
+| Evaluation & demos    | Yes | Yes |

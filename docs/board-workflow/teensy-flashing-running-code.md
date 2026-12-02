@@ -32,7 +32,7 @@
 // STEP 2 - BUILD THE CODE
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Run:
 //
@@ -51,7 +51,7 @@
 // STEP 3 - COPY THE NEW HEX OUT OF DOCKER
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 // Find the Robot container:
 //
@@ -72,7 +72,7 @@
 // STEP 4 - COPY THE HEX INTO WSL
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     wsl cp /mnt/c/Users/Nick/teensy-flash/firmware.hex ~/teensy-flash/firmware.hex
 //
@@ -98,7 +98,7 @@
 // STEP 6 - ATTACH HALF KAY TO WSL
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     usbipd list
 //
@@ -116,7 +116,7 @@
 // STEP 7 - FLASH THE NEW FIRMWARE
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 //     lsusb -d 16c0:0478
 //
@@ -141,7 +141,7 @@
 //
 // After flashing, the Teensy reboots into your new program.
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 //     usbipd list
 //
@@ -160,7 +160,7 @@
 //
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 // Check that the Teensy is available:
 //
@@ -184,7 +184,7 @@
 //
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 // Run from WSL or the development environment:
 //
@@ -239,18 +239,18 @@
 // QUICK VERSION
 // ============================================================
 //
-// 🟧 DEV CONTAINER
+// DEV CONTAINER
 //     Edit code
 //     → pio run
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //     docker cp ...
 //     → wsl cp ...
 //     → press PROGRAM button
 //     → usbipd list
 //     → usbipd attach --wsl --busid <bus-id>
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //     teensy_loader_cli ...
 //     → reattach if necessary
 //     → cd /workspace/Robot/archive/platformio-tests

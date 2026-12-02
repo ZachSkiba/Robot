@@ -36,7 +36,7 @@ Current folders is in Robot/Archive/platformio-tests/board-test.py and teensy42-
 // STEP 3 - BUILD, FLASH, AND RUN THE TEST
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 // Replace the example project path below with your actual path.
 //
@@ -140,7 +140,7 @@ Current folders is in Robot/Archive/platformio-tests/board-test.py and teensy42-
 // STEP 3 - BUILD THE NEW FIRMWARE
 // ============================================================
 //
-// 🟧 VS CODE DEV CONTAINER
+// VS CODE DEV CONTAINER
 //
 //     cd /workspace/Robot/firmware/teensy-motor-test && export
 //     PATH="$HOME/.platformio/penv/bin:$PATH" && pio run -e
@@ -159,7 +159,7 @@ Current folders is in Robot/Archive/platformio-tests/board-test.py and teensy42-
 // STEP 4 - COPY THE HEX FILE OUT OF DOCKER
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 // Find the running container:
 //
@@ -181,7 +181,7 @@ Current folders is in Robot/Archive/platformio-tests/board-test.py and teensy42-
 // STEP 5 - COPY THE HEX FILE INTO WSL
 // ============================================================
 //
-// 🟦 WINDOWS POWERSHELL
+// WINDOWS POWERSHELL
 //
 // If the Windows destination is unchanged:
 //
@@ -231,7 +231,7 @@ Current folders is in Robot/Archive/platformio-tests/board-test.py and teensy42-
 // STEP 8 - RUN THE SHARED TEST RUNNER
 // ============================================================
 //
-// 🟩 UBUNTU WSL
+// UBUNTU WSL
 //
 //     cd /workspace/Robot/archive/platformio-tests && python3 board-test.py
 //

@@ -146,9 +146,9 @@
 
 | Area                    | Zach (DS) | Nicholas (MechE) |
 |-------------------------|-----------|----------------|
-| Modeling & learning      | ✅        | ➖             |
-| Physical interpretation  | ➖        | ✅             |
-| Optimization             | ✅        | ➖             |
-| Experimental design      | ➖        | ✅             |
-| Evaluation               | ✅        | ✅             |
-| Presentation             | ✅        | ✅             |
+| Modeling & learning      | Yes | - |
+| Physical interpretation  | - | Yes |
+| Optimization             | Yes | - |
+| Experimental design      | - | Yes |
+| Evaluation               | Yes | Yes |
+| Presentation             | Yes | Yes |

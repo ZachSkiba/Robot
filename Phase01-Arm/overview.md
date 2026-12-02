@@ -185,13 +185,13 @@
 
 | Area                | Zach (DS) | Nicholas (MechE) |
 |---------------------|-----------|------------------|
-| CAD                 | ➖        | ✅               |
-| Kinematics updates  | ✅        | ✅               |
-| Wiring logic        | ✅        | ✅               |
-| Firmware            | ✅        | ➖               |
-| Mechanical tuning   | ➖        | ✅               |
-| Data logging        | ✅        | ➖               |
-| Validation          | ✅        | ✅               |
+| CAD                 | - | Yes |
+| Kinematics updates  | Yes | Yes |
+| Wiring logic        | Yes | Yes |
+| Firmware            | Yes | - |
+| Mechanical tuning   | - | Yes |
+| Data logging        | Yes | - |
+| Validation          | Yes | Yes |
 
 ---
 

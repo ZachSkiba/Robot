@@ -61,7 +61,7 @@
 // STEP 2 - BUILD THE CODE
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Run:
 //
@@ -88,7 +88,7 @@
 // STEP 3 - VERIFY USB ACCESS
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Check that the Arduino Mega is visible:
 //
@@ -119,7 +119,7 @@
 // STEP 4 - FLASH THE NEW FIRMWARE
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Run:
 //
@@ -186,7 +186,7 @@
 // STEP 6 - SERIAL MONITOR
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // To view serial output manually:
 //
@@ -277,7 +277,7 @@
 // QUICK VERSION
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Edit src/main.cpp
 //         ↓

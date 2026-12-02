@@ -1,4 +1,4 @@
-# ⚖️ Task Split & Governance
+# Task Split & Governance
 
 ## Purpose
 Division of Labor and Separation of Concerns between the two primary engineers:

@@ -1,4 +1,4 @@
-# 🤖 6-DOF Robotic Arm Platform
+# 6-DOF Robotic Arm Platform
 
 ## Overview
 This project is a high-fidelity engineering initiative to design, build, and govern a safety-critical robotic arm platform.

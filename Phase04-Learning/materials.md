@@ -23,6 +23,6 @@
 
 ## Not Needed Yet
 
-- ❌ Vision  
-- ❌ Mobile base  
-- ❌ Force-torque sensors  
+- Out of scope: Vision  
+- Out of scope: Mobile base  
+- Out of scope: Force-torque sensors  

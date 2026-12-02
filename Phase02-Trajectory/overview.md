@@ -165,9 +165,9 @@
 
 | Area                | Zach (DS) | Nicholas (MechE) |
 |--------------------|-----------|----------------|
-| Metrics & cost      | ✅        | ✅             |
-| Trajectory math     | ✅        | ➖             |
-| Physical feasibility| ➖        | ✅             |
-| Optimization        | ✅        | ➖             |
-| Hardware tuning     | ➖        | ✅             |
-| Validation          | ✅        | ✅             |
+| Metrics & cost      | Yes | Yes |
+| Trajectory math     | Yes | - |
+| Physical feasibility| - | Yes |
+| Optimization        | Yes | - |
+| Hardware tuning     | - | Yes |
+| Validation          | Yes | Yes |

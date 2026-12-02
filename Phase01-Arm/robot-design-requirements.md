@@ -105,7 +105,7 @@ Define preliminary operating conditions so motors, transmissions, bearings, and 
 | **J1 rotation** | Up to 540° of travel, subject to cable-management constraints |
 
 * **Speed, acceleration, and duty cycle:** The 60°/s speed limit comes from existing project assumptions; acceleration and duty cycle are preliminary targets to check against motor torque-speed curves, driver limits, and motor thermal ratings.
-* **Reach vs. payload note:** Existing documentation notes 2 kg within a 400 mm radius, while the Phase 1 target is 2 kg at 500 mm reach. Use 2 kg at 500 mm for preliminary design as the more demanding case unless the 400 mm limit is intentionally retained.
+* **Reach and payload:** Use 2 kg at 500 mm reach (J1 axis to tool center point) as the preliminary arm-level design case. This is a target to validate, not an established capability.
 * **Positioning accuracy:** Must account for encoder accuracy, belt backlash, and structural compliance-not encoder resolution alone.
 
 #### Expected Operating Configurations

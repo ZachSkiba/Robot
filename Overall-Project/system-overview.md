@@ -1,4 +1,4 @@
-# 🏗 System Overview
+# System Overview
 
 ## Purpose
 Technical, system-level view of the 6-DOF Robotic Arm Platform.

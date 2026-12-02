@@ -29,18 +29,18 @@ The project is intentionally developed incrementally rather than attempting full
 
 | Area                             | Status                   |
 | -------------------------------- | ------------------------ |
-| System architecture and planning | ✅ Established            |
-| Development environment          | ✅ Operational            |
-| Dev Container                    | ✅ Operational            |
-| Teensy 4.1 bring-up              | 🔄 In progress           |
-| PC → USB → Teensy communication  | 🔄 In progress           |
-| Embedded diagnostics and testing | 🔄 In progress           |
-| Robotics mini-projects           | 🔲 In progress / planned |
-| Mechanical arm design            | 🔲 Not yet started       |
-| Motor/driver integration         | 🔲 Not yet started       |
-| Encoder integration              | 🔲 Not yet started       |
-| Closed-loop joint control        | 🔲 Not yet implemented   |
-| Full 6-DOF integration           | 🔲 Future                |
+| System architecture and planning | Established |
+| Development environment          | Operational |
+| Dev Container                    | Operational |
+| Teensy 4.1 bring-up              | In progress           |
+| PC → USB → Teensy communication  | In progress           |
+| Embedded diagnostics and testing | In progress           |
+| Robotics mini-projects           | In progress / planned |
+| Mechanical arm design            | Not yet started       |
+| Motor/driver integration         | Not yet started       |
+| Encoder integration              | Not yet started       |
+| Closed-loop joint control        | Not yet implemented   |
+| Full 6-DOF integration           | Future                |
 
 The physical components for the project have been acquired, but the arm has **not yet been mechanically designed, assembled, or connected into a working robotic system**.
 
@@ -148,14 +148,14 @@ These are **design requirements**, not claims of currently implemented safety fu
 
 | Phase     | Focus                                            | Status            |
 | --------- | ------------------------------------------------ | ----------------- |
-| Phase 00  | Architecture, environment, and embedded bring-up | 🔄 Current        |
-| Phase 01  | Subsystem mini-projects and validation           | 🔄 Current / next |
-| Phase 02  | Mechanical arm design                            | 🔲 Planned        |
-| Phase 03  | Single-joint hardware integration                | 🔲 Planned        |
-| Phase 04  | Multi-joint integration                          | 🔲 Planned        |
-| Phase 05  | Kinematics and trajectory control                | 🔲 Planned        |
-| Phase 06  | Full 6-DOF integration and validation            | 🔲 Planned        |
-| Phase 07+ | Advanced robotics capabilities                   | 🔲 Future         |
+| Phase 00  | Architecture, environment, and embedded bring-up | Current        |
+| Phase 01  | Subsystem mini-projects and validation           | Current / next |
+| Phase 02  | Mechanical arm design                            | Planned        |
+| Phase 03  | Single-joint hardware integration                | Planned        |
+| Phase 04  | Multi-joint integration                          | Planned        |
+| Phase 05  | Kinematics and trajectory control                | Planned        |
+| Phase 06  | Full 6-DOF integration and validation            | Planned        |
+| Phase 07+ | Advanced robotics capabilities                   | Future         |
 
 Later phases will be refined as earlier stages establish validated requirements and test results.
 

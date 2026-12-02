@@ -63,7 +63,7 @@
 // STEP 2 - BUILD THE CODE
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Run:
 //
@@ -101,7 +101,7 @@
 // STEP 3 - VERIFY USB ACCESS
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Check that the Arduino Uno is visible:
 //
@@ -130,7 +130,7 @@
 // STEP 4 - FLASH THE NEW FIRMWARE
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // Run:
 //
@@ -203,7 +203,7 @@
 // STEP 6 - ONE-SHOT BUILD + FLASH + RUN
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // For a compatible benchmark firmware that waits for the
 // shared runner's READY/YES handshake:
@@ -227,7 +227,7 @@
 // STEP 7 - SERIAL MONITOR
 // ============================================================
 //
-// 🟧 VS CODE DEVELOPMENT CONTAINER
+// VS CODE DEVELOPMENT CONTAINER
 //
 // To view serial output manually:
 //

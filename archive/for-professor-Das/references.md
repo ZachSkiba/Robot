@@ -1,4 +1,4 @@
-# 🔹 REFERENCES
+# REFERENCES
 
 Project references grouped by topic.
 

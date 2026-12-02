@@ -38,9 +38,9 @@ colcon build
 
 Go to your GitHub repo → **Settings → Branches → Add rule** for `main`:
 
-- ✅ Require pull request before merging
-- ✅ Require at least 1 approval
-- ✅ Block direct pushes
+- Require pull request before merging
+- Require at least 1 approval
+- Block direct pushes
 
 This is not optional. Without it, someone will push directly to `main` "just this once." Once is all it takes.
 
