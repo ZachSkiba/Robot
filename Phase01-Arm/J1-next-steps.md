@@ -4,7 +4,7 @@
 * **Professor:** Ersin Das
 * **Project:** Mechanical design and CAD development of J1 for a 6-DOF robotic arm
 
-We should calculate the rest of the arm before finalizing J1's belt reduction, motor loading, and bearing arrangement. Otherwise, we risk designing J1 around an arbitrary 10:1 ratio and discovering later that the arm's actual mass, reach, inertia, or operating requirements make it unsuitable.
+We should calculate the rest of the arm before finalizing J1's belt reduction, motor loading, and bearing arrangement. The reduction ratio must remain provisional until the arm's mass, reach, inertia, operating requirements, and selected motor torque-speed curve are known.
 
 The important distinction is that we can establish a preliminary J1 architecture now, but its dimensions and transmission specifications should remain provisional until the system-level calculations are complete.
 
@@ -30,7 +30,7 @@ Determine the approximate link lengths, joint-axis orientations, and motor locat
 | **Number of joints** | 6 |
 | **Overall reach** | Approximately 500 mm |
 | **Payload** | 2 kg |
-| **J1 motor** | NEMA 23 |
+| **J1 motor** | NEMA 17 |
 | **J1 reduction** | Undetermined |
 | **Joint transmission** | Belt-driven |
 | **Construction** | Primarily 3D-printed components and metal hardware |
@@ -39,7 +39,7 @@ Determine the approximate link lengths, joint-axis orientations, and motor locat
 We need approximate masses for:
 * Each structural link
 * Each motor
-* Each gearbox or belt transmission
+* Each joint's belt transmission
 * Each bearing and shaft
 * The end effector
 * The payload
@@ -76,9 +76,9 @@ For a horizontal arm configuration, calculate the gravitational torque at each j
 
 $$T_{\text{payload}} = m_{\text{payload}} g L$$
 
-With a 2 kg payload at 500 mm:
+With a 2 kg payload at the preliminary 450 mm shoulder-to-tool distance:
 
-$$T_{\text{payload}} = 2 \times 9.81 \times 0.5 = 9.81\text{ N}\cdot\text{m}$$
+$$T_{\text{payload}} = 2 \times 9.81 \times 0.45 = 8.83\text{ N}\cdot\text{m}$$
 
 This is only the payload contribution. Link weights, motors, and other components also contribute.
 
@@ -124,7 +124,7 @@ For each motor, collect:
 * Maximum practical operating speed
 * Physical dimensions and mass
 
-For J1, the available NEMA 23 motor is rated at 3 Nm holding torque. That does not mean it produces 3 Nm at every operating speed. We must use its torque-speed characteristics when determining the reduction ratio.
+The preliminary allocation assigns a NEMA 17 to J1, but the exact motor model, purchase status, and torque-speed curve are not confirmed. Candidate NEMA 23 motors are assigned to J2 and J3; their listed holding-torque values do not establish available torque at operating speed. Verify model identity, driver compatibility, and torque-speed data for every joint before selecting reductions.
 
 ### Step 8. Calculate the Reduction Ratio for Each Joint
 For a belt-driven joint, the ideal relationship is:
@@ -197,11 +197,11 @@ Once the reduction ratio is established, select:
 * Center distance
 * Tensioning mechanism
 
-We will evaluate GT3 and HTD profiles, but we should not purchase a belt or finalize pulley dimensions until the calculations are complete.
+Select the belt profile and dimensions only after calculating transmitted loads and checking manufacturer ratings; do not purchase a belt or finalize pulley dimensions before then.
 
 ### Step 13. Design the Motor Mounting System
 The preliminary arrangement is:
-* NEMA 23 mounted vertically
+* NEMA 17 mounting orientation to be determined from the selected motor and packaging
 * Motor shaft pointing downward
 * Small pulley attached to the motor shaft
 * Motor attached to a rigid, adjustable mounting bracket

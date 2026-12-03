@@ -16,22 +16,22 @@ Split-Brain, Hard Real-Time, Safety-Critical
 | Safety System | Hardware Watchdog (Teensy) + Power-Dominant Physical E-Stop + Firmware Motion Limits |
 | Sensors | 6 × AS5600 encoders installed · 1 active (Elbow) for Phase 1 (temporary solution) |
 | Motion Profile | Trapezoidal (Phase 1 MVP) → S-Curve (Phase 2 Upgrade) |
-| Payload Capacity | 2.0 kg (requires gravity assist spring on J3 + monitored load envelope) |
+| Payload Capacity | 2.0 kg preliminary target; feasibility not established |
 
 ---
 
-## 2. Mechanical Layout (Verified Stack)
+## 2. Mechanical Layout (Preliminary Allocation)
 
-**Note:** The Elbow (Joint 3) is the critical load point.
+This preliminary motor allocation supersedes earlier motor and transmission assignments in this section. Motor models, torque capability, transmissions, and placements remain to be validated; use the mechanical-requirements document for the current load assumptions.
 
 | Joint | Motor | Transmission | Placement | Notes |
 |-------|-------|-------------|-----------|-------|
-| Base (J1) | NEMA 23 (3.0 Nm) | 10:1 Planetary | Base Plate | Module 1.5 gears (Brake Resistor circuit on 24V rail) |
-| Shoulder (J2) | NEMA 23 (3.0 Nm) | 20:1 Compound | Base Plate | Metal hub mandatory |
-| Elbow (J3) | NEMA 17 | 25:1 + Spring | Upper Arm | Gravity assist spring mandatory + encoder-based load anomaly detection |
-| Wrist P (J4) | NEMA 17 | 15:1 Planetary | Forearm | Metal 5:1 planetary on motor |
-| Wrist R (J5) | NEMA 11 | 15:1 Spur | Wrist Plate | Standardized small motor |
-| Gripper (J6) | NEMA 11 | 25:1 Worm Gear | End Effector | Self-locking |
+| Base rotation (J1) | NEMA 17 | Belt-driven; ratio TBD | Fixed to stationary base | Drives rotating assembly |
+| Shoulder (J2) | NEMA 23 | Belt-driven; ratio TBD | Shoulder assembly | Motor model and output capacity unverified |
+| Elbow (J3) | NEMA 23 | Remote belt drive; ratio TBD | Moving arm near the bottom of the J2 shoulder assembly | Motor is not mounted on the stationary base or directly at the elbow |
+| Wrist articulation (J4) | NEMA 17 | Belt-driven; ratio TBD | TBD in wrist packaging | Motor model and output capacity unverified |
+| Wrist rotation (J5) | NEMA 11 | Belt-driven; ratio TBD | TBD in wrist packaging | Motor model and output capacity unverified |
+| Tool rotation (J6) | NEMA 11 | Belt-driven; ratio TBD | TBD in wrist/tool packaging | Motor model and output capacity unverified |
 
 ---
 
@@ -43,8 +43,8 @@ Split-Brain, Hard Real-Time, Safety-Critical
 |-----------|-----------------|---------------------------|
 | Master | Teensy 4.1 | DIN rail mount. USB power only (isolated from 24 V) |
 | Safety | Physical E-Stop Button | NC relay directly cuts driver EN lines and/or 24 V motor power (logic-independent) |
-| Base Drivers | 2 × DM556T | Requires high-speed 5 V level shifter (3.3 V too weak) |
-| Arm Drivers | 4 × TMC2209 | StepStick adapters with capacitor decoupling, V_IO = 3.3V only |
+| NEMA 23 Drivers | 2 × DM556T listed candidate | Intended for J2/J3; verify motor current, supply, and signal compatibility |
+| NEMA 17/NEMA 11 Drivers | 4 × TMC2209 listed candidate | Candidate assignment for J1/J4 and J5/J6; verify motor current and driver compatibility |
 | Driver Faults | DM556 / TMC fault outputs | Wired to Teensy input → immediate step disable + driver + debouncing/filtering + inhibit |
 | Power | 24 V 15 A PSU | Star grounding point is mandatory |
 | Wi-Fi Power | ESP32-C3 via dedicated LDO | Prevents RF noise injection into logic rails |
@@ -212,14 +212,14 @@ This defines the path from “Moving” → “Research Grade.”
 - Do not connect motors until this works  
 
 **Phase 3: Tractor (Base Assembly)**  
-- Connect J1/J2 (DM556T)  
+- Validate the candidate DM556T drivers with the J2/J3 NEMA 23 motors; confirm compatible drivers for J1/J4/J5/J6
 - Jog heavy loads using trapezoidal profiles  
 - Check EMI resets, driver fault handling, E-Stop cut dominance  
 
 **Phase 4: Full Integration (HIL)**  
 - Connect arm, elbow encoder, and Wi-Fi bridge  
 - Run sweep test logging encoder vs step position  
-- Verify gravity assist spring supports full 2 kg payload  
+- Verify J2/J3 loads against final geometry, motor torque-speed curves, and belt ratings for the 2 kg payload target; do not assume a spring
 
 **Phase 5: Advanced Control & Data Science**  
 - Joint-level PID tuning  

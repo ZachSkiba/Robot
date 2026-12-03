@@ -7,6 +7,8 @@
 **Objective:**  
 Master the code stack, single-motor control, differential sensing, and the PID loop.
 
+**Mechanical allocation note:** The preliminary robot allocation uses NEMA 17 motors at J1/J4, NEMA 23 motors at J2/J3, and NEMA 11 motors at J5/J6. Product listings are candidates, not verified model specifications or confirmation of inventory; confirm exact models, purchase status, and torque-speed data before sizing the joints.
+
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
 | Brain | 1 |  [Teensy 4.1](https://www.amazon.com/PJRC-Teensy-4-1-with-Pins/dp/B08CTM3279/ref=sr_1_1?crid=2TJ2YHN5DTQ11&dib=eyJ2IjoiMSJ9.SbX6rnuR22BHW7UQV6IYcRfEldjXU-uzJLrZ64_j3J-T9MZOutc6v8JDNGdhQhbixMWC9uuihTdk0x4GHAkdJrCKzQgTRCbGnSkhqkwfX__L2AvpVX0HzoVyeQ3wgKHKSyP6f_M5tN8t4-ci4llKIBgajjeAoMhB2AjBJKyuZL-6rMI2lSqAcunHQz0eH_1Lc_7AhMqE62FOAUsCjbMIym_qPg-sWrkegYo7fx51pEc.uNGn1SRHn5yFKGrl9Ku0LcvE4UKk5NNWAd4lYQj8deI&dib_tag=se&keywords=teensy+4.1+with+pins&qid=1769753762&sprefix=teensy+4.1%2Caps%2C122&sr=8-1) | Teensy 4.1 with Pins | $48.99 | Main 600 MHz real-time controller |
@@ -46,6 +48,8 @@ Build the physical robot and full mechanical structure.
 
 > **Note:** Gears are listed as filament + grease since they are 3D printed.
 
+The two listed NEMA 23 motors are assigned to J2/J3 under the current preliminary allocation. Earlier product descriptions referring to the base/shoulder arrangement are superseded; J1 is allocated a NEMA 17. The NEMA 23 and NEMA 11 items remain in the “Buy Later” plan, so physical availability is unconfirmed.
+
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
 | Big Motors | 2 | [NEMA 23](https://www.amazon.com/Torque-Stepper-Motor-425oz-Router/dp/B00PNEPW4C/ref=sr_1_4?crid=3VJT53QTGCUA6&dib=eyJ2IjoiMSJ9.ZsbeGlyAFyyDRJIaRc6SsWXG7dIHl1MXc80xkF4aDRdZNajYrz0_r5pHYvv4EwhkwNpqxhwfzsct09JS6LQGbD8_fU3chGaAwG2VIQz2Jk7KW7htlF3niM19_EPfmiBrzzL-CQu6nm0nYev4Fv1hndaI9qFeI_nwkxh0Ztt7uKRSl2sX5v8EJl6tSOM90acNgxg-BvUS-84L0Cy42aNAqtf6PK0EwLu_g_ZDmCu-OFU.TQ-rHYSrhUr_N7vacHwcAMZF3HisbZko6XiHV2OB_rQ&dib_tag=se&keywords=nema+23&qid=1769581424&sprefix=nema+23%2Caps%2C170&sr=8-4) | NEMA 23 Stepper 3.0 Nm | $80 | High torque for Base & Shoulder |
@@ -67,7 +71,7 @@ Build the physical robot and full mechanical structure.
 **Objective:**  
 Miscellaneous hardware, bearings, and sensors needed for the robot.
 
-The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING assortment is listed as one package; its other included sizes are not additional final bearing selections. Prices are from the supplied listings and may change; shipping and tax are excluded. These are sealed deep-groove radial bearings. Verify manufacturer static/dynamic load ratings, shaft and housing fits, speed, and bearing spacing before using any size in a loaded joint.
+The listed 608-2RS, 6001-2RS, and 6807-2RS bearings are procurement candidates only; no joint bearing has been finally selected. The KABOBEARING assortment is one package and does not imply a bearing choice. Prices are from the supplied listings and may change; shipping and tax are excluded. Verify manufacturer static/dynamic load ratings, shaft and housing fits, speed, and bearing spacing before choosing a bearing for a loaded joint.
 
 | Item | Qty | Status | Product Name (Search Key) | Est. Price | Why |
 |----|----:|----|----|----:|----|
@@ -76,7 +80,7 @@ The final bearing sizes are 608-2RS, 6001-2RS, and 6807-2RS. The KABOBEARING ass
 | 608-2RS Ball Bearings | 1 pack (20) | Have | [SHKI 20 Pcs 608 2RS Ball Bearings, 8×22×7mm](https://www.amazon.com/SHKI/dp/B09PKD8QZZ/) | ~$14 | Already owned; compact 8 mm shaft bearing |
 | 6001-2RS Ball Bearings | 1 pack (12) | Buy Later | [SHKI 6001-2RS, 12×28×8mm](https://www.amazon.com/SHKI/dp/B0BRQRD5HR/?th=1) | $8.99 | Double rubber sealed; 12-pack |
 | 6807-2RS Ball Bearings | 1 pack (10) | Buy Later | [XiKe 6807-2RS, 35×47×7mm](https://www.amazon.com/XIKE-6807-2RS-Bearings-35x47x7mm-Pre-Lubricated/dp/B09D2ZHNPH/ref=sr_1_5?crid=33KK2FHBIGLU2&dib=eyJ2IjoiMSJ9.sy48piA_7BdxHnxZmkNLpUzx44CknMWe2Od6NCGf_cQWW30UTgm6mXueG7sezf79d6Voy3t7yTjvfsP3NxjBvjBVToKBXdEUZ7OkIBCwyYouQ7FPQBkX07Fn2toGOfGXilmQoSzAZSFdPPOhSDxkigRGafS6Aro40Cxwm5D7cXX8PoAv8NrhgWWlo_rjWTwHG4Qo0Q4M5yi7ZBWr_PB6SeUL__6EXNavpw-6OrfcX6jY4vhYUklMX1vLFn2Vs3u6psHM6DKD1SIJS_AybqwELtZIHae3NcRWgb9rShdtuUM.SfSk4drx5dJ6bSuC6nywMRWYf2KNc9HzFMdlyOKwXzw&dib_tag=se&keywords=6807-2RS&qid=1796079144&s=industrial&sprefix=6807-2rs%2Cindustrial%2C117&sr=1-5&th=1) | $15.99 | Double rubber sealed, pre-lubricated; replaces the previously listed 6808 |
-| Ball Bearing Assortment | 1 kit | Buy Later | [KABOBEARING assortment](https://www.amazon.com/Bearings-6203-2RS-6003-2RS-Precision-Machinery/dp/B0DH1Y3PVH/ref=sr_1_2_sspa?crid=3J3JG1PFJ5N42&dib=eyJ2IjoiMSJ9.9Pf_x5NTrBP6QmQ_2zsUOSaqZ_1-VZpiTIJjv6CIW__Tmy9xYjYjiW8LOMXk0-gafdk2trcbWeMaZRB8Symh_UrSAyC7U58-MxxsLVMKVzLJVn5eMD7FurB5cb6haemWAsMImmPBbc3gvL6ipdKTZVk6Yf-PVf8BNCkq5cjr9fzWWHaKEGG-k9xnEwxxdgfDUmzgcDsfR7tYbcBvLnLtPTc7fmC8DFsdCNXg5CG_F0I.IVvmp_KpQXAS8gLvJbtxWeIqjSYT_eX6hDUbZh2JeEg&dib_tag=se&keywords=ball+bearing+assortment&qid=1796013224&sprefix=ball+bearing+assortment%2Caps%2C110&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1) | $10.39 | Includes 4 each of 6203-2RS, 6003-2RS, 6903-2RS and 8 each of 628-2RS, 608-2RS, 698-2RS; only the 608 size is retained in the final selection |
+| Ball Bearing Assortment | 1 kit | Buy Later | [KABOBEARING assortment](https://www.amazon.com/Bearings-6203-2RS-6003-2RS-Precision-Machinery/dp/B0DH1Y3PVH/ref=sr_1_2_sspa?crid=3J3JG1PFJ5N42&dib=eyJ2IjoiMSJ9.9Pf_x5NTrBP6QmQ_2zsUOSaqZ_1-VZpiTIJjv6CIW__Tmy9xYjYjiW8LOMXk0-gafdk2trcbWeMaZRB8Symh_UrSAyC7U58-MxxsLVMKVzLJVn5eMD7FurB5cb6haemWAsMImmPBbc3gvL6ipdKTZVk6Yf-PVf8BNCkq5cjr9fzWWHaKEGG-k9xnEwxxdgfDUmzgcDsfR7tYbcBvLnLtPTc7fmC8DFsdCNXg5CG_F0I.IVvmp_KpQXAS8gLvJbtxWeIqjSYT_eX6hDUbZh2JeEg&dib_tag=se&keywords=ball+bearing+assortment&qid=1796013224&sprefix=ball+bearing+assortment%2Caps%2C110&sr=8-2-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1) | $10.39 | Includes listed bearing sizes; contents are procurement candidates only, not a final joint selection |
 | M2–M5 Screw Assortment | 1 | Have | [LuKaiSen 860Pcs M2 M3 M4 M5 12.9 Alloy Steel Hex Socket Head Cap Screw, Nut & Washer Kit](https://www.amazon.com/Assortment-M2-M3-M4-M5/dp/B0DBLCHK48/) | ~$22 | General-purpose metric fastener kit covering M2, M3, M4, and M5 in 8, 10, 16, and 20mm lengths; includes nuts, flat/lock washers, and Allen wrenches |
 | MPU-6050 IMU | 1 | Have | [HiLetgo 3pcs GY-521 MPU-6050 6-DOF Accelerometer/Gyroscope](https://www.amazon.com/HiLetgo-MPU-6050-Accelerometer-Gyroscope-Converter/dp/B00LP25V1A/) | ~$12 | Measures robot acceleration and angular velocity for motion/orientation feedback |
 | VL53L0X ToF Sensors | 1 | Have | [DWEII 4pcs VL53L0X Time-of-Flight Distance Sensors](https://www.amazon.com/DWEII-VL53L0X-Distance-Measurement-Breakout/dp/B09VB5KDV2/) | ~$10 | Short-range distance sensing and obstacle detection |

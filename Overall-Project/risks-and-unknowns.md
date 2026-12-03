@@ -7,52 +7,52 @@
 
 ## 1. Mechanical & Thermal Risks
 
-### 1.1 Plastic Gearbox Thermal Deformation (NEMA 23)
+### 1.1 Motor Torque and Thermal Capacity
 
 **Risk:**  
-The NEMA 23 motors (Base/Shoulder) can reach surface temperatures of **60°C–80°C** under load.
+The motor allocation is preliminary, and exact models, torque-speed curves, rotor inertias, duty-cycle ratings, and inventory status are not confirmed. Holding-torque listings do not establish the torque available at the required joint speed.
 
 **Context:**  
-Printed **PETG/PLA gears** are used directly coupled to or near these heat sources.
+The arm uses NEMA 17 at J1/J4, NEMA 23 at J2/J3, and NEMA 11 at J5/J6. Printed structural parts are near the motors and transmissions.
 
 **Impact:**
-- Gears may soften, leading to tooth skipping or catastrophic stripping.
-- Press-fit shafts may loosen as plastic expands.
+- A motor may miss steps, overheat, or fail to meet the payload and speed targets.
+- Motor heat and transmitted loads may exceed printed-part capability.
 
 **Mitigation:**
-- **Active Cooling:** Heatsinks/fans on NEMA 23s are mandatory if temps exceed 50°C.
-- **Material Upgrade:** Switch to ABS, ASA, or Nylon for motor-contact parts if PETG fails.
-- **ME Owner:** Monitor motor temps during **Phase 3 (Tractor)** stress tests.
+- Obtain exact motor and driver data, including torque-speed and thermal ratings.
+- Validate the intended speed, acceleration, duty cycle, and payload with measured temperatures before claiming feasibility.
+- Select structural materials and any cooling from measured loads and temperatures, not assumed thresholds.
 
 ---
 
-### 1.2 The “J3 Gravity Spring” Singularity
+### 1.2 J3 Remote Belt Drive and Motor Placement
 
 **Risk:**  
-Joint 3 (Elbow) relies on a passive extension spring to counteract gravity for a **2.0 kg payload**.
+The J3 NEMA 23 is mounted on the moving upper-arm assembly near J2 and drives the elbow remotely. Its preliminary center of mass is assumed 75 mm from J2, pending CAD.
 
 **Impact:**
-- **Non-Linearity:** Springs are not perfectly linear; control models may fight the spring at certain angles.
-- **Fatigue:** If the spring weakens, the NEMA 17 will stall, as it is undersized for the full unassisted load.
+- The assumed location affects J2 gravity torque and J1/J2 inertia.
+- Belt routing, tension, compliance, alignment, and service access may constrain the intended placement.
 
 **Mitigation:**
-- **Tunable Mount:** Adjustable spring attachment point (e.g., screw tensioner).
-- **Current Limits:** Strict current limits on J3 to immediately detect stalls (DS task).
+- Confirm the motor center of mass in CAD and update the load calculations.
+- Validate the belt path, tensioning access, support loads, and J3 output torque before selecting hardware.
+- Do not assume a spring or counterbalance; treat it as an option only if later analysis supports it.
 
 ---
 
-### 1.3 Backlash in Printed Planetaries
+### 1.3 Belt Compliance and Positioning Error
 
 **Risk:**  
-Printed planetary gearboxes (J1, J4) introduce significantly more backlash than machined gears.
+All joints are preliminarily belt-driven, but belt profile, dimensions, pulley ratios, and stiffness have not been selected or validated.
 
 **Impact:**
-- Encoder (joint) and motor (step count) disagree during direction changes.
-- PID loops may oscillate while correcting this “dead zone.”
+- Compliance, backlash, tooth loading, or poor tension may prevent the ±1° preliminary positioning target or cause tooth skipping.
 
 **Mitigation:**
-- **Unidirectional Approach:** Motion planning may need to approach targets from a single direction.
-- **DS Task:** Characterize backlash width (in degrees) during **Phase 5**.
+- Select belts and pulleys from manufacturer load ratings after motor/output torque and speed requirements are established.
+- Measure output-side backlash and deflection on the assembled joints; do not infer accuracy from motor step resolution.
 
 ---
 
@@ -156,7 +156,7 @@ DS may optimize trajectories that work only on this exact robot configuration.
 ## 5. Unknown Unknowns
 
 - **EMI vs Wi-Fi:** Will NEMA 23 coils act as antennas and jam ESP32 Wi-Fi?
-- **PS5 Controller Safety:** Can a user issue commands faster than the plastic arm can physically tolerate, snapping a gearbox?
+- **PS5 Controller Safety:** Can a user issue commands faster than the arm structure and belt transmissions can safely tolerate?
 
 ---
 
@@ -171,4 +171,4 @@ DS may optimize trajectories that work only on this exact robot configuration.
   If the I²C signal looks messy on an oscilloscope, **do not mount the encoders**.
 
 - **Phase 3 (Tractor):**  
-  If a NEMA 23 melts a PETG mount, **change materials before full arm assembly**.
+  If motor heat exceeds the verified material limit, **revise the mount material or cooling before full arm assembly**.

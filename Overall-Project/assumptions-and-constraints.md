@@ -15,12 +15,8 @@ These are the simplifications we accept to make the math solvable.
   We assume links are rigid, but we acknowledge **Joint 3 (Elbow)** will exhibit elastic deflection under the **2.0 kg max load**.  
   This deflection is assumed to be repeatable (consistent hysteresis).
 
-- **Gravity Compensation**  
-  We assume the passive spring on **J3** reduces the holding torque required by the **NEMA 17** motor to  
-  \[
-  < 60\% \text{ of its holding torque rating}
-  \]  
-  The spring does not need to be perfect-only sufficient to prevent thermal overload.
+- **J3 Gravity Load**
+  No gravity-assist spring is assumed in the preliminary load model. J3 uses a NEMA 23 carried by the moving upper-arm assembly and driven remotely by a belt. Any spring or counterbalance is optional pending updated geometry and torque analysis; it must not be used to claim motor feasibility before validation.
 
 - **Planar Base**  
   The mounting surface is assumed to be perfectly rigid and level.  

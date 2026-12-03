@@ -76,12 +76,12 @@ Materials, components, and tools required for the robotic arm project, organized
 | Item | Quantity | Notes |
 |------|---------|------|
 | High-torque servos | - | Removed - not used in the current architecture |
-| NEMA 23 stepper motors | 2 | J1, J2 |
-| NEMA 17 stepper motors | 2 | J3, J4 |
+| NEMA 23 stepper motors | 2 | J2, J3 |
+| NEMA 17 stepper motors | 2 | J1, J4 |
 | NEMA 11 stepper motors | 2 | J5, J6 |
-| Gearboxes (planetary / worm) | 6 | Per joint spec |
-| Gravity assist spring | 1 | Mandatory for J3 |
-| Shaft couplers | 6 | Motor-to-gearbox |
+| Belt drives and pulleys | 6 sets | Preliminary belt-driven joints; profiles, dimensions, and ratios TBD |
+| Gravity assist spring | TBD | Evaluate from finalized J3 load model; not a current requirement |
+| Motor-to-pulley hubs/couplers | TBD | Select after motor shaft and pulley interfaces are established |
 
 **Mini-projects in Phase 2:**  
 - Single-joint motion under load.  

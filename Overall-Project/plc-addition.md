@@ -43,7 +43,7 @@ All hardware already in your inventory.
 | Teensy 4.1 | Already owned | Motion controller for arm |
 | KW12-3 Limit Switches | Already owned | Part present sensor + home detection |
 | E-Stop Button | Already owned | Safety input to PLC |
-| TMC2209 + NEMA 17s | Already owned | Arm joints |
+| Stepper motors and drivers | Mixed candidates; exact models, inventory status, and assignments need confirmation | Current preliminary allocation is J1/J4 NEMA 17, J2/J3 NEMA 23, and J5/J6 NEMA 11 |
 | AS5600 Encoders | Already owned | Joint feedback |
 | 24V PSU | Already owned | Main power |
 | Capacitors + TVS Diodes | Already owned | Noise protection |

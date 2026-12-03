@@ -14,10 +14,10 @@ The J1 assembly will be designed around the following targets:
 | Parameter | Design Target | Status |
 | :--- | :--- | :--- |
 | **Payload capacity** | 2 kg | Target; requires validation |
-| **Arm reach** | Approximately 500 mm | Preferred target |
+| **Arm reach** | Approximately 500 mm | Preliminary requirement; requires validation |
 | **Rotation** | Up to 540° | Preferred, subject to cable routing |
-| **Gear reduction** | 10:1 | Initial baseline, not fixed |
-| **Main actuator** | NEMA 23, 3 Nm | Selected |
+| **Gear reduction** | TBD | Size after motor curve and full-arm loads are verified |
+| **Main actuator** | NEMA 17 | Preliminary allocation; model and torque capability unverified |
 | **Motor controller** | ESP32 initially, Teensy migration later | Development strategy |
 | **Position feedback** | Magnetic absolute encoder | Selected from available inventory |
 | **Construction** | Predominantly 3D printed | Design requirement |
@@ -32,15 +32,12 @@ The design should prioritize mechanical reliability, reasonable manufacturing co
 ## 2. Motor and Electronics Architecture
 
 ### J1 Motor
-* **Model:** STEPPERONLINE 23HS45-4204S
-* **Frame Size:** NEMA 23 stepper motor
-* **Holding Torque:** 3 Nm
-* **Rated Current:** 4.2 A
-* **Step Angle:** 1.8°
-* **Length:** Approximately 4.45 in
-* **Planned Driver:** DM556T
+* **Frame size:** NEMA 17, per the preliminary joint allocation
+* **Procurement-list candidate:** 1.5 A; listing advertises 59 N·cm (about 0.59 N·m)
+* **Exact model, mass, rotor inertia, and torque-speed curve:** Unconfirmed; listing figures are not verified datasheet data
+* **Driver candidate:** TMC2209 from the procurement plan; phase-current and supply compatibility are unverified
 
-This motor is the current J1 actuator selection. Its 3 Nm holding torque is not equivalent to 3 Nm of available torque at operating speed. Actual dynamic torque must be considered when evaluating acceleration and payload capacity.
+The previously documented NEMA 23 model and its 3 N·m holding-torque figure are not the J1 allocation. Do not use them to size J1. The preliminary J1 output torque target is in the mechanical-requirements document; verify the selected motor's available torque at operating speed.
 
 ### Controller Strategy
 The initial development will use the ESP32 because it is less expensive and easier to experiment with.
@@ -98,23 +95,18 @@ Use the **MT6701** as the preliminary choice if your breakout board exposes its 
 
 ## 4. Belt Drive and Gear Reduction
 
-The current 10:1 reduction is a reasonable starting point, but it should not be treated as a fixed design requirement.
+The belt-driven architecture is preliminary. The reduction ratio and belt hardware remain unselected pending a torque-speed and packaging analysis.
 
-For J1, I recommend a toothed synchronous belt drive rather than a friction belt or gear train.
+For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 
-### Recommended Belt Selection
+### Belt Design Inputs
 
 | Parameter | Recommendation |
 | :--- | :--- |
-| **Belt type** | GT3 synchronous timing belt |
-| **Pitch** | 5 mm (5MGT) |
-| **Initial width** | 15 mm |
-| **Belt material** | Reinforced rubber belt |
-| **Pulley material** | Polycarbonate (PC) |
-| **Reduction** | Approximately 10:1 |
-| **Tensioning** | Adjustable motor mount or tensioner |
-
-GT3 is attractive because it offers better positioning characteristics than conventional HTD profiles. However, the belt and pulley tooth profiles must match. Do not design a 5MGT pulley for a standard HTD 5M belt.
+| **Belt profile, pitch, and width** | TBD from transmitted torque, speed, tooth engagement, and manufacturer ratings |
+| **Belt and pulley materials** | TBD after load, wear, and manufacturability review |
+| **Reduction and pulley tooth counts** | TBD from output torque and speed requirements |
+| **Tensioning** | Provide an adjustable mount or tensioning feature if supported by final packaging |
 
 ### Why a Belt Drive?
 * Allows the motor to be positioned away from the joint.
@@ -130,20 +122,13 @@ Both pulleys can be 3D printed, but the motor pulley and output pulley need diff
 
 The output pulley should not simply be attached to a printed arm section and expected to carry all the joint loads. It needs a mechanically supported hub connected to the bearing-supported output structure.
 
-> **Important Design Decision:** The final belt width and pitch must be checked against transmitted torque, belt tension, tooth engagement, pulley diameter, and manufacturer load ratings. The 15 mm width is a preliminary selection, not a verified capacity.
+> **Important Design Decision:** Do not select belt pitch, width, or tooth counts until transmitted torque, belt tension, tooth engagement, and manufacturer load ratings are checked.
 
-### Is 10:1 Appropriate?
-For a 3 Nm motor:
+### Selecting the Reduction
+For a belt reduction:
 $$T_{\text{output}} = T_{\text{motor}} \times R \times \eta$$
 
-Assuming 10:1 reduction and 85% transmission efficiency:
-$$T_{\text{output}} = 3 \times 10 \times 0.85 = 25.5\text{ Nm}$$
-
-This is a theoretical estimate based on holding torque, not guaranteed dynamic output torque.
-
-The reduction ratio should ultimately be chosen based on the required J1 angular velocity, acceleration, reflected inertia, and available motor torque.
-
-I would initially CAD the assembly around 10:1 but make the pulley geometry replaceable so that other ratios can be tested without redesigning the entire joint.
+where $R$ is the reduction ratio and $\eta$ is transmission efficiency. Use the actual motor torque-speed curve at the required motor speed; holding torque alone is not a valid dynamic sizing value. The ratio must satisfy both the output torque and the 60°/s joint-speed target. Keep the pulley arrangement adaptable until those checks and belt ratings are complete.
 
 ---
 
@@ -209,7 +194,7 @@ A better arrangement would be:
 3. Metal fasteners securing the housing.
 4. A bearing-supported rotating output shaft.
 5. A large timing pulley connected to the rotating output structure.
-6. A smaller pulley driven by the NEMA 23 motor.
+6. A smaller pulley driven by the NEMA 17 motor.
 
 ### Base Mounting Recommendation
 For the first prototype, thick plywood is acceptable as a mounting foundation.
@@ -225,7 +210,7 @@ For the eventual version, an aluminum mounting plate would provide a more repeat
 ### Motor Orientation
 Your proposed motor orientation is reasonable.
 
-The NEMA 23 will be mounted vertically with:
+The NEMA 17 mounting orientation is not established. If mounted vertically, check:
 * Motor body above the mounting interface.
 * Shaft pointing downward.
 * Motor pulley below the motor mounting plane.
@@ -269,10 +254,11 @@ I would design the mechanical assembly to accommodate 540° if practical, but I 
 Your idea of keeping motors as close to the base as possible is correct from a mechanical design standpoint. The goal is to reduce the mass carried by each successive joint.
 
 ### Proposed Architecture
-* **J1:** NEMA 23 mounted at the base, driving the rotating assembly through a belt.
-* **J2:** Motor positioned as close to the shoulder/base as practical, transmitting torque through a belt.
-* **J3:** Motor positioned closer to the shoulder rather than directly at the elbow, if packaging permits.
-* **J4–J6:** Smaller motors positioned according to their torque requirements and wrist packaging constraints.
+* **J1:** NEMA 17 fixed to the stationary base, driving the rotating assembly through a belt.
+* **J2:** NEMA 23 at the shoulder assembly.
+* **J3:** NEMA 23 carried by the moving arm, mounted near the bottom of the J2 shoulder assembly and driving J3 remotely through a belt.
+* **J4:** NEMA 17; exact placement depends on torque and wrist packaging.
+* **J5–J6:** NEMA 11; placement depends on torque and wrist packaging.
 
 This approach reduces distal mass and therefore reduces the inertial loading on the shoulder and elbow joints.
 
@@ -295,13 +281,13 @@ The two primary goals are:
 
 These should remain the design targets, but we should not claim that the current motor selection guarantees them.
 
-For a 2 kg payload at 500 mm, the gravitational moment at a horizontal shoulder joint would be:
+The overall reach target is 500 mm from the J1 axis, with a preliminary 50 mm base-to-shoulder offset. The modeled payload moment at a horizontal J2 shoulder axis is therefore based on 450 mm:
 $$T = mgL$$
-$$T = (2)(9.81)(0.5) = 9.81\text{ Nm}$$
+$$T = (2)(9.81)(0.45) = 8.83\text{ N}\cdot\text{m}$$
 
-This excludes the weight of the arm links, motors, gripper, and acceleration loads.
+This is the payload contribution only; the mechanical-requirements calculation also includes the modeled link, motor, and gripper masses.
 
-> **Important Distinction:** This 9.81 Nm calculation applies to a horizontal shoulder axis, not directly to J1's vertical rotation axis. J1 must instead be evaluated for rotational inertia, acceleration torque, bearing loads, and overturning moments.
+> **Important Distinction:** This payload moment applies to a horizontal shoulder axis, not directly to J1's vertical rotation axis. J1 must instead be evaluated for rotational inertia, acceleration torque, bearing loads, and overturning moments.
 
 The 500 mm reach should therefore be treated as a preferred overall arm dimension, with the shoulder and elbow joints sized around the resulting loads.
 
@@ -320,19 +306,17 @@ This is the proposed direction to use when developing the initial CAD assembly.
 
 | Component | Current Decision |
 | :--- | :--- |
-| **J1 motor** | NEMA 23, 3 Nm |
-| **Motor driver** | DM556T |
+| **J1 motor** | NEMA 17; candidate listing advertises 1.5 A and 59 N·cm; exact model and dynamic torque unverified |
+| **Motor driver** | TMC2209 candidate; compatibility unverified |
 | **Initial controller** | ESP32 |
 | **Future controller** | Teensy 4.1 |
 | **J1 encoder** | MT6701 |
 | **Encoder mounting** | Directly measuring J1 output shaft |
-| **Belt** | GT3 synchronous belt |
-| **Belt pitch** | 5 mm preliminary |
-| **Belt width** | 15 mm preliminary |
-| **Pulley material** | PC |
+| **Belt profile, pitch, and width** | TBD by torque and speed verification |
+| **Pulley material** | TBD by load and wear verification |
 | **Structural material** | PC / PET-CF |
-| **Initial reduction** | 10:1 |
-| **Motor orientation** | Vertical, shaft pointing downward |
+| **Reduction** | TBD by torque-speed and packaging analysis |
+| **Motor orientation** | TBD after motor model and packaging are confirmed |
 | **Base** | Through-bolted plywood prototype |
 | **Bearing support** | Metal bearings in rigid printed housings |
 | **Rotation target** | Up to 540° |
@@ -352,7 +336,7 @@ These are the items that should be resolved during CAD development rather than a
 2. **Output shaft:** Determine shaft diameter, material, bearing interfaces, and pulley attachment.
 3. **Pulley dimensions:** Finalize tooth counts and center distance to achieve the desired reduction.
 4. **Belt sizing:** Verify belt width, allowable tension, and torque capacity.
-5. **Motor mount:** Develop an adjustable, rigid NEMA 23 mounting bracket.
+5. **Motor mount:** Develop an adjustable, rigid NEMA 17 mounting bracket.
 6. **Encoder mounting:** Design a concentric magnet mount and protected sensor housing.
 7. **Base attachment:** Finalize the through-bolt pattern and reinforcement.
 8. **Cable management:** Verify that 540° rotation is possible without cable interference.
@@ -365,8 +349,8 @@ These are the items that should be resolved during CAD development rather than a
 
 1. **Base mounting plate:** Establish the overall footprint and mounting interface.
 2. **Bearing-supported J1 housing:** Establish the fixed structure, bearing positions, and rotating shaft.
-3. **NEMA 23 motor mounting:** Position the motor vertically with its shaft pointing downward.
-4. **Belt and pulley assembly:** Start with a 10:1 reduction and make the pulley arrangement replaceable.
+3. **NEMA 17 motor mounting:** Establish its orientation and service access in the J1 layout.
+4. **Belt and pulley assembly:** Determine the ratio and belt dimensions only after motor torque-speed and belt capacity checks; keep the pulley arrangement adaptable.
 5. **Encoder assembly:** Integrate the MT6701 and magnet with the output shaft.
 6. **Rotating upper structure:** Design the interface that connects J1 to the rest of the arm.
 7. **CAD validation:** Check clearances, interference, assembly access, rotation limits, and mounting.
