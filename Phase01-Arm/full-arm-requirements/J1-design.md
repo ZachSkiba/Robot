@@ -16,7 +16,12 @@ The J1 assembly will be designed around the following targets:
 | **Payload capacity** | 2 kg | Target; requires validation |
 | **Arm reach** | Approximately 500 mm | Preliminary requirement; requires validation |
 | **Rotation** | Up to 540° | Preferred, subject to cable routing |
-| **Gear reduction** | TBD | Size after motor curve and full-arm loads are verified |
+| **Maximum joint speed** | $60^\circ/\text{s}$ | Preliminary system requirement |
+| **Angular acceleration** | $60^\circ/\text{s}^2$ | Preliminary system requirement |
+| **Expected duty cycle** | 25% intermittent | Preliminary target; thermal validation required |
+| **Positioning accuracy** | $\pm 1^\circ$ at each positioning-joint output | Preliminary target; not guaranteed by encoder resolution alone |
+| **Maximum TCP deflection** | 5 mm under rated static payload | Preliminary requirement |
+| **J1 gear reduction** | 6:1 | Preliminary candidate; dynamic torque and belt design are unverified |
 | **Main actuator** | NEMA 17 | 17HS19-2004S is the procurement candidate; actual unit and operating torque remain unverified |
 | **Motor controller** | ESP32 initially, Teensy migration later | Development strategy |
 | **Position feedback** | Magnetic absolute encoder | Selected from available inventory |
@@ -96,7 +101,7 @@ Use the **MT6701** as the preliminary choice if your breakout board exposes its 
 
 ## 4. Belt Drive and Gear Reduction
 
-The belt-driven architecture is preliminary. The reduction ratio and belt hardware remain unselected pending a torque-speed and packaging analysis.
+The belt-driven architecture is preliminary. The full-arm transmission calculation identifies 6:1 as a J1 reduction candidate, but it is not a validated selection. Belt hardware and pulley dimensions remain unselected pending torque-speed, load, and packaging checks.
 
 For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 
@@ -106,7 +111,8 @@ For J1, use a toothed synchronous belt drive in keeping with the preliminary sys
 | :--- | :--- |
 | **Belt profile, pitch, and width** | TBD from transmitted torque, speed, tooth engagement, and manufacturer ratings |
 | **Belt and pulley materials** | TBD after load, wear, and manufacturability review |
-| **Reduction and pulley tooth counts** | TBD from output torque and speed requirements |
+| **Reduction** | 6:1 preliminary candidate; verify against output torque and speed |
+| **Pulley tooth counts** | TBD after belt capacity and packaging checks |
 | **Tensioning** | Provide an adjustable mount or tensioning feature if supported by final packaging |
 
 ### Why a Belt Drive?
@@ -257,9 +263,11 @@ Your idea of keeping motors as close to the base as possible is correct from a m
 ### Proposed Architecture
 * **J1:** NEMA 17 fixed to the stationary base, driving the rotating assembly through a belt.
 * **J2:** NEMA 23 at the shoulder assembly.
-* **J3:** NEMA 23 carried by the moving arm, mounted near the bottom of the J2 shoulder assembly and driving J3 remotely through a belt.
+* **J3:** NEMA 23 carried by the moving upper-arm assembly near the bottom of the J2 shoulder assembly, driving J3 remotely through a belt. The preliminary load model places its center of mass 75 mm from the J2 axis; this is not assumed to be exactly on the axis.
 * **J4:** NEMA 17; exact placement depends on torque and wrist packaging.
-* **J5–J6:** NEMA 11; placement depends on torque and wrist packaging.
+* **J5:** NEMA 17; placement depends on torque and wrist packaging.
+* **J6:** NEMA 11; placement depends on torque and wrist packaging.
+* **Gripper:** Separate NEMA 11 actuator, distinct from the six positioning joints.
 
 This approach reduces distal mass and therefore reduces the inertial loading on the shoulder and elbow joints.
 
@@ -287,6 +295,12 @@ $$T = mgL$$
 $$T = (2)(9.81)(0.45) = 8.83\text{ N}\cdot\text{m}$$
 
 This is the payload contribution only; the mechanical-requirements calculation also includes the modeled link, motor, and gripper masses.
+
+The current mechanical model estimates J1's arm inertia as $0.88157\text{ kg}\cdot\text{m}^2$. At the preliminary angular acceleration of $60^\circ/\text{s}^2$ ($1.0472\text{ rad/s}^2$), this gives $0.9232\text{ N}\cdot\text{m}$ of acceleration torque and a $1.52\text{ N}\cdot\text{m}$ output-side design target after the stated friction allowance and design factor. With a 6:1 reduction and assumed 90% belt efficiency, the motor torque screen is approximately $0.281\text{ N}\cdot\text{m}$.
+
+At 6:1, the motor would run at 30 RPM for a $30^\circ/\text{s}$ output target and 60 RPM at the $60^\circ/\text{s}$ maximum. The available NEMA 17 curve begins at 90 RPM, so it does not verify torque at these J1 operating speeds; the 6:1 ratio remains a candidate, not a confirmed feasible selection. The calculation also excludes the J1 motor rotor, rotating platform, transmission hardware, and other unmodeled mass.
+
+The same full-arm model estimates a $20.92\text{ N}\cdot\text{m}$ static overturning moment at J1 in the fully extended horizontal configuration. Bearing reactions and base stability still require checks using the final support spacing, geometry, and base footprint.
 
 > **Important Distinction:** This payload moment applies to a horizontal shoulder axis, not directly to J1's vertical rotation axis. J1 must instead be evaluated for rotational inertia, acceleration torque, bearing loads, and overturning moments.
 
@@ -316,7 +330,7 @@ This is the proposed direction to use when developing the initial CAD assembly.
 | **Belt profile, pitch, and width** | TBD by torque and speed verification |
 | **Pulley material** | TBD by load and wear verification |
 | **Structural material** | PC / PET-CF |
-| **Reduction** | TBD by torque-speed and packaging analysis |
+| **Reduction** | 6:1 preliminary candidate; verify torque at operating speed and finalize after belt/package checks |
 | **Motor orientation** | TBD after motor model and packaging are confirmed |
 | **Base** | Through-bolted plywood prototype |
 | **Bearing support** | Metal bearings in rigid printed housings |
