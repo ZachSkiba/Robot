@@ -31,7 +31,7 @@ Estimate weight, center of mass, moment of inertia, and moment-arm distance from
 * Arm is horizontal, so listed distances act as gravitational moment arms.
 * The J1 NEMA 17 housing is fixed to the stationary base and is excluded from the moving-arm loads. Joint housings, transmission hardware, and cables are excluded until their masses and locations are established.
 
-> **Mass Note:** Motor masses are budget placeholders from the previous estimate, not all verified model-specific values. Confirm the exact purchased motor models and datasheet masses before treating these calculations as design loads.
+> **Mass Note:** Candidate listing masses now match the motor masses used in this model: 390 g for the NEMA 17, approximately 1.68 kg for the NEMA 23, and 115 g for the NEMA 11. Confirm the actual purchased models and revisions before treating these calculations as final design loads.
 
 #### 4.2 Gravitational Torque at J2
 
@@ -138,7 +138,7 @@ where:
 * The J3 motor body is carried by the moving upper-arm assembly. Its preliminary COM is 75 mm from J2, not at the J2 axis or at the J3 elbow.
 * The J1 NEMA 17 motor body is fixed to the stationary base and is excluded from moving-arm inertia. Its rotor inertia is not included.
 * Links are modeled as uniform members.
-* Motors, gripper, and payload are modeled as point masses at the estimated centers of mass; motor-body centroidal inertia and rotor inertia are excluded. Exact motor masses remain to be verified against selected models.
+* Motors, gripper, and payload are modeled as point masses at the estimated centers of mass; motor-body centroidal inertia and rotor inertia are excluded. The candidate NEMA 11 rotor inertia is listed as $8.5 \times 10^{-7}\text{ kg}\cdot\text{m}^2$; its reflected contribution depends on the unselected transmission ratio. NEMA 17 rotor inertia is unverified, and NEMA 23 rotor-inertia data are inconsistent between references.
 * Joint housings, transmission hardware, and cables from the mass budget are excluded from these load and inertia sums because their centers of mass are not established. The resulting calculations are lower-bound modeled-component estimates.
 * Joint axes provisionally follow a conventional articulated arrangement: J1 vertical, J2 and J3 horizontal pitch axes, J4 wrist pitch, and J5/J6 wrist rotation axes approximately along the forearm/tool centerline.
 
@@ -411,7 +411,15 @@ Approximate motor torque for a belt reduction is:
 
 $$T_{\text{motor}} = \frac{T_{\text{output}}}{R\eta}$$
 
-where $R$ is reduction ratio and $\eta$ is transmission efficiency. Procurement entries advertise 3.0 N·m for the NEMA 23, 59 N·cm (0.59 N·m) and 1.5 A for the NEMA 17, and 33 oz·in (about 0.233 N·m) for the NEMA 11. These are seller-listing values, not verified datasheet data or torque-speed curves. The NEMA 23 and NEMA 11 rated currents are not identified in the procurement entries; exact models and physical availability remain unconfirmed.
+where $R$ is reduction ratio and $\eta$ is transmission efficiency. The candidate models and supplied listing data are:
+
+| Candidate motor | Holding torque | Rated current | Listing mass |
+| :--- | ---: | ---: | ---: |
+| STEPPERONLINE 17HS19-2004S (NEMA 17) | 0.59 N·m | 2.0 A/phase | 390 g |
+| STEPPERONLINE 23HS45-4204S (NEMA 23) | 3.0 N·m | 4.2 A/phase | approximately 1.68 kg |
+| YEJMKJ B0FHHSVXQ7 (NEMA 11) | 0.080 N·m | 0.8 A/phase | 115 g |
+
+These are candidate listing values; confirm the actual inventory and exact revisions. The NEMA 11 listing specifies 8 N·cm (11.33 oz·in), not 33 oz·in. Its listed operating range of 0–600 RPM is not a torque-speed curve and does not guarantee usable torque throughout that range.
 
 As a static screening calculation only, assuming 90% belt efficiency, the minimum reduction needed to meet each output target at the listed holding torque would be:
 
@@ -421,9 +429,26 @@ As a static screening calculation only, assuming 90% belt efficiency, the minimu
 | J2 (NEMA 23) | 3.0 N·m | 9.9:1 |
 | J3 (NEMA 23) | 3.0 N·m | 4.5:1 |
 | J4 (NEMA 17) | 0.59 N·m | 5.7:1 |
-| J5 (NEMA 11) | 0.233 N·m | 9.1:1 |
-| J6 (NEMA 11) | 0.233 N·m | 8.8:1 |
+| J5 (NEMA 11) | 0.080 N·m | 26.5:1 |
+| J6 (NEMA 11) | 0.080 N·m | 25.7:1 |
 
-These are not selected ratios or feasibility proof. Holding torque is a zero-speed rating; at the required 60°/s joint speed, motor speed rises with reduction and available stepper torque falls. The ratios above therefore understate the reduction potentially required. In particular, J2 would require almost 3.0 N·m at the motor even at 9.9:1 and 90% efficiency, leaving no demonstrated operating-speed margin. J5/J6 also have little apparent holding-torque margin. No joint can yet be declared feasible from the repository data.
+These are holding-torque-only lower bounds, not selected ratios or feasibility proof. At 60°/s joint speed (10 RPM output), the J5/J6 ratios imply about 265/257 RPM at the motor; the NEMA 11 has no available torque-speed curve to establish its torque there. This is a material reduction from the prior, incorrect 0.233 N·m assumption.
 
-* **Step 6 Outcome & Limitations:** J2 is most demanding (26.80 N·m preliminary output target), followed by J3 (12.27 N·m); J4–J6 remain sensitive to wrist geometry and payload pose; J1 requires bearing and freestanding-base stability checks in addition to drive torque. Final sizing requires exact motor models and torque-speed curves, selected drivers and supply capacity, transmission ratios and efficiencies, motor rotor inertias, measured/CAD component centers of mass, and the missing joint housing, cable, and belt loads. Duty-cycle/thermal capacity and the 5 mm tool-deflection target also need validation.
+The supplied manufacturer-associated curve data are approximate and conditional (NEMA 17: OYOSTEPPER; NEMA 23: STEPPERONLINE). Verify the exact curve documents and test setup against the actual motor revisions:
+
+| Motor and test conditions | Speed (RPM) | Torque (N·m) |
+| :--- | ---: | ---: |
+| NEMA 17, 24 V, 2 A/phase, half-step | 90 | 0.43 |
+|  | 150 | 0.42 |
+|  | 300 | 0.42 |
+|  | 450 | 0.39 |
+|  | 600 | 0.33 |
+|  | 750 | 0.23 |
+| NEMA 23, 36 V, 4.2 A/phase, half-step | 60 | 2.50 |
+|  | 150 | 2.31 |
+|  | 300 | 2.07 |
+|  | 420 | 1.84 |
+
+Illustrative comparison at 90% belt efficiency, using only the supplied curve points: J4 at 9:1 runs the NEMA 17 at 90 RPM and yields approximately 3.48 N·m at the output versus its 3.02 N·m target. J2 at 15:1 and J3 at 6:1 would yield approximately 31.2 N·m and 13.5 N·m under the NEMA 23 curve conditions, against 26.80 N·m and 12.27 N·m targets. These are not selected ratios, and the NEMA 23 results are not applicable to the currently listed 24 V supply without confirming or changing the power configuration. Driver current settings, exact curve documents, motor revisions, duty-cycle heating, tolerances, and operating margin remain unresolved; none of these examples establishes feasibility.
+
+* **Step 6 Outcome & Limitations:** J2 is most demanding (26.80 N·m preliminary output target), followed by J3 (12.27 N·m). The corrected NEMA 11 candidate requires about 26:1 static reduction for J5/J6, but dynamic capacity cannot be assessed without its torque-speed curve. The NEMA 17/NEMA 23 curve points are conditional and do not validate the proposed drivers or supply. Final sizing still requires confirmed hardware/revisions, compatible drivers and supply, selected ratios and efficiencies, remaining rotor-inertia data, measured/CAD component centers of mass, and the missing joint housing, cable, and belt loads. Duty-cycle/thermal capacity and the 5 mm tool-deflection target also need validation.

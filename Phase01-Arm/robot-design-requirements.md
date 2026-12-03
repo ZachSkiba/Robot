@@ -60,26 +60,28 @@ Mount the J3 motor as close to the J2 axis as practical, but do not model its ce
 
 These are procurement-list claims and proposed pairings, not verified datasheet values or confirmation that the listed parts are on hand.
 
-| Motor allocation | Information in procurement listing | Candidate driver | Remaining checks |
+| Motor allocation | Candidate model and listing data | Candidate driver | Remaining checks |
 | :--- | :--- | :--- | :--- |
-| J1/J4 NEMA 17 | 1.5 A; listing advertises 59 N·cm (about 0.59 N·m) | TMC2209 | Confirm exact motor/driver models, phase-current setting, supply compatibility, and torque-speed curve |
-| J2/J3 NEMA 23 | 3.0 N·m advertised; rated current is not identified in the procurement entry | DM556T | Confirm exact motor/driver models, phase current, supply compatibility, and torque-speed curve |
-| J5/J6 NEMA 11 | Listing advertises 33 oz·in (about 0.233 N·m); rated current is not identified | TMC2209 | Confirm exact motor/driver models, phase-current setting, supply compatibility, and torque-speed curve |
+| J1/J4 NEMA 17 | STEPPERONLINE 17HS19-2004S; 0.59 N·m holding torque, 2.0 A/phase, 390 g | TMC2209 | Confirm these are the actual units; verify driver current, supply, and 24 V torque-speed conditions |
+| J2/J3 NEMA 23 | STEPPERONLINE 23HS45-4204S; 3.0 N·m holding torque, 4.2 A/phase, approximately 1.68 kg | DM556T | Confirm motor revision and driver/supply compatibility; available curve is specified at 36 V |
+| J5/J6 NEMA 11 | YEJMKJ, ASIN B0FHHSVXQ7; 0.080 N·m holding torque, 0.8 A/phase, 115 g; rotor inertia 8.5 × 10⁻⁷ kg·m² | TMC2209 | Confirm these are the actual units and verify driver current; no torque-speed curve is available |
 
-The procurement plan lists six TMC2209 drivers and two DM556T drivers, but does not establish that the components are owned or electrically compatible with the selected motors. Do not treat these pairings as final until motor phase current, driver limits, supply voltage, thermal conditions, and signal-interface requirements are checked. The motor mass values below remain legacy placeholders because exact selected models and verified mass specifications are not established.
+The supplied NEMA 17 curve is reported at 24 V and 2 A/phase; the NEMA 23 curve is reported at 36 V and 4.2 A/phase. The listed system supply is 24 V, so the NEMA 23 curve does not establish performance with that supply. NEMA 23 reference data differ on winding resistance/inductance (0.9 Ω/3.8 mH versus 0.88 Ω/3.4 mH), and rotor inertia is not consistently listed; verify the exact revision before using those values. The procurement plan lists six TMC2209 drivers and two DM556T drivers, but does not establish that the components are owned or electrically compatible with the motors.
+
+Other supplied listing values relevant to electrical sizing are 1.4 Ω and 3.0 mH ±20% for the NEMA 17, and 6.1 Ω and 4.2 mH ±20% for the NEMA 11. Verify these against the actual units and driver documentation before setting current or selecting the supply.
 
 #### Preliminary Motor Mass Budget
 
-The following values carry forward the previous budget only; they are not all verified model-specific masses. Motor brackets and transmission hardware are excluded.
+The motor masses are candidate listing values; the robot total remains preliminary because other component masses are allowances and the actual installed motors are unconfirmed. Motor brackets and transmission hardware are excluded.
 
 | Joint | Motor | Budget Mass | Basis / Status |
 | :--- | :--- | :--- | :--- |
-| **J1** | NEMA 17 | 0.390 kg | Legacy estimate; exact J1 motor model and mass unconfirmed |
-| **J2** | NEMA 23 | 1.68 kg | Legacy candidate-motor estimate; exact model and mass unconfirmed |
-| **J3** | NEMA 23 | 1.68 kg | Provisional placeholder matching J2's estimate; exact model and mass unconfirmed |
-| **J4** | NEMA 17 | 0.390 kg | Legacy estimate; exact J4 motor model and mass unconfirmed |
-| **J5** | NEMA 11 | 0.115 kg | Legacy estimate; verify against the selected motor datasheet |
-| **J6** | NEMA 11 | 0.115 kg | Legacy estimate; verify against the selected motor datasheet |
+| **J1** | NEMA 17 | 0.390 kg | Candidate 17HS19-2004S listing mass; confirm actual unit |
+| **J2** | NEMA 23 | 1.68 kg | Approximate candidate 23HS45-4204S listing mass; confirm actual unit/revision |
+| **J3** | NEMA 23 | 1.68 kg | Approximate candidate 23HS45-4204S listing mass; confirm actual unit/revision |
+| **J4** | NEMA 17 | 0.390 kg | Candidate 17HS19-2004S listing mass; confirm actual unit |
+| **J5** | NEMA 11 | 0.115 kg | Candidate YEJMKJ listing mass; confirm actual unit |
+| **J6** | NEMA 11 | 0.115 kg | Candidate YEJMKJ listing mass; confirm actual unit |
 | **Motor subtotal** | | **4.37 kg** | Preliminary budget, not a verified inventory total |
 
 The procurement list identifies two NEMA 23s, three NEMA 17s, and two NEMA 11s, but lists the NEMA 23 and NEMA 11 purchases under “Buy Later” and does not confirm that the units are on hand. This allocation uses two NEMA 17s, two NEMA 23s, and two NEMA 11s, leaving one NEMA 17 as a spare/test motor if the listed quantities are acquired.
@@ -92,12 +94,12 @@ Initial allowances are design targets to validate and update in Autodesk Invento
 
 | Component | Estimated Mass | Basis |
 | :--- | :--- | :--- |
-| **J1 motor (NEMA 17)** | 0.390 kg | Legacy placeholder; exact model and mass unconfirmed |
-| **J2 motor (NEMA 23)** | 1.68 kg | Candidate-motor estimate; confirm exact model and mass |
-| **J3 motor (NEMA 23)** | 1.68 kg | Candidate-motor estimate; confirm exact model and mass |
-| **J4 motor (NEMA 17)** | 0.390 kg | Legacy placeholder; exact model and mass unconfirmed |
-| **J5 motor (NEMA 11)** | 0.115 kg | Legacy placeholder; exact model and mass unconfirmed |
-| **J6 motor (NEMA 11)** | 0.115 kg | Legacy placeholder; exact model and mass unconfirmed |
+| **J1 motor (NEMA 17)** | 0.390 kg | Candidate 17HS19-2004S listing mass; confirm actual unit |
+| **J2 motor (NEMA 23)** | 1.68 kg | Approximate candidate 23HS45-4204S listing mass; confirm actual unit/revision |
+| **J3 motor (NEMA 23)** | 1.68 kg | Approximate candidate 23HS45-4204S listing mass; confirm actual unit/revision |
+| **J4 motor (NEMA 17)** | 0.390 kg | Candidate 17HS19-2004S listing mass; confirm actual unit |
+| **J5 motor (NEMA 11)** | 0.115 kg | Candidate YEJMKJ listing mass; confirm actual unit |
+| **J6 motor (NEMA 11)** | 0.115 kg | Candidate YEJMKJ listing mass; confirm actual unit |
 | **Upper arm structure** | 0.50 kg | Allowance / Inventor CAD |
 | **Forearm structure** | 0.40 kg | Allowance / Inventor CAD |
 | **J1 mechanical assembly** | 0.60 kg | Allowance / CAD |
@@ -109,11 +111,11 @@ Initial allowances are design targets to validate and update in Autodesk Invento
 | **Two-finger gripper** | 0.35 kg | Provisional estimate / CAD |
 | **Wiring and cables** | 0.25 kg | Allowance |
 | **Wood base plate** | 1.50 kg | Provisional estimate |
-| **Estimated robot mass** | **9.17 kg** | Preliminary estimate using the motor placeholders above; not verified |
+| **Estimated robot mass** | **9.17 kg** | Preliminary estimate using candidate listing masses and non-motor allowances |
 | **Payload** | 2.00 kg | Design target |
-| **Estimated loaded mass** | **11.17 kg** | Preliminary estimate using the motor placeholders above; not verified |
+| **Estimated loaded mass** | **11.17 kg** | Preliminary estimate using candidate listing masses and non-motor allowances |
 
-The non-motor allowances in this table total 4.80 kg. The unloaded estimate is therefore $4.80 + 4.37 = 9.17$ kg, and the rated-payload estimate is 11.17 kg. The allocation changes which joints carry the 1.68 kg and 0.390 kg placeholders but not their current subtotal. These totals remain provisional until exact motor models, measured component masses, and CAD assembly mass properties are confirmed.
+The non-motor allowances in this table total 4.80 kg. The unloaded estimate is therefore $4.80 + 4.37 = 9.17$ kg, and the rated-payload estimate is 11.17 kg. The supplied candidate listing masses match the previous mass placeholders, so the estimated totals do not change. Actual motor inventory, exact revisions, measured component masses, and CAD assembly mass properties still require confirmation.
 
 * **J1 axis vs. payload:** J1 rotates vertically, so payload weight does not act as a direct joint torque the way it does at J2, but mass distribution still governs J1 rotational inertia, bearing loads, and base overturning moment. The J1 motor housing is fixed to the base and is not part of the rotating-arm inertia.
 * **Freestanding stability:** Size the base footprint and mass from the combined center of mass in the worst-case reach configuration to prevent tipping.

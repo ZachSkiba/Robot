@@ -17,7 +17,7 @@ The J1 assembly will be designed around the following targets:
 | **Arm reach** | Approximately 500 mm | Preliminary requirement; requires validation |
 | **Rotation** | Up to 540° | Preferred, subject to cable routing |
 | **Gear reduction** | TBD | Size after motor curve and full-arm loads are verified |
-| **Main actuator** | NEMA 17 | Preliminary allocation; model and torque capability unverified |
+| **Main actuator** | NEMA 17 | 17HS19-2004S is the procurement candidate; actual unit and operating torque remain unverified |
 | **Motor controller** | ESP32 initially, Teensy migration later | Development strategy |
 | **Position feedback** | Magnetic absolute encoder | Selected from available inventory |
 | **Construction** | Predominantly 3D printed | Design requirement |
@@ -33,8 +33,9 @@ The design should prioritize mechanical reliability, reasonable manufacturing co
 
 ### J1 Motor
 * **Frame size:** NEMA 17, per the preliminary joint allocation
-* **Procurement-list candidate:** 1.5 A; listing advertises 59 N·cm (about 0.59 N·m)
-* **Exact model, mass, rotor inertia, and torque-speed curve:** Unconfirmed; listing figures are not verified datasheet data
+* **Procurement-list candidate:** STEPPERONLINE 17HS19-2004S; 2.0 A/phase, 390 g, and 59 N·cm (about 0.59 N·m) holding torque
+* **Rotor inertia:** Unverified
+* **Torque-speed data:** Candidate curve reported at 24 V, 2 A/phase, half-step; verify against the exact motor and driver configuration
 * **Driver candidate:** TMC2209 from the procurement plan; phase-current and supply compatibility are unverified
 
 The previously documented NEMA 23 model and its 3 N·m holding-torque figure are not the J1 allocation. Do not use them to size J1. The preliminary J1 output torque target is in the mechanical-requirements document; verify the selected motor's available torque at operating speed.
@@ -306,7 +307,7 @@ This is the proposed direction to use when developing the initial CAD assembly.
 
 | Component | Current Decision |
 | :--- | :--- |
-| **J1 motor** | NEMA 17; candidate listing advertises 1.5 A and 59 N·cm; exact model and dynamic torque unverified |
+| **J1 motor** | STEPPERONLINE 17HS19-2004S candidate; 2.0 A/phase, 390 g, and 59 N·cm listed; verify actual unit and dynamic performance |
 | **Motor driver** | TMC2209 candidate; compatibility unverified |
 | **Initial controller** | ESP32 |
 | **Future controller** | Teensy 4.1 |

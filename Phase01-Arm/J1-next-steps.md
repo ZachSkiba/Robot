@@ -124,7 +124,7 @@ For each motor, collect:
 * Maximum practical operating speed
 * Physical dimensions and mass
 
-The preliminary allocation assigns a NEMA 17 to J1, but the exact motor model, purchase status, and torque-speed curve are not confirmed. Candidate NEMA 23 motors are assigned to J2 and J3; their listed holding-torque values do not establish available torque at operating speed. Verify model identity, driver compatibility, and torque-speed data for every joint before selecting reductions.
+The preliminary allocation assigns a STEPPERONLINE 17HS19-2004S candidate to J1 (2.0 A/phase, 0.59 N·m listed holding torque, 390 g). Confirm that this is the actual motor on hand and that the 24 V, 2 A/phase curve applies with the selected driver. Candidate NEMA 23 motors are assigned to J2 and J3; their 36 V torque-speed curve does not establish performance with the currently listed 24 V supply. Verify motor identity, driver compatibility, and operating torque before selecting reductions.
 
 ### Step 8. Calculate the Reduction Ratio for Each Joint
 For a belt-driven joint, the ideal relationship is:
