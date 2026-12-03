@@ -13,7 +13,7 @@
 The motor allocation is preliminary, and exact models, torque-speed curves, rotor inertias, duty-cycle ratings, and inventory status are not confirmed. Holding-torque listings do not establish the torque available at the required joint speed.
 
 **Context:**  
-The arm uses NEMA 17 at J1/J4, NEMA 23 at J2/J3, and NEMA 11 at J5/J6. Printed structural parts are near the motors and transmissions.
+The preliminary allocation is NEMA 17 at J1/J4/J5, NEMA 23 at J2/J3, and NEMA 11 at J6 plus the separate gripper. Printed structural parts are near the motors and transmissions.
 
 **Impact:**
 - A motor may miss steps, overheat, or fail to meet the payload and speed targets.

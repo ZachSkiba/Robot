@@ -30,7 +30,7 @@ The intent is not just to make motors move, but to create a scalable engineering
 ## Project Scope (High Level)
 
 ### In Scope
-- **6-DOF Mechanics (preliminary):** J1/J4 NEMA 17, J2/J3 NEMA 23, J5/J6 NEMA 11; belt-driven joints. Motor sizing and transmissions remain unvalidated.
+- **6-DOF Mechanics (preliminary):** J1/J4/J5 use NEMA 17, J2/J3 use NEMA 23, and J6 plus the separate gripper use NEMA 11. Joints are belt-driven; motor sizing and transmissions remain unvalidated.
 - **Split-Brain Firmware:** PlatformIO project with distinct environments for Motion Core (Teensy) and Comms Bridge (ESP32).
 - **Telemetry Pipeline:** Real-time logging of position, velocity, and error metrics via Wi-Fi/USB.
 - **Teleoperation:** Human-in-the-loop control via PS5 controller for data collection.

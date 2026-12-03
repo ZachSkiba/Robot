@@ -22,16 +22,17 @@ Split-Brain, Hard Real-Time, Safety-Critical
 
 ## 2. Mechanical Layout (Preliminary Allocation)
 
-This preliminary motor allocation supersedes earlier motor and transmission assignments in this section. Motor models, torque capability, transmissions, and placements remain to be validated; use the mechanical-requirements document for the current load assumptions.
+This preliminary motor allocation supersedes earlier motor and transmission assignments in this section. The candidate motor models, torque capability, transmissions, and placements remain to be validated; use the full-arm requirements for the current load assumptions. The gripper is a separate actuator, not a seventh joint.
 
 | Joint | Motor | Transmission | Placement | Notes |
 |-------|-------|-------------|-----------|-------|
-| Base rotation (J1) | NEMA 17 | Belt-driven; ratio TBD | Fixed to stationary base | Drives rotating assembly |
-| Shoulder (J2) | NEMA 23 | Belt-driven; ratio TBD | Shoulder assembly | Motor model and output capacity unverified |
-| Elbow (J3) | NEMA 23 | Remote belt drive; ratio TBD | Moving arm near the bottom of the J2 shoulder assembly | Motor is not mounted on the stationary base or directly at the elbow |
-| Wrist articulation (J4) | NEMA 17 | Belt-driven; ratio TBD | TBD in wrist packaging | Motor model and output capacity unverified |
-| Wrist rotation (J5) | NEMA 11 | Belt-driven; ratio TBD | TBD in wrist packaging | Motor model and output capacity unverified |
-| Tool rotation (J6) | NEMA 11 | Belt-driven; ratio TBD | TBD in wrist/tool packaging | Motor model and output capacity unverified |
+| Base rotation (J1) | NEMA 17 | Belt-driven; 6:1 preliminary | Fixed to stationary base | Detailed belt-length value is inconsistent in the J1 design document; verify before release |
+| Shoulder (J2) | NEMA 23 | Belt-driven; 20:1 candidate | Shoulder assembly | Ratio and output capacity unverified |
+| Elbow (J3) | NEMA 23 | Remote belt drive; 12:1 candidate | Moving arm near the bottom of the J2 shoulder assembly | Motor is carried by the moving arm, not the stationary base or elbow |
+| Wrist articulation (J4) | NEMA 17 | Belt-driven; 12:1 candidate | Proximal forearm or near J3 | Placement and output capacity unverified |
+| Wrist rotation (J5) | NEMA 17 | Belt-driven; 12:1 candidate | Proximal forearm or near J3 | Placement and output capacity unverified |
+| Tool rotation (J6) | NEMA 11 | Belt-driven; 20:1 candidate | Near wrist/tool | Motor model and output capacity unverified |
+| Gripper (separate actuator) | NEMA 11 | Transmission ratio TBD | Near gripper | Not counted among the six arm joints |
 
 ---
 
@@ -43,8 +44,8 @@ This preliminary motor allocation supersedes earlier motor and transmission assi
 |-----------|-----------------|---------------------------|
 | Master | Teensy 4.1 | DIN rail mount. USB power only (isolated from 24 V) |
 | Safety | Physical E-Stop Button | NC relay directly cuts driver EN lines and/or 24 V motor power (logic-independent) |
-| NEMA 23 Drivers | 2 × DM556T listed candidate | Intended for J2/J3; verify motor current, supply, and signal compatibility |
-| NEMA 17/NEMA 11 Drivers | 4 × TMC2209 listed candidate | Candidate assignment for J1/J4 and J5/J6; verify motor current and driver compatibility |
+| NEMA 23 Drivers | 2 × DM556 listed candidates | Intended for J2/J3; verify exact model, motor current, supply, and signal compatibility |
+| NEMA 17/NEMA 11 Drivers | 6 × TMC2209 listed candidates | Five assigned to J1/J4/J5/J6 and the gripper; one is spare. Verify current and thermal compatibility |
 | Driver Faults | DM556 / TMC fault outputs | Wired to Teensy input → immediate step disable + driver + debouncing/filtering + inhibit |
 | Power | 24 V 15 A PSU | Star grounding point is mandatory |
 | Wi-Fi Power | ESP32-C3 via dedicated LDO | Prevents RF noise injection into logic rails |
@@ -212,7 +213,7 @@ This defines the path from “Moving” → “Research Grade.”
 - Do not connect motors until this works  
 
 **Phase 3: Tractor (Base Assembly)**  
-- Validate the candidate DM556T drivers with the J2/J3 NEMA 23 motors; confirm compatible drivers for J1/J4/J5/J6
+- Validate the candidate DM556 drivers with the J2/J3 NEMA 23 motors and TMC2209 candidates with the J1/J4/J5/J6 NEMA 17/NEMA 11 motors and separate gripper
 - Jog heavy loads using trapezoidal profiles  
 - Check EMI resets, driver fault handling, E-Stop cut dominance  
 

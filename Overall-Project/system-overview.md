@@ -104,8 +104,10 @@ Safety is enforced hierarchically. A lower layer always overrides a higher layer
 - **Power:** Powered by independent LDO to prevent RF noise from injecting into the Teensy's ADC rails
 
 ### 3. Drivers & Actuators
-- **Base (J1-J2):** NEMA 23 + DM556T (Industrial, external)  
-- **Arm (J3-J6):** NEMA 17/11 + TMC2209 (Silent, UART-configurable)  
+- **J1/J4/J5:** NEMA 17 with TMC2209 driver candidates
+- **J2/J3:** NEMA 23 with DM556 driver candidates
+- **J6 and separate gripper:** NEMA 11 with TMC2209 driver candidates
+- **J3 placement:** NEMA 23 carried by the moving arm near the J2 shoulder axis and belt-driving the elbow remotely
 - **Protection:** Every driver input has a 100µF Capacitor to absorb regenerative braking voltage spikes
 
 ---

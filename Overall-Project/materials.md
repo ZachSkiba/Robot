@@ -57,13 +57,14 @@ Materials, components, and tools required for the robotic arm project, organized
 
 | Item | Quantity | Notes |
 |------|---------|------|
-| Aluminum / steel structural members | As required | Final arm links and brackets |
+| 3D-printed structural components | As required | Primary structural material; material, print orientation, and load capacity require validation |
+| Metal hardware and reinforcement | As required | Fasteners, inserts, shafts, and reinforcement as established by load analysis |
 | Screws, nuts, washers (M3, M4) | 50+ | For joints and mounts |
-| Bearings (ball or crossed roller) | 4–12 | Joint smooth motion |
+| Bearings | TBD | Select from finalized joint loads and geometry |
 | Shaft collars | 4–6 | Motor to joint connection |
-| Base plate (metal) | 1 | Rigid, grounded |
+| Freestanding base | 1 | Stability, footprint, and any ballast to be verified |
 | End-effector mounting plate | 1 | Tool interface |
-| 3D printer filament | 1–2 spools | Optional - non-load-bearing parts only |
+| 3D printer filament | 1–2 spools | Primary structural prototype material; final material and process TBD |
 
 **Mini-projects in Phase 1:**  
 - Dry-fit mechanical joints (no power).  
@@ -77,10 +78,10 @@ Materials, components, and tools required for the robotic arm project, organized
 |------|---------|------|
 | High-torque servos | - | Removed - not used in the current architecture |
 | NEMA 23 stepper motors | 2 | J2, J3 |
-| NEMA 17 stepper motors | 2 | J1, J4 |
-| NEMA 11 stepper motors | 2 | J5, J6 |
+| NEMA 17 stepper motors | 3 | J1, J4, J5 |
+| NEMA 11 stepper motors | 2 | J6 and separate gripper actuator |
 | Belt drives and pulleys | 6 sets | Preliminary belt-driven joints; profiles, dimensions, and ratios TBD |
-| Gravity assist spring | TBD | Evaluate from finalized J3 load model; not a current requirement |
+| Gravity assist spring | Optional, TBD | Not included in the baseline load model; consider only after updated analysis |
 | Motor-to-pulley hubs/couplers | TBD | Select after motor shaft and pulley interfaces are established |
 
 **Mini-projects in Phase 2:**  
@@ -95,8 +96,8 @@ Materials, components, and tools required for the robotic arm project, organized
 |------|---------|------|
 | Teensy 4.1 | 1 | Motion core |
 | ESP32-C3 | 1 | Wi-Fi telemetry |
-| DM556T drivers | 2 | J1, J2 |
-| TMC2209 drivers | 4 | J3–J6 |
+| DM556 drivers | 2 | Candidate drivers for J2/J3 NEMA 23 motors |
+| TMC2209 drivers | 6 | Five candidates for J1/J4/J5/J6 and gripper; one listed spare |
 | 24 V power supply (15 A) | 1 | Headroom required |
 | Physical E-stop (NC) | 1 | Logic-independent |
 | Safety relay | 1 | Cuts EN or 24 V |

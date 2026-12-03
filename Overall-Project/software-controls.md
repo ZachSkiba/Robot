@@ -67,7 +67,7 @@ Use Teensy 4.1 + PlatformIO for all hard real-time motor control and ROS2 + Pyth
   - **Default** (team / lab machines): Ubuntu 22.04 LTS (bare-metal preferred).  
   - **Hybrid laptops (Flow X16):** WSL2 Ubuntu first; dual-boot native Ubuntu only if required.  
 - **MCU:** Teensy 4.1 (600 MHz).  
-- **Motor drivers:** TMC2209 for small motors; DM556 for high-torque NEMA23 (base/shoulder).  
+- **Motor drivers:** TMC2209 candidates for J1/J4/J5 (NEMA 17), J6 and the separate gripper (NEMA 11); DM556 candidates for the J2/J3 NEMA 23 motors. Driver compatibility remains to be verified.
 - **Encoders:** Prefer SPI absolute (AS5047P). If AS5600 (I²C), follow I²C rules.  
 - **Network:** Ethernet for final; USB CDC OK for bring-up (WSL2 supports USB passthrough via `usbipd`).  
 - **Safety:** Safety relay with feedback contacts, physical E-Stop, inline fuse, decoupling caps and TVS diodes per cart.

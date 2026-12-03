@@ -47,7 +47,7 @@ These are the simplifications we accept to make the math solvable.
   The Teensy must buffer sufficient motion data to survive these gaps.
 
 - **Kinematic Decoupling**  
-  The Wrist assembly (**J4/J5/J6**) is assumed to have sufficiently low mass such that its dynamics do not significantly perturb the **Base/Shoulder (J1/J2)** control loops.
+  Do not assume the wrist assembly (**J4/J5/J6**) has negligible mass or dynamic effect. Include its components at their modeled positions in load and inertia calculations; update those calculations when CAD mass properties are available.
 
 ---
 

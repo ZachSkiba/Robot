@@ -19,12 +19,12 @@ The "Split-Brain" Reality assumes a distributed control topology:
 ---
 
 ### Mechanical & Physical Design
-- **6-DOF Configuration:** 6 active joints (Base, Shoulder, Elbow, Wrist P, Wrist R, Gripper).  
-- **Gravity Assist (J3):** J3 (Elbow) has a non-linear torque profile due to the gravity assist spring. Simulations must account for this "assisted" load.  
+- **6-DOF Configuration:** J1–J6 are the six arm joints (Base, Shoulder, Elbow, Wrist articulation, Wrist rotation, Tool rotation); the gripper is a separate actuator.
+- **J3 Motor Placement:** The NEMA 23 elbow motor is carried near the J2 axis on the moving arm assembly and drives J3 remotely by belt. No gravity-assist spring is assumed in the baseline load model.
 
 **Transmission Realities:**
 
-- Gear ratios are fixed (10:1 to 25:1).  
+- Gear ratios are preliminary candidates, not fixed or validated. The current transmission document lists 6:1 for J1 and candidate ratios for the other joints; confirm against the final geometry and motor torque-speed data.
 - Backlash is present but modeled as "zero" for initial kinematics; later added as a "noise factor" for encoder data simulation.
 
 ---
@@ -57,10 +57,11 @@ The "Split-Brain" Reality assumes a distributed control topology:
 ---
 
 ### Mechanical Constraints
-- **Payload Envelope:** Arm constrained to 2.0 kg, dependent on the J3 spring. Trajectories exceeding torque limits flagged "Invalid" by Python planner.  
+- **Payload Envelope:** 2.0 kg is a preliminary payload target, not dependent on a J3 spring. Trajectories exceeding validated torque limits should be rejected by the planner.
 - **Motor Limits:**  
-  - J1/J2 (NEMA 23): High torque, lower max RPM  
-  - J5/J6 (NEMA 11): Low torque, thermal sensitivity  
+  - J1/J4/J5 (NEMA 17)
+  - J2/J3 (NEMA 23)
+  - J6 and the separate gripper actuator (NEMA 11); low holding torque and no verified torque-speed curve for the cited candidate
 - **Cable Drag:** Reduce effective torque due to drag chains/cabling (10–15% safety margin)
 
 ---
