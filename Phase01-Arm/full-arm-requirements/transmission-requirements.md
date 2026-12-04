@@ -498,3 +498,6 @@ The $0.281\text{ N}\cdot\text{m}$ figure is a calculated motor-torque requiremen
 | **Gripper** | NEMA 11 | TMC2209 | To be determined | Near gripper |
 
 **Conclusion:** A hybrid motor-placement strategy is selected to balance mechanical simplicity, moving mass, and transmission complexity. The high-load J2 and J3 motors remain close to their respective joints, while the J4 and J5 motors are candidates for proximal mounting with remote belt transmissions. J6 and the gripper actuator remain near the wrist and tool assembly. The preliminary J1 reduction is 6:1, providing a reasonable starting point for detailed pulley design.
+# Legacy detailed transmission analysis
+
+This filename is misspelled and the long analysis below is retained as a planning reference, not the current concise requirements summary. Use [J1 transmission requirements](transmission-requirements.md) for the current preliminary values and unresolved checks. Values and component ratings in this legacy analysis still require verification.

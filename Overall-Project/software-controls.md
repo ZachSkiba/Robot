@@ -1,12 +1,12 @@
-# Production-Grade 6-DOF Robot - Complete Setup, Rationale, and Runbook
+# Legacy Software-Control Proposal (Not Approved)
 
-Software controls architecture notes for the current WSL2-first plan.
+> **Do not use as a current implementation specification, wiring guide, or hardware runbook.** This proposal contains unverified and conflicting choices, including binary TCP, 5 kHz PID / 10 kHz encoder rates, a 20 ms communication timeout, and an E-stop relay design. None of those are implemented or approved. Current implementation status is in the root [README](../README.md); current design intent and unresolved J1 decisions are in [system-architecture.md](system-architecture.md).
 
-Single document you can drop into your repo as `ARCHITECTURE.md` or `README.md`. Clean, exact, and actionable - all critical choices locked in.
+Retained for historical planning context. Reconcile or remove its proposed rates, protocol, safety topology, and bring-up procedures before using any part of it.
 
 ## Summary
 
-Use Teensy 4.1 + PlatformIO for all hard real-time motor control and ROS2 + Python (inside a local VS Code Dev Container) for planning, perception and supervision. Communicate via binary TCP (Ethernet recommended). Enforce safety in firmware and via a hardware safety relay.
+The historical proposal was to use Teensy 4.1 + PlatformIO for motor control and ROS 2 + Python for planning. Its transport, rates, and safety details are not current decisions.
 
 **New plan (Flow X16 / similar hybrid laptops):** Start WSL2-first on Windows (Ubuntu in WSL2 + VS Code WSL extension) for development, PlatformIO, and ROS2. Use USB passthrough (`usbipd`) for Teensy. Only move to dual-boot native Ubuntu 22.04 LTS (bare-metal) if you hit GPU/USB latency or Gazebo performance limits. For non-hybrid/standard dev machines, prefer bare-metal Ubuntu 22.04 LTS.
 

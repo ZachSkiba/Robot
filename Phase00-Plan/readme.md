@@ -86,7 +86,7 @@ Phase 0 does not require full motors or mechanical assembly. Optional hardware c
 |-----------|---------|-------|
 | Single stepper + driver | Test motion, step response | NEMA 17 + TMC2209 recommended |
 | Microcontroller (Teensy / Arduino) | Pulse generation, encoder reading | Optional for verification |
-| Encoder (AS5600) | Absolute angle feedback | Optional, I²C interface |
+| Encoder (AS5600) | Optional simulation/other-joint candidate | Not the J1 encoder; the current J1 design uses an MT6701 output-position encoder |
 | USB / Power | Connect MCU and motor driver | Optional for reference tests |
 | Breadboard / Resistors / Capacitors / Ferrite beads | Noise suppression & testing | Optional, ensures driver stability |
 

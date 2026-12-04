@@ -214,7 +214,7 @@ Use the MT6701 as the preliminary encoder choice:
 * Sensor PCB mounted to the stationary housing
 * Encoder positioned coaxially with the output shaft
 
-This measures actual joint output position rather than only motor rotation. Also establish the mounting provisions for a home/limit switch.
+This measures actual joint output position rather than only motor rotation. Provide mounting provisions for the separate Hall home sensor and reference magnet. Specify any J1 travel-limit or physical overtravel protection separately; the current J1 design does not select a mechanical homing or limit switch.
 
 ### Step 15. Design the Structural Components
 Develop the CAD geometry for:

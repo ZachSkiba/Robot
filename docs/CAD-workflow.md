@@ -1,62 +1,30 @@
-# Generative Design / Topology Optimization Workflow
+# CAD and Structural-Validation Workflow
 
-## Recommended Stack
+This is a proposed workflow, not a record of completed J1 CAD or analysis. No J1 CAD model or released drawing is currently in the repository. Select the CAD/analysis tools based on availability and the required validation; the sequence below does not depend on a particular vendor.
 
-**Inventor Shape Generator → ANSYS → Inventor → 3D Print**
+## 1. Establish the design inputs
 
-### 1. Inventor Shape Generator
-- Build the initial part and define:
-  - Mounting/attachment points
-  - Bearing interfaces
-  - Design envelope
-  - Keep-out regions
-  - Loads and constraints
-  - Material
-  - Target mass/stiffness
+Before optimization or structural analysis, document:
 
-- Use Shape Generator to create an initial topology-optimized concept. :contentReference[oaicite:1]{index=1}
+- The part's function, interfaces, envelope, and keep-out regions.
+- Load cases from the current mass model, intended poses, payload, and motion assumptions.
+- Material data for the actual printed material, process, and print orientation.
+- Acceptance criteria for stress, deflection, stability, and fatigue where applicable.
 
-### 2. ANSYS
-- Import the optimized concept into ANSYS.
-- Apply realistic **multiple load cases** from the robot's different positions, payloads, and accelerations.
-- Further optimize the geometry using topology optimization if beneficial.
-- Validate:
-  - Stress
-  - Deformation
-  - FoS
-  - Fatigue
-  - Modal behavior
+The current J1 dimensions, loads, material choices, and motor/transmission selections are preliminary. Do not treat them as validated analysis inputs without confirming the assumptions.
 
-ANSYS supports topology optimization with multiple load cases and can use those cases together when generating the optimized shape. :contentReference[oaicite:2]{index=2}
+## 2. Develop and analyze the geometry
 
-### 3. Inventor
-- Rebuild/refine the optimized result into the final CAD model.
-- Add:
-  - Bearing seats
-  - Fastener holes
-  - Fillets
-  - Threads
-  - Clearances
-  - Assembly features
+Create a parameterized part or assembly with the real support and fastener interfaces. If topology optimization is used, treat the result as a concept that must be rebuilt into manufacturable geometry. Analyze relevant load cases and inspect stress, deflection, fastener loads, bearing support, and failure modes using suitable material properties and boundary conditions.
 
-### 4. 3D Print
-Since the final part will be **3D printed**, I can take advantage of complex geometry without needing to constrain the design around CNC machining.
+Printed polymers are anisotropic and can creep or fail between layers. A generic isotropic material model or a favorable-looking optimization result is not sufficient evidence for a loaded robot component.
 
-This allows:
-- Organic topology
-- Lightweight ribs
-- Complex load paths
-- Internal structures
-- Lattice structures where appropriate
+## 3. Verify the complete assembly
 
-## Bottom Line
+Check clearances, belt and pulley alignment, bearing retention, encoder and Hall-sensor mounting, cable routing through the intended J1 travel, assembly access, and fastener engagement. Keep the MT6701 output-position encoder separate in function from the Hall home reference.
 
-**Inventor Shape Generator = initial topology optimization**
+## 4. Prototype and validate
 
-**ANSYS = advanced optimization + rigorous validation**
+Record the CAD revision, assumptions, calculations, analysis setup, and test results. Validate critical printed components under controlled conditions before powered operation. Do not claim a part or assembly is safe or load-rated solely because it passed a simulation.
 
-**Inventor = final CAD**
-
-**3D printer = manufacture**
-
-For the robot, I would use **ANSYS as the primary optimization tool** once the basic concept is established, especially because the arm experiences changing loads. ANSYS Discovery supports multiple load cases and manufacturing constraints directly in topology optimization. :contentReference[oaicite:3]{index=3}
+The J1 architecture, current assumptions, and unresolved validation items are documented in [J1 design](../Phase01-Arm/full-arm-requirements/J1-design.md) and [mechanical requirements](../Phase01-Arm/full-arm-requirements/mechanical-requirements.md).

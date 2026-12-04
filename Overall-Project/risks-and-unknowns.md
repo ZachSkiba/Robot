@@ -61,7 +61,7 @@ All joints are preliminarily belt-driven, but belt profile, dimensions, pulley r
 ### 2.1 I²C Bus Capacitance (The “Long Wire” Problem)
 
 **Risk:**  
-The earlier architecture proposed distributed AS5600 encoders over I²C. J1 now has a preliminary MT6701 output encoder and separate Hall home reference; their exact breakout interfaces are unverified, and other joint encoder assignments remain open. Standard I²C is designed for short PCB connections, not **6-foot cables**.
+The earlier architecture proposed distributed AS5600 encoders over I²C. J1 now has a preliminary MT6701 output encoder and separate Hall home reference; their exact breakout interfaces are unverified, and other joint encoder assignments remain open. Cable length and signaling cannot be approved until the selected interfaces and wiring are characterized; no universal I²C cable limit is established here.
 
 **Impact:**
 - Signal reflections or capacitance can lock the bus (SDA stuck low).
@@ -69,7 +69,7 @@ The earlier architecture proposed distributed AS5600 encoders over I²C. J1 now 
 
 **Mitigation:**
 - Select the physical interface for each actual encoder before designing the bus; do not assume MT6701 uses I²C.
-- If long I²C runs are selected, validate bus capacitance and consider appropriate differential/extender hardware such as PCA9615.
+- If an I²C interface and long run are selected, validate bus capacitance and signal integrity; consider a suitable extender only after confirming compatibility.
 - Begin at a conservative clock rate and verify signal integrity on the assembled wiring.
 
 ### 2.2 J1 Hall Electrical Interface and Multi-Turn Homing
@@ -100,7 +100,15 @@ High-current devices (NEMA 23) and sensitive logic (Teensy/ESP32) share a single
 
 **Mitigation:**
 - **Strict Wiring:** Power and ground wires go from *component → PSU terminal*. Never daisy-chain.
-- **Capacitor Decoupling:** Every driver requires a **100µF capacitor** at its power input.
+- **Supply Decoupling:** Select protection and decoupling from the exact driver and power-supply requirements. The earlier blanket 100 µF-per-driver value is unverified and is not a released requirement.
+
+### 2.4 E-Stop and Loss of Holding Torque
+
+**Risk:**
+The E-stop circuit and its effect on driver enables or motor supply have not been selected. Removing stepper torque can allow a gravity-loaded shoulder or elbow to move or fall; simply describing power removal as safe does not establish a safe stop.
+
+**Mitigation:**
+Define the hazard and required stopping behavior for each joint, including power loss and E-stop. Select and verify the electrical and mechanical response before powered arm tests. Do not treat the J1 Hall home reference as an E-stop or physical travel limit.
 
 ---
 

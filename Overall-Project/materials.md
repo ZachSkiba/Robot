@@ -15,7 +15,7 @@ No physical hardware added - this is correct and intentional.
 - Git  
 - GitHub repository
 
-Additional items (required by architecture):  
+Additional items proposed for future integration:
 - PySerial (MCU protocol simulation)  
 - Gamepad / HID Python library (PS5 input simulation)  
 
@@ -94,11 +94,11 @@ Materials, components, and tools required for the robotic arm project, organized
 
 | Item | Quantity | Notes |
 |------|---------|------|
-| Teensy 4.1 | 1 | Motion core |
-| ESP32-C3 | 1 | Wi-Fi telemetry |
+| Teensy 4.1 | 1 | Planned motion-controller candidate; integration and pin map TBD |
+| ESP32-C3 | 1 | Possible Wi-Fi telemetry bridge; not integrated |
 | DM556 drivers | 2 | Candidate drivers for J2/J3 NEMA 23 motors |
 | TMC2209 drivers | 6 | Five candidates for J1/J4/J5/J6 and gripper; one listed spare |
-| 24 V power supply (15 A) | 1 | Headroom required |
+| Mean Well LRS-350-24 (listed) | 1 | 24 V, 14.6 A, 350 W; verify exact installed unit and system load before sizing |
 | Physical E-stop (NC) | 1 | Logic-independent |
 | Safety relay | 1 | Cuts EN or 24 V |
 | J1 output encoder | 1 | MT6701 candidate; breakout interface, supply, and pinout TBD |
@@ -115,10 +115,10 @@ Materials, components, and tools required for the robotic arm project, organized
 
 | Item | Quantity | Notes |
 |------|---------|------|
-| Shielded motor cables | As needed | Especially J1/J2 |
-| Shielded twisted-pair encoder cables | As needed | Mandatory |
-| Differential I²C converters | 2–3 | PCA9615 / LTC4311 |
-| Ferrite beads | 6–10 | EMI suppression |
+| Shielded motor cables | As needed | Routing and shielding strategy to be verified |
+| Encoder cables | As needed | Select after confirming each encoder's electrical interface and cable length |
+| Differential/extender hardware | TBD | Only if selected interface and wiring length require it; do not assume J1 MT6701 is I²C |
+| Ferrite beads | TBD | Select only after identifying and testing an EMI issue |
 | Drag chains | 1–2 | Moving cables |
 | Heat shrink tubing | 20–30 | Insulation |
 

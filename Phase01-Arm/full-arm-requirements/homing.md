@@ -1,6 +1,6 @@
 #### Home Reference Sensor
 
-A non-contact Hall-effect sensor will be used to establish the J1 home position. This replaces the previously considered mechanical microswitch and avoids physical interference with the rotating assembly.
+A non-contact Hall-effect sensor is the current J1 homing reference, replacing the previously considered mechanical microswitch. It avoids a contacting switch actuator, subject to verified sensor/magnet clearance throughout the intended travel.
 
 The proposed arrangement consists of:
 * A small permanent magnet embedded in the rotating J1 platform.
@@ -10,7 +10,7 @@ The proposed arrangement consists of:
 
 During the homing sequence, J1 will rotate slowly until the Hall sensor detects the reference magnet. The controller will then establish the home position and track subsequent angular movement using the MT6701 output encoder.
 
-Because the Hall sensor operates without physical contact, it does not restrict the J1 rotation range or require a retractable mechanism.
+The Hall sensor itself does not impose a mechanical travel limit or require a retractable switch actuator. Sensor/magnet clearance and cable routing must still be checked over the full intended travel; non-contact sensing does not establish that 540-degree motion is safe.
 
 **Design considerations:**
 * Position the magnet and Hall sensor for reliable detection.

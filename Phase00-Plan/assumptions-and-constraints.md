@@ -1,17 +1,19 @@
 # Phase 0 – Assumptions & Constraints
 
+> **Status:** Early planning draft. Statements about Teensy timing, ESP32 telemetry, safety enforcement, and deliverables are proposed assumptions, not implemented behavior or verified system requirements. Current implementation status is in the root [README](../README.md).
+
 ---
 
 ## 1. Assumptions
 
 ### General Architecture
-The "Split-Brain" Reality assumes a distributed control topology:
+The initial planning model assumes a distributed control topology:
 
 - **PC (Python):** The high-level "Brain" handling kinematics, trajectory planning, and safety arbitration.  
-- **Teensy 4.1:** The hard real-time "Motion Core" handling step generation (1 kHz tick), acceleration ramps, and hardware safety.  
-- **ESP32-C3:** A strictly non-blocking telemetry bridge (no motion authority).
+- **Teensy 4.1:** Proposed local motion controller for step generation and acceleration handling. The 1 kHz tick and safety responsibilities are unverified proposals, not implemented guarantees.
+- **ESP32-C3:** Proposed telemetry bridge with no motion authority; hardware and firmware assignment is unconfirmed.
 
-**Collaborative Roles:**
+**Proposed collaborative roles:**
 
 - **ME (Mechanical Engineer):** Owns the physical reliability, firmware execution (Teensy), and hardware safety (E-Stop).  
 - **DS (Data Scientist):** Owns the motion planning (Python), trajectory optimization, and anomaly detection algorithms.
@@ -39,7 +41,7 @@ The "Split-Brain" Reality assumes a distributed control topology:
 ### Kinematics & Simulation
 - **3D Space:** Verification requires 3D visualization (Matplotlib 3D, RoboDK, or Python OpenGL) to check for self-collisions in 6-DOF space.  
 - **Inverse Kinematics (IK):** Analytical or robust numerical solution exists for this specific link configuration (likely a spherical wrist variant).  
-- **Safety Limits:** Soft limits (software) and hard limits (physical) are distinct. Teensy enforces soft limits autonomously if PC crashes.
+- **Safety Limits:** Soft limits (software) and hard limits (physical) are distinct. Local limit enforcement during host failure is a requirement to design and verify, not current behavior.
 
 ---
 
@@ -48,7 +50,7 @@ The "Split-Brain" Reality assumes a distributed control topology:
 ### Scope & Timebox
 - **Hardware-Free Zone:** Phase 0 is strictly Calculation, Simulation, and Protocol Definition. No soldering or machining.  
 
-**Deliverables:**
+**Intended deliverables (not yet verified as complete):**
 
 - Validated DH Parameters for the 6-DOF chain  
 - Defined "Motion Packet" structure  
@@ -67,16 +69,16 @@ The "Split-Brain" Reality assumes a distributed control topology:
 ---
 
 ### Software & "Hardened" Safety Constraints
-- **Heartbeat Rule:** Loss of comms triggers controlled deceleration. Phase 0 architecture ensures the arm cannot keep moving if Python freezes.  
-- **Teensy Authority:** Teensy never executes step commands violating physical acceleration limits, regardless of Python requests.  
+- **Heartbeat Rule (proposed):** Communication loss should trigger a defined response. Controlled deceleration and protection against continued motion are not implemented or validated.
+- **Teensy Authority (proposed):** The local controller should reject commands beyond verified acceleration limits; controller firmware and limits remain unimplemented.
 - **USB vs. Wi-Fi:**  
-  - USB: Motion Commands (Deterministic)  
-  - Wi-Fi: Telemetry Only (Non-Deterministic)
+  - USB was proposed for motion commands; deterministic timing has not been established.
+  - Wi-Fi was proposed for telemetry only; no interface has been selected or validated.
 
 ---
 
 ### Data & Protocol Schema
-- **Packet Design:** Define exact byte structure for `<SegID, Velocities, Duration>`  
+- **Packet Design:** Define and test a packet structure; the example `<SegID, Velocities, Duration>` is not a selected protocol.
 - **Encoder Integration:**  
   - Phase 1: J3 feedback for stall detection  
   - Phase 2: Full 6-axis feedback  

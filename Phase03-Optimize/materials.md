@@ -9,7 +9,7 @@
 
 ## Strongly Recommended
 
-- [ ] 3× rotary encoders (AS5600 or optical)  
+- [ ] Rotary encoders for later joint experiments (AS5600 or optical candidates; not the J1 output encoder, which is the MT6701)
 - [ ] Encoder magnets / mounts  
 - [ ] I2C level shifter (if needed)  
 

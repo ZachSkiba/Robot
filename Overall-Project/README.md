@@ -1,16 +1,16 @@
 # 6-DOF Robotic Arm Platform
 
 ## Overview
-This project is a high-fidelity engineering initiative to design, build, and govern a safety-critical robotic arm platform.
+This folder contains system-level planning for a 6-DOF robotic arm. The project is early-stage: the root [README](../README.md) is the source of truth for implementation status, and planned safety behavior has not been validated on hardware.
 
-Unlike typical hobbyist builds, this system treats hardware as an industrial platform. It uses a **"Split-Brain" Architecture** where real-time safety guarantees (Teensy 4.1) are decoupled from high-level trajectory planning (Python/PC), linked by a strict data contract.
+The intended architecture separates high-level planning on a PC from motion execution on an embedded controller. This architecture and its safety behavior are design goals, not current runtime guarantees.
 
 The intent is not just to make motors move, but to create a scalable engineering system that enforces **ME/DS parity**-where mechanical limits and data science verification hold equal authority.
 
 ---
 
 ## High-Level Objectives
-- **Provable Safety:** The robot must intuitively halt if trajectory limits, thermal thresholds, or heartbeat signals are violated.
+- **Safety Validation:** Define and verify responses to motion-limit, thermal, communication, and hardware faults before powered operation.
 - **Split-Brain Control:** Decouple the "Brain" (Python Strategy) from the "Reflex" (Teensy Real-Time Execution).
 - **Hardware-in-the-Loop (HIL):** Validate the "Vertical Stack" via gated Mini-Projects before full assembly.
 - **Data-Driven Governance:** Log all motion data to specific schemas; ME cannot increase speed/load unless DS verifies the data proves it is safe.
@@ -19,7 +19,7 @@ The intent is not just to make motors move, but to create a scalable engineering
 ---
 
 ## Guiding Principles
-- **Safety Dominance:** Hardware E-Stops and firmware watchdogs override all software logic.
+- **Safety Dominance:** Hardware E-stop and firmware watchdog behavior are required design goals; implementation and validation remain outstanding.
 - **Data Before Motion:** We do not move until we can measure. Every motion is an experiment.
 - **ME/DS Parity:** Mechanical feasibility and Data Science truth are equal partners.
 - **Fail Fast, Fail Cheap:** Validate critical risks (I²C noise, jitter, heat) in Mini-Projects first.
@@ -30,11 +30,11 @@ The intent is not just to make motors move, but to create a scalable engineering
 ## Project Scope (High Level)
 
 ### In Scope
-- **6-DOF Mechanics (preliminary):** J1/J4/J5 use NEMA 17, J2/J3 use NEMA 23, and J6 plus the separate gripper use NEMA 11. Joints are belt-driven; motor sizing and transmissions remain unvalidated.
-- **Split-Brain Firmware:** PlatformIO project with distinct environments for Motion Core (Teensy) and Comms Bridge (ESP32).
+- **6-DOF Mechanics (preliminary):** Current mechanical design work is focused on J1. The wider motor allocation and belt-drive concepts remain unvalidated.
+- **Embedded Architecture (planned):** Teensy 4.1 motion controller, with an ESP32-C3 telemetry bridge as a possible separate subsystem. The current repository does not contain these integrated firmware environments.
 - **Telemetry Pipeline:** Real-time logging of position, velocity, and error metrics via Wi-Fi/USB.
 - **Teleoperation:** Human-in-the-loop control via PS5 controller for data collection.
-- **Safety Architecture:** Power-dominant E-Stop, Watchdogs, and Heartbeat enforcement.
+- **Safety Architecture (planned):** E-stop, watchdog, and heartbeat behavior require detailed design and hardware validation.
 
 ### Out of Scope (for now)
 - Full humanoid manipulation
@@ -43,15 +43,9 @@ The intent is not just to make motors move, but to create a scalable engineering
 
 ---
 
-## Project Phases
-Each phase represents a gated milestone:
+## Current Status
 
-- **Phase 0 (Virtual):** Architecture, Python simulation, and data schemas.
-- **Mini-Project 1:** Single-Axis control, noise validation (Ferrites/Caps), and steady-state error analysis.
-- **Mini-Project 2:** Multi-axis coordination and virtual model validation.
-- **Mini-Project 3:** Governance system, safety logic, and "Judgment" implementation.
-- **Phase 4 (Heavy Metal):** Physical assembly of the full 6-DOF arm (unlocked only after MP1-3 pass).
-- **Phase 5 (Research):** Advanced PID, S-Curve profiling, and closed-loop optimization.
+The current state of embedded bring-up, mechanical design, and integration is tracked in the root [README](../README.md). J1 CAD, assembly, and hardware integration have not begun. The [system architecture](system-architecture.md) describes design intent and open decisions; it is not an implementation specification.
 
 ---
 
@@ -75,17 +69,6 @@ The goal is shared system ownership through explicit contracts, not task silos.
 
 ---
 
-## Current Status
-- **Architecture:** Locked  
-- **Procurement:** Cart 1 (Mini-Project Kit) defined  
-- **Phase:** Mini-Project 1 (Setup)  
+## Numeric Targets
 
-Detailed implementation, experiments, and iteration live inside the Mini-Project and Phase folders.
-
----
-
-## Critical Rules
-- **Capacitor Rule:** 100µF per driver  
-- **Heartbeat Rule:** 100ms timeout  
-
-These are non-negotiable architectural constraints.
+Values such as heartbeat timing, driver decoupling, motion limits, and power budget in planning documents are provisional unless explicitly verified against selected hardware and validated tests. Do not treat a capacitor value or heartbeat interval as a released design constraint.

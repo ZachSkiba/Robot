@@ -3,6 +3,8 @@
 **Duration:** ~3–4 weeks  
 **Goal:** Build a real 3-DOF robotic arm that moves repeatably, homes safely, and logs data automatically.
 
+> **Planning draft:** This schedule and its 3-DOF build assumptions are not implementation status or an approved hardware plan. The current repository status is in the root [README](../README.md); J1 CAD, assembly, and hardware integration have not begun.
+
 **Phase 1 success =** hardware behaves predictably and produces clean, reliable data.
 
 ---
@@ -69,10 +71,7 @@
 ### STEP 1.3 - Electronics & Wiring (Days 8–10)
 
 **Together**
-- Decide:
-  - Arduino vs ESP32
-  - Pin assignments
-  - Power routing
+- Use the planned Teensy 4.1 motion controller and ESP32-C3 telemetry bridge; confirm pin assignments from selected hardware and verified interfaces. No J1 GPIO mapping is assigned yet.
 
 **Nicholas**
 - Wire:

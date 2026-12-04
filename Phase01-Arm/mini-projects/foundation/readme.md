@@ -1,5 +1,7 @@
 # Robotic Arm Project – Mini-Projects (Phase 0)
 
+> **Status:** Training-exercise proposal, not an approved J1 build or safety procedure. If the single-axis exercise uses J1, use the current J1 sensor direction: MT6701 output-position encoder plus separate Hall home reference. The AS5600 is only a generic exercise/other-joint candidate.
+
 ## Overview
 Phase 0 consists of **mini-projects** designed to unlock core skills, verify hardware/software behavior, and build confidence before assembling the full robotic arm. These are **training exercises**, not portfolio projects. Mini-projects are **short, focused, and stop immediately once objectives are met**.
 
@@ -96,7 +98,7 @@ Phase 0 consists of **mini-projects** designed to unlock core skills, verify har
 ### **Mini-Project A – Single-Axis Smart Joint**
 - Stepper motor (NEMA 17 recommended) (1)  
 - Motor driver (TMC2209 / L298N / TB6600) (1)  
-- Encoder (AS5600 or similar) (1)  
+- Encoder appropriate to the exercise (1); AS5600 is a generic candidate, not the J1 output encoder
 - Screws, nuts, washers (few)  
 - Small platform or bracket (1)  
 - Heat shrink tubing / insulation as needed  

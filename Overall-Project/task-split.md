@@ -1,5 +1,7 @@
 # Task Split & Governance
 
+> **Status:** Proposed allocation of work and review authority. It does not describe implemented firmware, a finalized architecture, or verified safety controls.
+
 ## Purpose
 Division of Labor and Separation of Concerns between the two primary engineers:
 
@@ -24,7 +26,7 @@ We do not just "help each other." We act as **checks and balances**.
 ---
 
 ## 2. Mechanical Engineering (ME) - "The Body & Reflex"
-The ME builds the physical machine and the hard real-time firmware that protects it.
+The proposed split assigns the ME responsibility for mechanical design and local motion-control implementation; firmware timing and safety behavior remain to be demonstrated.
 
 ### A. Hardware & Electronics
 - **CAD Design:** Fusion 360 models, printable parts, and gear design  

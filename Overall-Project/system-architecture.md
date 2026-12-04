@@ -1,6 +1,8 @@
-# 6-DOF Robotic Arm - Final Master Blueprint
+# 6-DOF Robotic Arm - System Architecture
 
-Split-Brain, Hard Real-Time, Safety-Critical
+> **Status:** Proposed architecture and engineering targets only; this is not a released design or evidence of a working safety-critical system. See the root [README](../README.md) for implementation status.
+
+The repository is in early development. The ROS 2 `robot_control` package contains a minimal node scaffold and hardware-independent J1 homing utilities/tests. Integrated Teensy motion firmware, an ESP32 bridge, J1 sensor wiring, pin assignments, and hardware homing are not present.
 
 ---
 
@@ -8,15 +10,15 @@ Split-Brain, Hard Real-Time, Safety-Critical
 
 | Parameter | Value / Design |
 |-----------|----------------|
-| Hardware | Teensy 4.1 (Motion) + ESP32-C3 (Wi-Fi Bridge) + Discrete Drivers |
-| Firmware Architecture | PlatformIO Split Env: env:motion_core (Teensy) + env:comms_bridge (ESP32) |
-| Brain (Logic) | Python (PC) running Kinematics & Trajectory Planning (Safety invariants enforced autonomously on Teensy) |
-| Update Rate | 1 kHz trajectory planner tick / Hardware-timer-driven step pulse engine (edge-accurate) |
-| Latency Model | USB: Host-scheduled (Buffered, Non-Blocking) · Wi-Fi: Nondeterministic (Telemetry Only) |
-| Safety System | Hardware Watchdog (Teensy) + Power-Dominant Physical E-Stop + Firmware Motion Limits |
-| Sensors | J1: MT6701 output encoder + separate Hall home reference (planned, not integrated); other joint sensors/interfaces TBD |
-| Motion Profile | Trapezoidal (Phase 1 MVP) → S-Curve (Phase 2 Upgrade) |
-| Payload Capacity | 2.0 kg preliminary target; feasibility not established |
+| Hardware | Teensy 4.1 motion-controller target; ESP32-C3 telemetry bridge is a possible future subsystem |
+| Firmware Architecture | Split motion/telemetry environments are proposed; not present as integrated firmware |
+| Brain (Logic) | PC/Python planning is proposed; protocol and safety boundary are not implemented |
+| Update Rate | 1 kHz is a target requiring measurement; no motion loop or pulse engine is implemented |
+| Latency Model | USB is the proposed command path; Wi-Fi is intended for noncritical telemetry only |
+| Safety System | E-stop, watchdog, and firmware limits are design requirements, not verified protections |
+| Sensors | J1: MT6701 primary output-position encoder + separate Hall home reference; not integrated. Other joint interfaces TBD |
+| Motion Profile | Trapezoidal profile is a proposed initial approach; S-curve is a future option |
+| Payload | 2.0 kg preliminary target; feasibility not established |
 
 ---
 
@@ -36,21 +38,21 @@ This preliminary motor allocation supersedes earlier motor and transmission assi
 
 ---
 
-## 3. Electronics & Control (The “Hardened” Stack)
+## 3. Electronics & Control (Proposed)
 
-**Changes:** Added power-dominant E-Stop authority, autonomous motion disable, and watchdog-safe shutdown.
+The following components are listed in planning documents. Exact models, interfaces, wiring, and system-level compatibility remain to be verified.
 
 | Component | Product / Details | Critical Integration Note |
 |-----------|-----------------|---------------------------|
-| Master | Teensy 4.1 | DIN rail mount. USB power only (isolated from 24 V) |
-| Safety | Physical E-Stop Button | NC relay directly cuts driver EN lines and/or 24 V motor power (logic-independent) |
-| NEMA 23 Drivers | 2 × DM556 listed candidates | Intended for J2/J3; verify exact model, motor current, supply, and signal compatibility |
-| NEMA 17/NEMA 11 Drivers | 6 × TMC2209 listed candidates | Five assigned to J1/J4/J5/J6 and the gripper; one is spare. Verify current and thermal compatibility |
-| Driver Faults | DM556 / TMC fault outputs | Wired to Teensy input → immediate step disable + driver + debouncing/filtering + inhibit |
-| Power | 24 V 15 A PSU | Star grounding point is mandatory |
-| Wi-Fi Power | ESP32-C3 via dedicated LDO | Prevents RF noise injection into logic rails |
-| Signal Integrity | Ferrite Beads | On USB cable, long encoder, and near Wi-Fi cables |
-| Sensor interface | Per-sensor breakout and electrical verification | Do not assume I²C for J1 MT6701; Hall module output/pull-up/polarity need verification and a 3.3 V-safe interface |
+| Master | Teensy 4.1 | Planned motion-controller candidate; power, mounting, and GPIO map TBD |
+| Safety | Physical E-stop | Topology and stopping behavior are unresolved; see safety notes below |
+| NEMA 23 Drivers | 2 × Tofelf DM556 listed candidates | Intended for J2/J3; exact model, current, supply, and signal compatibility need verification |
+| NEMA 17/NEMA 11 Drivers | 6 × TMC2209 V1.3 listed candidates | Five proposed assignments and one spare; current and thermal compatibility need verification |
+| Driver Faults | Not integrated | No fault wiring, controller input assignment, or tested response |
+| Power | Mean Well LRS-350-24 listed at 24 V, 14.6 A, 350 W | Exact installed unit and system load require verification |
+| Wi-Fi Power | ESP32-C3 regulator TBD | No bridge hardware or noise validation |
+| Signal Integrity | Interface-specific design required | Ferrite placement/value and cable limits are not established |
+| Sensor interface | Verify each selected breakout and electrical interface | MT6701 interface and Hall output/polarity are unverified; provide a 3.3 V-safe input |
 
 ---
 
@@ -61,27 +63,27 @@ This defines the path from “Moving” → “Research Grade.”
 ### 1. Motion Strategy (Teensy 4.1)
 
 **Phase 1 (MVP): Trapezoidal Ramps**  
-- Library: TeensyStep or AccelStepper (used only as trajectory planners)  
+- Candidate libraries: TeensyStep or AccelStepper; no library has been selected or integrated
 - Why: Simple, mathematically cheap, robust  
-- Guarantee: Works on Day 1  
+- Status: Proposed profile only; not implemented or validated
 - Behavior: Linear acceleration, slight jerk at start/stop  
 
-**Hard Rules:**  
-- Step pulses generated by a dedicated hardware timer ISR  
-- ISR performs only pin toggling and buffer advancement  
-- All step timing is precomputed and buffered  
-- Main loop, USB, Wi-Fi, and I²C cannot influence step timing  
-- Teensy enforces max joint velocity, acceleration, soft limits, and motion completion autonomy  
+**Proposed implementation constraints (not verified):**
+- Step pulses should use a validated hardware-timer mechanism
+- Keep any timing-critical interrupt work bounded and minimal
+- Test buffering, timing, and underrun behavior before relying on them
+- Demonstrate that host, telemetry, and sensor activity cannot violate pulse timing
+- The intended controller would enforce verified velocity, acceleration, and software limits after valid referencing; this is not implemented
 - J1 Hall input establishes a home reference only; it is separate from the MT6701 output angle, software travel limits, E-stop, and watchdog
 
-**DS Authority (new):**  
+**Potential analysis outputs (not implemented):**
 - Acceptable jerk proxy (from step timing variance)  
 - Max allowable tracking error vs encoder  
 - Thermal proxy thresholds (from current trends)  
 - Vibration indicators (from micro-oscillations)  
 
 **Phase 2 (Research): S-Curve Profiles**  
-- Library: Custom 3rd-order polynomial generator  
+- Future option: custom 3rd-order polynomial generator; no implementation selected
 - Why: Eliminates vibration for data science precision  
 - Behavior: Ultra-smooth starts/stops  
 - Requirement: ≥500 ms buffered motion segments resident on Teensy  
@@ -90,23 +92,18 @@ This defines the path from “Moving” → “Research Grade.”
 
 ### 2. Sensor Strategy (Encoders)
 
-**Hardware:** J1 uses the MT6701 as its preliminary output encoder and a separate Hall sensor/magnet for home reference. Verify the exact breakout interfaces, supplies, pinouts, Hall output circuit, and 3.3 V-safe input before wiring. Do not assume the J1 encoder uses I²C or that all six joints use the same encoder. Other joint encoder assignments remain TBD.
+**J1 design direction:** MT6701 is the primary output-position encoder; a separate Hall sensor and rotating magnet provide a home-reference event. Neither is integrated. Verify the exact breakout interfaces, supply, pinout, Hall output circuit, and 3.3 V-safe input before wiring. Do not assume the MT6701 uses I²C or that all joints use the same encoder. Other joint encoder assignments remain TBD.
 
-**Phase 1 (MVP): Single-Joint Feedback**  
-- Planned test: Elbow (J3) only; not integrated in the full arm
-- Bus: Configure one device only if the selected encoder interface is I²C
-- Goal: Detect stall or load anomaly on heaviest joint  
+**Implementation status:** A hardware-independent J1 homing state machine and unit tests exist in `src/robot_control`. They do not read a physical Hall input or MT6701 and do not command a motor.
 
-The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangement; J1 homing is not implemented in the active firmware.
-
-**Firmware Safeguards:**  
+**Potential firmware requirements (not implemented):**
 - I²C timeout + non-blocking reads  
 - Manual SCL bus recovery on lockup  
 - Encoder delta validated against expected step motion  
 - Encoder failure triggers controlled deceleration and motion halt  
 
-**Phase 2 (Research): Full-State Feedback**  
-- Active: All 6 encoders  
+**Future research goal (not active): Full-State Feedback**
+- Goal: Select and integrate output feedback for all six joints
 - Upgrade Path: SPI or differential encoder interface  
 - Goal: Real-time PID closure + backlash compensation  
 
@@ -126,9 +123,8 @@ The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangemen
 
 ### 3. Python Strategy (The Planner)
 
-- Protocol: Streams time-parameterized motion segments  
-- Packet Format: `<SegID=102, J1_Vel=50, J2_Vel=20, Duration=50ms>`  
-- Safety Heartbeat: Python must send a Keep Alive packet every 100 ms  
+- Protocol: Time-parameterized motion segments are proposed; no packet format is defined
+- Proposed heartbeat: send at intervals no longer than 100 ms; a separate 250 ms timeout is stated in the planning constraints. Neither value is implemented or validated.
 
 **Authority Boundary:**  
 - Python may request motion  
@@ -178,24 +174,21 @@ The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangemen
 
 ---
 
-## 5. Wiring Guide (The “Noise-Proof” Standard)
-
-**Failure to follow this results in phantom steps and jitter.**
+## 5. Wiring Considerations (Not a Released Wiring Specification)
 
 ### A. Power & Grounding (Star Topology)
 
-- Star Point: Negative terminal (–) of the 24 V PSU  
+- Proposed star point: Negative terminal (–) of the selected 24 V supply; verify the final grounding and bonding scheme
 - Rules:  
   - Motor ground and logic ground meet only at the PSU  
   - Never daisy-chain grounds between drivers  
-  - Driver enable lines routed through E-Stop chain  
+  - E-stop effect on driver enables/power to be determined from the safety analysis
 
 ### B. Signal Wiring
 
 - Shielded twisted pair for encoders  
 - Select each encoder interface before wiring; use differential/extender hardware only for confirmed long I²C runs  
-- Pull-ups near Teensy: 2.2 kΩ  
-- Level shifter for DM556T  
+- Select pull-ups and level conditioning from the verified sensor/driver interface datasheets; no universal values or wiring are established.
 - All moving cables in drag chains  
 - Strain relief at both ends  
 
@@ -204,8 +197,8 @@ The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangemen
 ## 6. Build Phases
 
 **Phase 1: Dry Run (Electrical Validation)**  
-- Wire Teensy, level shifters, and one driver  
-- Verify clean 0 V / 5 V square wave  
+- Validate controller/driver electrical interfaces before wiring
+- Measure signal levels against selected device specifications; no fixed 5 V signal is assumed
 
 **Phase 2: Heartbeat (Software Safety)**  
 - Goal: Verify watchdog behavior and autonomous motion safety.  
@@ -216,7 +209,7 @@ The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangemen
 - Do not connect motors until this works  
 
 **Phase 3: Tractor (Base Assembly)**  
-- Validate the candidate DM556 drivers with the J2/J3 NEMA 23 motors and TMC2209 candidates with the J1/J4/J5/J6 NEMA 17/NEMA 11 motors and separate gripper
+- If the candidate drivers and motors are confirmed, validate their compatibility before connecting the arm
 - Jog heavy loads using trapezoidal profiles  
 - Check EMI resets, driver fault handling, E-Stop cut dominance  
 
@@ -239,7 +232,7 @@ The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangemen
 ### Wi-Fi / Antenna Notes
 
 - Custom antennas improve signal stability, throughput, and effective latency.  
-- High-gain RP-SMA recommended for lab telemetry 100–500 Hz.  
+- Telemetry rate, antenna, and RF performance have not been selected or measured.
 - Wired USB is still lowest-latency; Wi-Fi supplements telemetry.  
 
 ---

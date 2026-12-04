@@ -1,25 +1,27 @@
 # Overall Project Goals
 
+> **Status:** Aspirational planning goals, not approved safety requirements or implemented capabilities. Timing, performance, and safety objectives require requirements definition, hazard analysis, and test evidence before being treated as acceptance criteria.
+
 ---
 
 ## 1. Project Vision
 
-Design, build, and validate a **high-fidelity, safety-critical 6-DOF robotic manipulator** that bridges the gap between hobbyist hardware and research-grade control.
+Design, build, and validate a **6-DOF robotic manipulator** with documented, tested performance and safety behavior.
 
-The project prioritizes **data integrity**, **hard real-time safety**, and **systems engineering**, ensuring the final platform is capable of capturing precise kinematic data for advanced analysis and machine learning training.
+The project prioritizes **data integrity**, verified control timing, and systems engineering, with suitable telemetry for analysis and model validation.
 
 ### Long-Term Vision
 
 The manipulator will:
 
-- **Exhibit Industrial Safety**  
-  Fail safely under all conditions (power loss, logic crash, user error).
+- **Define and validate safety behavior**
+  Analyze specified fault conditions, including power loss, controller failure, and foreseeable user error; verify the designed response.
 
 - **Generate Research-Grade Data**  
   Provide clean, synchronized telemetry for system identification and digital twin validation.
 
 - **Demonstrate a “Split-Brain” Architecture**  
-  Prove the viability of decoupling high-level Python logic from low-level silicon safety.
+  Evaluate separating high-level planning from local motion execution, with safety behavior defined and verified independently.
 
 - **Serve as a Portfolio Masterpiece**  
   Act as verifiable proof of full-stack mechatronic engineering capability.
@@ -32,7 +34,7 @@ The manipulator will:
 
 - Implement a **power-dominant E-Stop** system that does *not* rely on software state.
 - Embed autonomous safety invariants (velocity limits, workspace bounds) directly into firmware.
-- Ensure the system is **fail-secure**, not merely fail-safe.
+- Define the fault response for each operating mode and hazard; do not assume one response is safe for every failure.
 
 ---
 
@@ -49,7 +51,7 @@ The manipulator will:
 ### 2.3 The “ME / DS Contract”
 
 - **Mechanical Engineering (ME)**  
-  Deliver a predictable, rigid physical plant with zero-latency safety.
+  Deliver a characterized physical plant and contribute to safety analysis and verification.
 
 - **Data Science (DS)**  
   Deliver optimized trajectories and adaptive control without risking physical hardware.
@@ -72,20 +74,20 @@ The manipulator will:
 ### 3.1 Software Architecture (Split-Brain)
 
 - **Host (Python)**  
-  Non-deterministic planner responsible for *what* the robot does.
+  Proposed non-real-time planner responsible for high-level motion planning.
 
-- **Firmware (Teensy)**  
-  Hard real-time executor responsible for *how* it happens safely.
+- **Firmware (planned)**
+  A local motion controller may execute validated commands; controller selection, timing, and safety behavior remain unverified.
 
 - **Telemetry**  
-  100% of motion data (Target vs. Actual) logged for post-mortem analysis.
+  Define the required motion data, sampling, synchronization, and data-loss reporting before validation.
 
 ---
 
 ### 3.2 Hardware Architecture
 
-- **Star Topology**  
-  Centralized power and ground distribution to eliminate ground loops.
+- **Power and signal distribution**
+  Select and verify wiring topology for the actual circuit; do not assume a topology alone eliminates ground loops.
 
 - **Sensor Fusion**  
   Transition from single-ended feedback (Phase 1) to differential signaling (Phase 2).
@@ -99,7 +101,7 @@ The manipulator will:
 
 - Treat the robot as a **Physical Data Generator**.
 - Enable **Sim-to-Real** workflows:  
-  Physical robot must match Python simulation within **< 5% error**.
+  Define comparison metrics and tolerances after the model and measurement methods are established; the former `< 5%` target is not an approved acceptance limit.
 - Support future **Black-Box Controllers** (RL / AI) by sandboxing them behind firmware safety layers.
 
 ---
@@ -158,7 +160,7 @@ The manipulator will:
 
 Upon completion, the system should:
 
-- Execute autonomous pick-and-place tasks with **< 1 mm repeatability**.
+- Execute autonomous pick-and-place tasks to a repeatability target defined and verified against project needs; `< 1 mm` remains an aspirational, unvalidated target.
 - Safely detect and react to **human intrusion or collision events**.
 - Serve as a proven testbed for advanced control algorithms  
   (MPC, Impedance Control).
@@ -171,7 +173,7 @@ Upon completion, the system should:
   No PWM hobby servos - only steppers with defined steps.
 
 - **Blind Motion**  
-  No motion without enforced safety limits.
+  Do not enable powered motion until the required limits and fault responses are defined and validated for the intended test.
 
 - **Wireless Control Loops**  
   No real-time PID over Wi-Fi (telemetry only).
@@ -185,7 +187,6 @@ Upon completion, the system should:
 
 > **“The robot protects itself; the human protects the mission.”**  
 >  
-> Firmware ensures the hardware never dies.  
-> Software ensures the task gets done.
+> This is a guiding aspiration, not a claim that firmware can prevent all hardware failures.
 
 ---

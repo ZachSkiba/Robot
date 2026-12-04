@@ -1,7 +1,9 @@
 # System Overview
 
+> **Status:** The architecture and safety behaviors below are design intent, not implemented or validated functionality. Current status is tracked in the root [README](../README.md); see [system-architecture.md](system-architecture.md) for J1-specific details and open decisions.
+
 ## Purpose
-Technical, system-level view of the 6-DOF Robotic Arm Platform.
+Technical, system-level view of the proposed 6-DOF robotic arm.
 
 Unlike the README.md, which explains the project's organization and vision, this document explains:
 
@@ -9,53 +11,52 @@ Unlike the README.md, which explains the project's organization and vision, this
 - **The Data Lifecycle:** How motion commands flow down and telemetry flows up.  
 - **The Safety Layers:** Where authority resides when things go wrong.  
 
-The invariant architecture remains stable across all build phases.
+The architecture is provisional and may change as hardware and interface decisions are validated.
 
 ---
 
 ## System at a Glance
-The system is a hybrid cyber-physical platform designed to separate high-level intelligence from low-level safety.
+The intended system separates high-level planning from embedded motion execution.
 
-- **The Brain (PC):** Infinite compute, non-real-time, runs complex Python/ML.  
-- **The Reflex (Embedded):** Limited compute, hard real-time, guarantees safety.  
-- **The Contract:** A strict communication protocol ensures the "Brain" cannot force the "Reflex" to violate physical laws.  
+- **The Brain (PC):** Proposed non-real-time host for planning and analysis.
+- **The Reflex (Embedded):** Planned motion execution on a Teensy 4.1; real-time performance and safety behavior remain to be demonstrated.
+- **The Contract:** A versioned command protocol is planned but not yet defined or implemented.
 
-The arm is treated not as a peripheral, but as a semi-autonomous agent that accepts trajectory requests but retains the right to refuse them based on self-preservation logic.
+The intended arm controller would validate requests before motion; that behavior is not implemented.
 
 ---
 
 ## High-Level Architecture: "The Split-Brain"
 The architecture is divided into four distinct domains of authority:
 
-### 1. Strategy Layer (The "Brain")
+### 1. Strategy Layer (Planned)
 - **Hardware:** PC / Laptop  
 - **Software:** Python (Custom Planner + Dashboard)  
 - **Role:**  
   - Generates trajectories (Inverse Kinematics, Path Planning)  
   - Visualizes telemetry in real-time  
-  - **Data Science Authority:** Decides if a motion is valid based on historical data
+  - Proposed analysis of telemetry and motion results; no runtime safety authority is implemented
 
-### 2. Bridge Layer (The "Nerve")
+### 2. Bridge Layer (Proposed)
 - **Hardware:** ESP32-C3  
 - **Software:** PlatformIO (env: comms_bridge)  
 - **Role:**  
-  - Acts as a transparent telemetry bridge  
-  - Decouples logging traffic (Wi-Fi) from control traffic (USB)  
-  - Ensures data logging never blocks the motion loop
+  - Proposed telemetry bridge; hardware and firmware are not present
+  - Intended to keep noncritical logging separate from motion commands
 
-### 3. Reflex Layer (The "Muscle")
+### 3. Reflex Layer (Planned)
 - **Hardware:** Teensy 4.1 (600 MHz)  
 - **Software:** PlatformIO (env: motion_core)  
 - **Role:**  
-  - Hard Real-Time Execution: Generates step pulses via hardware timers  
-  - Safety Enforcement: Checks limits, thermals, and "Keep Alive" heartbeats 1,000 times per second  
-  - Autonomy: Once a motion segment is buffered, the Teensy executes it independently of the PC
+  - Target: Generate step pulses using a validated timing mechanism
+  - Target: Enforce verified limits and communication-fault behavior
+  - Buffering and autonomous segment execution are proposed; not implemented
 
-### 4. Power Layer (The "Limit")
-- **Hardware:** 24V PSU, E-Stop, Drivers (DM556T/TMC2209), Capacitor Bank  
+### 4. Power Layer (Proposed)
+- **Hardware:** Listed 24 V power supply, proposed E-stop, and candidate DM556/TMC2209 drivers
 - **Role:**  
-  - The physical baseline of truth  
-  - **Power-Dominant Safety:** The E-Stop cuts power physically, overriding all software layers
+  - Planned power distribution and independent emergency-stop function
+  - E-stop topology and safe stopping behavior remain unresolved
 
 ---
 
@@ -65,26 +66,26 @@ The system uses a **Dual-Path data model** to minimize latency while maximizing 
 ### Path A: Control (Downlink)
 - **Route:** Python → USB → Teensy Ring Buffer  
 - **Protocol:** Custom binary packet `<CommandID, Payload, Checksum>`  
-- **Constraint:** Must be deterministic. No heavy data payloads
+- **Target:** Bounded command handling; protocol and timing have not been defined or tested
 
 ### Path B: Telemetry (Uplink)
 - **Route:** Teensy → UART → ESP32 → Wi-Fi → Python Dashboard  
 - **Content:** High-frequency state data (Position, Velocity, Error, Current)  
-- **Constraint:** Best-effort delivery. Dropped packets are acceptable; blocking motion is not
+- **Target:** Best-effort telemetry that does not block motion; no bridge implementation exists
 
 ---
 
 ## Safety Hierarchy (The "Veto" System)
-Safety is enforced hierarchically. A lower layer always overrides a higher layer:
+The proposed safety authority is hierarchical. None of the following responses is currently implemented or validated:
 
 1. **Physical Layer (Highest Authority)**  
    - **Trigger:** E-Stop Button pressed  
-   - **Action:** 24V Power cut to drivers; motor torque vanishes instantly  
-   - **Software Override:** Impossible
+   - **Action:** E-stop response and power/enable topology remain to be designed and tested. Removing stepper torque can allow gravity-loaded joints to move or fall; this hazard must be assessed before choosing a shutdown response.
+   - **Software Override:** The physical stop must not depend solely on host or motion software; the required electrical implementation is unresolved.
 
 2. **Reflex Layer (Firmware)**  
-   - **Trigger:** Watchdog timer expiry (Python crash), Joint Limit breach, or Tracking Error > Threshold  
-   - **Action:** Ramps down velocity to 0, disables driver EN pins
+   - **Trigger:** Proposed watchdog, limit, or tracking fault; thresholds and detection are not implemented
+   - **Action:** Safe response and stopping distance require design and verification
 
 3. **Strategy Layer (Software)**  
    - **Trigger:** Inverse Kinematics solver fails, or collision predicted  
@@ -95,28 +96,28 @@ Safety is enforced hierarchically. A lower layer always overrides a higher layer
 ## Component Details
 
 ### 1. Motion Core (Teensy 4.1)
-- **Step Generation:** Uses hardware timer interrupts, not delay()  
-- **Buffering:** Maintains a circular buffer of ~500ms of motion to absorb Windows/Python scheduler jitter  
+- **Step Generation:** Hardware-timer step generation is a target, not current functionality
+- **Buffering:** A motion buffer is proposed; capacity and behavior have not been implemented
 - **J1 sensors (design intent):** MT6701 measures output angle; a separate Hall sensor/magnet establishes the home reference. These are distinct functions.
 - **Other joint sensors:** Encoder assignments and interfaces remain to be verified; do not assume six AS5600 devices.
 
 The J1 Hall sensor is not a travel limit, hard stop, E-stop, or cable-winding safeguard. The candidate module's output circuit and polarity must be verified and interfaced safely with 3.3 V GPIO. No J1 pin assignment or active homing firmware integration exists yet; current ROS2 homing code is hardware-independent.
 
 ### 2. Comms Bridge (ESP32-C3)
-- **Isolation:** Physically separate chip to ensure Wi-Fi stack crashes do not freeze the robot  
-- **Power:** Powered by independent LDO to prevent RF noise from injecting into the Teensy's ADC rails
+- **Isolation:** A separate bridge is proposed; fault isolation has not been demonstrated
+- **Power:** Regulator and noise strategy remain to be selected and tested
 
 ### 3. Drivers & Actuators
 - **J1/J4/J5:** NEMA 17 with TMC2209 driver candidates
 - **J2/J3:** NEMA 23 with DM556 driver candidates
 - **J6 and separate gripper:** NEMA 11 with TMC2209 driver candidates
 - **J3 placement:** NEMA 23 carried by the moving arm near the J2 shoulder axis and belt-driving the elbow remotely
-- **Protection:** Every driver input has a 100µF Capacitor to absorb regenerative braking voltage spikes
+- **Protection:** Driver supply protection and decoupling must follow the exact driver and power-supply requirements. A blanket 100 µF-per-driver rule is not validated; component values and placement remain TBD.
 
 ---
 
 ## Evolution Model: The "Mini-Project" Pipeline
-The system architecture is validated incrementally through Hardware-in-the-Loop (HIL) stages:
+The planned validation sequence uses incremental software and Hardware-in-the-Loop (HIL) stages:
 
 - **Mini-Project 1: Single Axis**  
   Validates the Control Path (USB → Teensy → Driver)
@@ -133,6 +134,6 @@ The system architecture is validated incrementally through Hardware-in-the-Loop 
 ---
 
 ## Guiding Principle
-> "The PC requests. The Teensy decides. The Hardware enforces."
+> "The PC requests. The Teensy decides. The Hardware enforces." — intended authority boundary, not a verified current behavior.
 
-This separation ensures that a bug in the Python script or a Windows update restart cannot cause physical damage to the robot or the operator.
+This separation is intended to limit host-side effects; it does not by itself establish safe operation or prevent injury or equipment damage.

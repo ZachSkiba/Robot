@@ -42,7 +42,7 @@ These are preliminary estimates based on the Phase 2 mass model. They are used f
 
 * **Preliminary design target:** $\varnothing 300\text{ mm}$
 
-Using 300 mm as the maximum base diameter for the initial J1 design is a packaging target, not yet a validated stability limit. For the current simplified model, a 300 mm base requires approximately 6.6 kg of stationary centered mass just to balance the arm at the static tipping threshold. A preliminary 1.5 stability factor would require approximately 13.75 kg of stationary centered mass.
+Using 300 mm as the maximum base diameter for the initial J1 design is a packaging target, not a validated stability limit. With the modeled $20.92\text{ N}\cdot\text{m}$ overturning moment, a circular 300 mm support footprint, and stationary mass centered over J1, the simplified static tipping threshold is $20.92/(9.81 \times 0.15) \approx 14.2\text{ kg}$ of stationary mass. If the provisional 1.5 stability factor is retained, the corresponding screening value is approximately 21.3 kg. These figures are not ballast requirements: they omit the actual base/support geometry, anchoring, combined center of mass, and any contribution from off-center stationary components. Recalculate stability from the final assembly and support polygon.
 
 Those figures assume the stationary mass is centered at J1. The actual requirement must be recalculated using the complete robot's mass distribution and ground-contact geometry.
 
@@ -152,31 +152,33 @@ A $540^\circ$ rotation target is not automatically safe for cables. The cable lo
 
 #### 10.10 Preliminary Design Envelope Summary
 
+In the status column, “preliminary” and “candidate” describe the current design direction only; they do not mean the component is procured, released, or validated.
+
 | Feature | Preliminary Specification | Status |
 | :--- | :--- | :--- |
 | **Maximum base diameter** | $\varnothing 300\text{ mm}$ | Proposed |
 | **Maximum J1 assembly height** | 120 mm | Proposed |
-| **Output shaft location** | Center of base | Selected |
-| **Output shaft orientation** | Vertical | Selected |
+| **Output shaft location** | Center of base | Preliminary layout |
+| **Output shaft orientation** | Vertical | Preliminary layout |
 | **Bearing arrangement** | Central 6807 radial locator + 4 lower 6001 rollers + captured track and upper retainers | Preliminary concept; not validated |
-| **Motor** | NEMA 17 | Selected candidate |
+| **Motor** | NEMA 17 | Candidate |
 | **Motor orientation** | Vertical, shaft downward | Proposed |
-| **Motor location** | Offset from output shaft (~83 mm nominal) | Selected layout |
+| **Motor location** | Offset from output shaft (~83 mm nominal) | Preliminary layout |
 | **Arm mounting flange** | $\varnothing 70\text{ mm}$ | Initial assumption |
-| **Motor pulley** | 20 teeth (20T) | Selected |
-| **Output pulley** | 120 teeth (120T) | Selected |
-| **Reduction ratio** | 6:1 | Selected preliminary ratio |
+| **Motor pulley** | 20 teeth (20T) | Preliminary candidate |
+| **Output pulley** | 120 teeth (120T) | Preliminary candidate |
+| **Reduction ratio** | 6:1 | Preliminary candidate |
 | **Motor speed at 10 RPM output** | 60 RPM | Calculated |
 | **Motor torque required** | $0.281\text{ N}\cdot\text{m}$ | Calculated, assuming $1.52\text{ N}\cdot\text{m}$ output torque and 90% efficiency |
-| **Belt type** | Synchronous toothed belt | Selected |
-| **Belt pitch** | 3 mm | Selected preliminary |
+| **Belt type** | Synchronous toothed belt | Preliminary concept |
+| **Belt pitch** | 3 mm | Preliminary candidate |
 | **Belt profile** | HTD 3M | Preliminary selection |
 | **Belt width** | 9 mm | Preliminary selection |
 | **Belt pitch length** | Approximately 403 mm at 83 mm center distance | Geometric calculation; catalog belt size TBD |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout; adjust with selected belt |
-| **Belt location** | Inside J1 housing | Selected layout |
-| **Encoder** | MT6701 | Selected candidate |
-| **Encoder location** | Coaxial with output shaft | Selected layout |
+| **Belt location** | Inside J1 housing | Preliminary layout |
+| **Encoder** | MT6701 | Preferred J1 output-encoder candidate |
+| **Encoder location** | Coaxial with output shaft | Preferred mounting concept |
 | **Cable routing** | Protected passage and controlled loop | Requires validation |
 | **Base mounting configuration** | Freestanding; final base footprint and mounting interface TBD | Requires stability and mounting validation |
 
@@ -217,7 +219,7 @@ Remaining validation items include bearing and track reactions, printed-part str
 
 #### 11.1. Design Approach
 
-Use a central locating bearing with four peripheral support rollers.
+The current candidate concept uses a central locating bearing with four peripheral support rollers. Treat all listed parts as candidates, not selected or load-rated components.
 
 * The central bearing keeps the rotating platform concentric with the stationary base.
 * Four peripheral bearings support the rotating platform around its outside edge.
@@ -230,7 +232,7 @@ This separates the two main jobs: the central bearing locates the rotation axis,
 
 #### 11.2. Bearing Selection
 
-Use the bearings already identified:
+Candidate bearings listed for evaluation:
 
 | Location | Bearing | Dimensions | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -238,7 +240,7 @@ Use the bearings already identified:
 | **Peripheral supports** | `6001-2RS` | $12 \times 28 \times 8\text{ mm}$ | Support rollers |
 | **Backup / prototyping** | `608-2RS` | $8 \times 22 \times 7\text{ mm}$ | Small, lower-load applications |
 
-Selected arrangement:
+Current candidate layout (unvalidated):
 * $1 \times \text{6807-2RS}$ central bearing.
 * $4 \times \text{6001-2RS}$ lower support rollers.
 * Provision for 2–4 upper retaining rollers, if needed after the retaining geometry is designed.
@@ -378,30 +380,32 @@ Before finalizing the CAD model, verify:
 
 ### Step 12. Design the Belt Transmission
 
+See the concise [J1 transmission requirements](transmission-requirements.md) for the current preliminary geometry, calculation assumptions, and verification checklist.
+
 **Objective:** Design the synchronous toothed-belt drive for J1 to achieve the preliminary 6:1 reduction ratio, transmit the required torque smoothly, and fit within the J1 mechanical envelope.
 
 ---
 
 #### 12.1. Preliminary Transmission Configuration
 
-The J1 transmission will use a synchronous toothed-belt drive. The NEMA 17 motor drives a large output pulley through a 6:1 reduction. Both pulleys will be 3D-printed as part of the predominantly printed mechanism.
+The current J1 concept uses a synchronous toothed-belt drive with a NEMA 17 motor and a preliminary 6:1 reduction. Pulley material and construction remain open until tooth, hub, fatigue, and attachment strength are checked.
 
 | Feature | Preliminary Specification | Status |
 | :--- | :--- | :--- |
-| **Belt type** | Synchronous toothed belt | Selected |
+| **Belt type** | Synchronous toothed belt | Design direction |
 | **Belt profile** | HTD 3M | Preliminary selection |
-| **Belt pitch** | 3 mm | Selected preliminary |
+| **Belt pitch** | 3 mm | Preliminary candidate |
 | **Belt width** | 9 mm | Preliminary selection |
-| **Motor pulley** | 20 teeth | Selected preliminary |
-| **Output pulley** | 120 teeth | Selected preliminary |
-| **Reduction ratio** | 6:1 | Selected preliminary |
+| **Motor pulley** | 20 teeth | Preliminary candidate |
+| **Output pulley** | 120 teeth | Preliminary candidate |
+| **Reduction ratio** | 6:1 | Preliminary candidate |
 | **Motor speed at 10 RPM output** | 60 RPM | Calculated |
 | **Required output torque** | $1.52\text{ N}\cdot\text{m}$ | Preliminary design value |
 | **Required motor torque** | $0.281\text{ N}\cdot\text{m}$ | Calculated at 90% efficiency |
-| **Pulley material** | 3D-printed engineering plastic | Selected design approach |
+| **Pulley material** | 3D-printed engineering plastic | Candidate; strength unverified |
 | **Belt pitch length** | Approximately 403 mm | Geometric estimate; catalog size TBD |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout |
-| **Belt location** | Inside J1 housing | Selected |
+| **Belt location** | Inside J1 housing | Preliminary layout |
 | **Tensioning** | Adjustable motor mount | Proposed |
 
 ---

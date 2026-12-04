@@ -1,6 +1,6 @@
-# Ubuntu vs. Windows for the 6-DOF Robot Project
+# Ubuntu vs. Windows — Development Environment Notes
 
-Comparison of the `Ubuntu + ROS2 + Gazebo + Docker` setup versus a Windows-only setup for 6-DOF robot simulations and eventual hardware integration.
+This is a qualitative setup comparison, not a benchmark or a real-time/safety assessment. Host operating-system choice does not guarantee deterministic communication, motion timing, simulation fidelity, or safe hardware operation. Confirm current project prerequisites in the [software setup guide](software-setup.md).
 
 ## Ubuntu vs. Windows Comparison
 
@@ -9,18 +9,18 @@ Operating System & Base Tools Feature | Ubuntu Setup | Windows-Only Setup
 Compatibility with ROS2 / Gazebo | Fully supported. ROS2 Humble, Gazebo Fortress, and ROS-Gazebo bridges are designed for Ubuntu. | Partial/experimental. ROS2 can run on Windows, but Gazebo support is limited. You may need WSL2 or other workarounds. Some features (real-time simulation, plugins) may fail.
 Python & MATLAB integration | Easy. You control Python version; virtual environments are native. MATLAB Engine for Python works seamlessly. | Works, but sometimes requires path tweaking. MATLAB Engine + ROS2 is not officially supported on Windows.
 Docker / Dev Containers | Full support, can run ROS2 + Gazebo inside container safely. | Docker Desktop works, but GPU acceleration for Gazebo is tricky. Dev containers can run but may require WSL2 + GPU passthrough.
-USB / MCU access (Teensy / ESP32) | Full control with udev rules. PlatformIO works natively. | Works via drivers, but timing issues may occur. Some USB latency problems with high-speed PID loops (5 kHz) are reported on Windows.
+USB / MCU access (Teensy / ESP32) | Device permissions and tool support depend on the host setup. | Device drivers and, under WSL2, USB passthrough may require configuration. Host USB access does not establish a safe or deterministic control loop.
 
 Simulation (Gazebo / ROS2) Feature | Ubuntu | Windows
 --- | --- | ---
-Gazebo / Ignition Simulator | Fully supported, GPU acceleration works, physics plugins are stable. | Some Gazebo versions do not run on Windows. Ignition Gazebo may require WSL2 + OpenGL passthrough. Slower and more error-prone.
-ROS2 nodes + bridges | Officially supported. All examples/tutorials work. | ROS2 works, but ROS-Gazebo bridges are unstable. Some messages may drop or fail.
-Real-time control simulation | Easy to integrate with Python, MATLAB. | Possible, but timing may be inconsistent due to Windows scheduler.
+Gazebo / Ignition Simulator | Support and performance depend on the selected simulator, versions, graphics drivers, and plugins. | Support and performance depend on the selected simulator, versions, graphics drivers, and plugins; WSL2 may require graphics configuration.
+ROS2 nodes + bridges | Verify package and bridge support for the selected ROS 2 and simulator versions. | Verify package and bridge support for the selected ROS 2 and simulator versions and Windows/WSL2 configuration.
+Control timing | Host scheduling and simulation timing are not hard-real-time guarantees. Measure the selected controller and communication path. | Host scheduling and simulation timing are not hard-real-time guarantees. Measure the selected controller and communication path.
 
 MCU / PlatformIO Integration Feature | Ubuntu | Windows
 --- | --- | ---
-PlatformIO IDE | Full support in VS Code, USB access via udev. Build + upload is fast. | Works in VS Code, but high-speed Teensy/USB communication can fail. Must install drivers manually.
-Real-time loop | Guaranteed timing (µs precision with Teensy). | Possible, but Windows USB latency is higher. 5 kHz loops may have jitter.
+PlatformIO IDE | Tool and device access depend on host permissions and board support. | Tool and device access depend on drivers; WSL2 USB passthrough may require setup.
+Real-time loop | A host operating system does not guarantee MCU loop timing or USB latency. Measure on the selected hardware. | A host operating system does not guarantee MCU loop timing or USB latency. Measure on the selected hardware.
 
 Development Workflow Feature | Ubuntu | Windows
 --- | --- | ---
@@ -30,26 +30,26 @@ Multi-developer collaboration | Easy with Dev Container + Git + Live Share. | Wo
 
 Safety / Risk Aspect | Ubuntu | Windows
 --- | --- | ---
-System stability | Very stable; ROS2 + Gazebo officially supported. | Moderate; USB jitter, simulator crashes, or ROS2 message drops possible.
-Hardware testing | Safe. Simulations reflect realistic behavior. | Less reliable; timing differences may make PID tuning misleading.
+System stability | Depends on versions, drivers, configuration, and workload. | Depends on versions, drivers, configuration, and workload.
+Hardware testing | Requires independent risk controls and staged validation; a supported host does not make testing safe. | Requires independent risk controls and staged validation; a supported host does not make testing safe.
 Networking / ROS2 domains | Easy to isolate. | Works, but Windows firewall rules sometimes interfere.
 
 Summary Factor | Ubuntu Setup | Windows-Only Setup
 --- | --- | ---
 Ease of ROS2/Gazebo integration | Excellent | Partial / unstable
-MCU USB timing reliability | High | Moderate, can break high-speed loops
+MCU USB access | Setup-dependent; timing must be measured | Setup-dependent; WSL2 passthrough adds configuration
 MATLAB + Python workflow | Seamless | Requires tweaks
 Docker / Dev Container | Full isolation | WSL2-dependent, GPU tricky
-Simulation fidelity / performance | High | Slower, physics may differ
-Safety for hardware bring-up | Very safe | Less predictive, risk of wrong PID
+Simulation fidelity / performance | Depends on simulator, graphics, and workload | Depends on simulator, graphics, and workload
+Safety for hardware bring-up | Requires a hazard review and controlled tests | Requires a hazard review and controlled tests
 
 ## Verdict
 
-Ubuntu setup: Industry standard, highly reliable, matches academic/research workflows. Full simulation fidelity, predictable USB timing, seamless Python + MATLAB integration.
+Ubuntu setup: Often provides the most direct support for ROS 2 distributions that target Ubuntu. Confirm exact package and simulator support for the versions in use.
 
-Windows-only: Works for light ROS2 experiments and coding, but timing-sensitive MCU control and Gazebo simulations are more error-prone. PID tuning may be misleading. Containers and GPU-accelerated Gazebo are tricky.
+Windows-only: Can support development, but ROS 2, simulator, container, graphics, and USB workflows vary by version and may require WSL2 or other setup. Validate the chosen workflow rather than inferring control timing from the host.
 
-Bottom line: For accurate simulation, real-time control, and safe future hardware bring-up, Ubuntu + Docker + Gazebo + PlatformIO is strongly recommended. Windows-only is workable for prototyping, but it will cause subtle headaches later.
+Bottom line: Choose the host based on required tool and device support. Neither Ubuntu nor Windows alone establishes real-time behavior, simulation accuracy, or safe hardware bring-up.
 
 ---
 
@@ -82,8 +82,8 @@ Later, the Teensy 4.1, stepper motors, encoders, drivers, and power supply are e
 ### Why Ubuntu (22.04 LTS) vs. “other Linux”
 
 - **Long-Term Support (LTS):**  
-Ubuntu 22.04 LTS is supported until 2027. Security updates and package stability are guaranteed.  
-Other distributions (Fedora, Arch) update constantly - ROS2 and Gazebo can break with minor updates.
+Ubuntu 22.04 LTS has standard security maintenance through 2027, with lifecycle details subject to Ubuntu policy. Verify current support dates and required package versions.
+Other distributions have different release and package policies; verify ROS 2 and simulator compatibility for the chosen versions.
 
 - **ROS2 & Gazebo Compatibility:**  
 ROS2 Humble officially targets Ubuntu 22.04.  
@@ -99,7 +99,7 @@ Other Linux distros may use dnf, pacman, or zypper, making dependency management
 
 ### Negatives / Downsides of Ubuntu
 
-- **Partitioning / dual-boot risk:** Shrinking Windows to install Ubuntu carries a small risk (~1%) of data loss. Backup is mandatory.  
+- **Partitioning / dual-boot risk:** Partition changes carry a risk of data loss. Back up important data before making changes.
 - **Learning curve:** You’ll need to learn basic Linux commands (apt, bash, chmod, source) to navigate ROS2/Gazebo properly.  
 - **MATLAB + GPU:** MATLAB GPU toolboxes may need extra NVIDIA drivers setup.  
 - **Less “polished” GUI experience than Windows:** For people used to Windows, Ubuntu may feel less intuitive at first.  
@@ -123,7 +123,7 @@ You can start with a virtual setup for all development and simulations, then swi
 **Setup:**
 
 - Install Ubuntu 22.04 LTS inside a VM (VirtualBox or VMware) on your Windows machine.  
-- Install Python, ROS2, Gazebo (Fortress/Classic if needed), PlatformIO, Docker inside the VM.
+- Install only the Python, ROS 2, simulator, PlatformIO, and Docker versions supported by the selected project workflow.
 
 **Use this for:**
 
@@ -136,7 +136,7 @@ No hardware needed yet - everything is software-only.
 
 **Advantages:**
 
-- No risk to your Windows system.  
+- Avoids repartitioning, but does not eliminate the need for backups or careful configuration.
 - Both partners can use the same VM image to ensure identical environments.  
 - You can push/pull code using Git safely.
 
@@ -145,14 +145,14 @@ No hardware needed yet - everything is software-only.
 **When to switch:**
 
 - Once you have real hardware: Teensy 4.1, encoders, motors, and drivers.  
-- Once you need full-speed Gazebo, or need real-time MCU communication.
+- If measured simulator performance or required device access is insufficient in the VM.
 
 **What changes:**
 
 - Move all your VM setup scripts/configs to native Ubuntu.  
 - Verify USB access and PlatformIO can flash the Teensy.  
-- Full GPU access → smooth Gazebo simulation.  
-- ROS2 nodes can now communicate deterministically with the MCU.
+- Native GPU access may improve simulator performance; verify with the selected workload.
+- Native USB access may simplify device setup; it does not guarantee deterministic MCU communication or control timing.
 
 **Transition tips:**
 
@@ -163,7 +163,6 @@ No hardware needed yet - everything is software-only.
 
 **Bottom Line**  
 
-Start in a VM now - low-risk, fast start, both partners can code and simulate.  
-Switch to dual-boot when you want full Gazebo performance or to connect and control the actual arm.
+Start in a VM if it meets the project's development needs. Validate simulator performance and device passthrough before relying on them.
 
-This workflow lets you develop 80% of the software stack before hardware arrives, so the hardware bring-up is just verification and tuning.
+Hardware bring-up still requires staged integration, risk controls, and validation; it cannot be reduced to verification and tuning based on the development environment alone.

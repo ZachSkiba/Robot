@@ -3,7 +3,7 @@
 <package format="3">
   <name>robot_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>ROS 2 node scaffold and hardware-independent J1 homing utilities.</description>
   <maintainer email="devuser@example.com">devuser</maintainer>
   <license>TODO: License declaration</license>
 

@@ -1,11 +1,12 @@
 # Assumptions & Constraints
 
+> **Status:** Planning draft. Numeric limits and thresholds below are assumptions or proposed targets unless verified against selected hardware, approved requirements, and test evidence. The “Hard Requirements” heading does not make these validated operating limits or authorization to run the robot.
+
 ---
 
 ## 1. Assumptions (System Modeling)
 
-These are the simplifications we accept to make the math solvable.  
-**If these assumptions are false, the control theory fails.**
+These are provisional simplifications for initial modeling and must be revisited as measurements and CAD become available.
 
 ---
 
@@ -28,7 +29,7 @@ These are the simplifications we accept to make the math solvable.
 
 - **Noisy Environment**  
   The chassis is assumed to be an EMI-hostile environment.  
-  Stepper cables will broadcast noise. Standard single-ended signals (e.g., I²C) are assumed to fail over cable runs longer than **20 cm**.
+  Stepper wiring may couple noise into sensor signals. No universal cable-length limit is established here; validate the selected interface and wiring.
 
 - **Logic Isolation**  
   USB power is assumed to be noisy and electrically separate from the clean **3.3V logic rail** required by sensors.
@@ -53,54 +54,49 @@ These are the simplifications we accept to make the math solvable.
 
 ## 2. Constraints (Hard Requirements)
 
-These are **binary pass/fail limits**.  
-Violating any constraint risks hardware damage or safety failure.
+These are proposed constraints for engineering review. Define their verification method and confirm the applicable hardware ratings before treating them as pass/fail limits.
 
 ---
 
 ### Safety & Hardware Protection
 
 - **Logic Voltage Cap**  
-  Strictly **3.3V logic only**.  
-  Any sensor or driver interface exceeding 3.3V is forbidden.  
-  Level shifting is mandatory for 5V components (e.g., **DM556T** inputs).
+  Protect every 3.3 V controller input from overvoltage. Select level conditioning from the verified sensor/driver interface; do not infer compatibility from a product name.
 
 - **E-Stop Authority**  
-  The physical **Emergency Stop** must directly cut **24V High Power** to the motor drivers.  
-  Software-based stops (Teensy-controlled) are not acceptable.
+  A physical E-stop independent of host software is required, but the power/enable topology and stopping behavior remain unresolved. Removing stepper torque may allow gravity-loaded joints to move.
 
 - **Thermal Ceiling**  
-  Stepper motors must not exceed **80 °C case temperature** during a **10-minute hold cycle** at maximum payload.
+  The proposed 80 °C case-temperature / 10-minute hold criterion requires confirmation against the exact motor ratings, measurement method, and operating conditions.
 
 ---
 
 ### Electrical & Communication
 
 - **Power Budget**  
-  - 24V DC Rail  
-  - 15A maximum (360W total)
+  - 24 V DC rail
+  - Mean Well LRS-350-24 is listed as 14.6 A / 350 W; verify the installed supply and load budget
 
 - **Sensor Interface**  
-  Any encoder located more than **10 cm** from the Teensy must use:
+  For encoder wiring beyond the validated range of the selected interface, evaluate:
   - Differential I²C (**PCA9615 / LTC4311**), or  
   - **RS-485**
 
-  Standard ribbon cables for I²C are explicitly banned.
+  Cable type and maximum length must be established from the selected interface and bench measurements. The MT6701 interface is not yet confirmed.
 
-- **Heartbeat Timeout**  
+- **Heartbeat Timeout (proposed)**
   If the Teensy does not receive a valid **Keep Alive** packet from Python within **250 ms**,  
-  it must autonomously decelerate all joints to a halt.
+  it should request a defined fault response. The timeout and response are not implemented or validated.
 
 ---
 
 ### Real-Time Performance
 
-- **Tick Rate**  
-  Motion Planner on the Teensy must run at **≥ 1 kHz (1000 Hz)**.
+- **Tick Rate (target)**
+  A ≥ 1 kHz motion-planning tick is proposed; measure timing and workload on the selected controller.
 
-- **Step Generation**  
-  Step pulses must be generated using **hardware timers** (interrupt-driven), not the main loop.  
-  Allowed jitter:  
+- **Step Generation (target)**
+  Hardware-timer step generation is proposed. Verify timing and establish an acceptable jitter threshold; the following remains an unverified target:
   \[
   < 1\ \mu s
   \]

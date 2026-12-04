@@ -96,7 +96,7 @@ The Hall home magnet is separate from the MT6701 encoder magnet. Keep the two ma
 
 ## 4. Belt Drive and Gear Reduction
 
-The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
+The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. See [J1 transmission requirements](transmission-requirements.md) for the calculation and required verification. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
 
 For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 
@@ -277,7 +277,7 @@ The current simplified mechanical model estimates J1 inertia as $0.88157\text{ k
 
 At 6:1, the motor runs at 60 RPM for the $10$ RPM output maximum. The available NEMA 17 torque-speed curve begins at 90 RPM, so it does not verify torque at the required speed. The 6:1 ratio and selected motor are not confirmed feasible.
 
-The same model estimates a $20.92\text{ N}\cdot\text{m}$ static overturning moment at J1 in the fully extended horizontal configuration. Base stability is unresolved: the 300 mm diameter is a packaging target, not proof of stability, and the existing tipping-mass estimate must be reconciled with the final center of mass, footprint, arm pose, payload, and mounting before sizing the base.
+The same model estimates a $20.92\text{ N}\cdot\text{m}$ static overturning moment at J1 in the fully extended horizontal configuration. For a simplified 300 mm circular support footprint with centered stationary mass, the static tipping threshold is $20.92/(9.81 \times 0.15) \approx 14.2\text{ kg}$ of stationary mass; applying a provisional 1.5 factor gives approximately 21.3 kg. These are screening calculations, not approved ballast requirements: base geometry, actual support polygon, combined center of mass, mounting, and the final arm pose must be modeled before sizing the base.
 
 > **Important Distinction:** This payload moment applies to a horizontal shoulder axis, not directly to J1's vertical rotation axis. J1 must instead be evaluated for rotational inertia, acceleration torque, bearing loads, and overturning moments.
 
@@ -300,8 +300,8 @@ This is the proposed direction to use when developing the initial CAD assembly.
 | :--- | :--- |
 | **J1 motor** | STEPPERONLINE 17HS19-2004S candidate; 2.0 A/phase, 390 g, and 59 N·cm listed; verify actual unit and dynamic performance |
 | **Motor driver** | TMC2209 candidate; compatibility unverified |
-| **Initial controller** | ESP32 |
-| **Future controller** | Teensy 4.1 |
+| **Planned motion controller** | Teensy 4.1 |
+| **J1 firmware integration** | Not implemented; GPIO and encoder interfaces are unassigned |
 | **J1 encoder** | MT6701 |
 | **Encoder mounting** | Directly measuring J1 output shaft |
 | **Hall home reference** | Stationary Hall module and separate rotating magnet; polarity and electrical interface TBD |

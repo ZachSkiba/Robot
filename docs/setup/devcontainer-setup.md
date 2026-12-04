@@ -215,8 +215,8 @@ Rules:
 
 Related docs:
 
-- [how-to-commit.md](./how-to-commit.md)
-- [colaborating-dev-container.md](./colaborating-dev-container.md)
+- [Git workflow](./git-workflow.md)
+- [Dev Container collaboration](./devcontainer-collaboration.md)
 
 ## Phase 5 - Optional Simulation Readiness
 
