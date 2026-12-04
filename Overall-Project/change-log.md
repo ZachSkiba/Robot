@@ -37,39 +37,14 @@
 
 ---
 
-## Homing 540° Joints
+## J1 Hall-Effect Homing
 
-## Problem
-- Joint spins up to 540° (>360°)
-- Need repeatable home without obstruction
+J1 uses a non-contact home reference: the Hall sensor is fixed to the stationary housing and a separate reference magnet is attached to the rotating platform. The MT6701 remains the primary output-position encoder; its encoder magnet is separate from the Hall reference magnet.
 
-## Solution
-Use a **non-obstructive physical reference**:
+The Hall event establishes home only. It is not a two-direction travel limit, hard stop, cable-winding safeguard, or E-stop. Software travel limits are separate and must remain disabled until a valid reference and the correct multi-turn branch are known.
 
-| Method | Description | Pros | Cons |
-|--------|------------|------|------|
-| Lever switch + cam | Small tab triggers switch once per turn | Cheap, robust | Needs careful placement |
-| Hall effect sensor + magnet | Magnet passes near sensor at home | Contactless, fast, no obstruction | Must secure magnet/sensor |
-| Optical / IR flag | Small flag interrupts beam at home | Contactless, precise | Needs line-of-sight, dust sensitive |
+The preliminary homing sequence uses a bounded search at configurable safe speed, stable input filtering, a controlled stop, and a bounded back-off/slow re-approach when repeatability testing supports it. Capture the MT6701 output angle at the reference and report failure explicitly on a missed/stuck signal, timeout, invalid encoder, or motion interruption.
 
-> **Avoid:** putting a hard switch in the path of normal motion
+A single magnet produces an event every 360 degrees. With a 540-degree travel target and possible motion while power is off, one Hall event and a single-turn angle cannot identify the correct multi-turn branch from every arbitrary startup position. A safe known startup region/route, unique multi-turn reference, or other absolute multi-turn information is still required. Validate cable routing for the complete travel range.
 
-## Homing Sequence
-1. Slowly rotate joint toward reference
-2. Detect sensor trigger
-3. Back off slightly
-4. Rotate slowly to re-trigger → define home
-5. Set encoder + stepper as zero
-
-## Hall Sensor Reference
-
-- https://www.amazon.com/FORIOT-3-3V-5V-Magnetic-Pressure-sensors/dp/B0CFLNZK9M/ref=sr_1_1_sspa?crid=34BWXRQRS4QST&dib=eyJ2IjoiMSJ9.Og6NfpbTcxJcPjx-p1ByyKyqdAcuFTt-Jdmy4pPEqBiwJoLhWEkWdMAoRnmqnnW7S6bTDRwiI2uRC7D616r8SHhZnkBoTVNIhJ1eTx8HVIs3fHoGWcOsMmccv-KI7ebLg4uFmWssBt9JM_8ez6r1VZCbGpwSH7gVCRUzlBZmUoS5hdMFqCj-HcP2Bq9AQs-4aLav7gWedjEv7latCTGmUR3FBtivV67jaS_1DaULIT4.0oBEwmq6vK9x28sksN63eIGOBFSY_RQLV-mJo9XUcXA&dib_tag=se&keywords=hall+sensor+module&qid=1771530275&refinements=p_36%3A-1000%2Cp_72%3A1248921011&rnid=1248919011&sprefix=hall+sensor+mo%2Caps%2C159&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1
-
-## Mechanical Tips
-- Tab/magnet should be small and rigid  
-- Sensor must have tolerance to avoid misses  
-- Ensure nothing else on the joint passes near it  
-- Trigger only occurs at home position  
-
-**Key Takeaway:**  
-The reference **does not block normal motion**; it only triggers at home to provide a repeatable zero.
+The HiLetgo 3144E/A3144 module listing is labeled 5 V, but its output stage, pull-up, polarity, and pinout are not verified. Do not connect it directly to a 3.3 V controller input until its actual circuit is checked and a 3.3 V-safe interface is selected. No J1 GPIO pin is assigned. The repository's software homing component is not connected to active J1 firmware or hardware.

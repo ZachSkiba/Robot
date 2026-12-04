@@ -290,7 +290,7 @@ Consequently, the selected ratios provide reasonable preliminary torque multipli
 
 The gripper actuator is excluded from this table because its required torque and transmission ratio depend on the gripper's actual mechanism geometry and gripping-force requirement.
 
-**Conclusion:** The preliminary transmission ratios exceed the theoretical minimum reductions calculated from motor holding torque. At a practical $30^\circ/\text{s}$ joint output speed, the resulting motor speeds range from 30 to 100 RPM. This provides a more realistic initial operating condition than assuming every joint must continuously operate at $60^\circ/\text{s}$. The selected ratios will be carried forward into detailed belt and pulley design, with final motor capability evaluated against the actual torque-speed characteristics and operating loads.
+**Conclusion:** The preliminary transmission ratios exceed the theoretical minimum reductions calculated from motor holding torque only; this does not prove running-torque feasibility. At a practical $30^\circ/\text{s}$ joint output speed, the resulting motor speeds range from 30 to 100 RPM. The ratios remain candidates for detailed belt and pulley design, with motor capability unresolved until actual torque-speed characteristics and operating loads are verified.
 
 ### Step 9. Evaluate Motor Placement and Reflected Inertia
 
@@ -466,11 +466,11 @@ Including the existing 10% friction allowance and 1.5 design factor:
 
 $$T_{\text{design}} = 1.65 \times 0.9232 = 1.52\text{ N}\cdot\text{m}$$
 
-The selected NEMA 17 motor has a holding torque of $0.59\text{ N}\cdot\text{m}$. Using a 90% belt efficiency, the theoretical minimum reduction based on holding torque is:
+The candidate NEMA 17 motor has a listed holding torque of $0.59\text{ N}\cdot\text{m}$. Using a 90% belt efficiency, the theoretical minimum reduction based on holding torque is:
 
 $$R_{\min} = \frac{1.52}{0.59 \times 0.90} = 2.86:1$$
 
-A preliminary 6:1 reduction is selected.
+A 6:1 reduction is retained as a preliminary candidate.
 
 * At the maximum output speed of 10 RPM:
   $$\text{Motor speed} = 10 \times 6 = 60\text{ RPM}$$
@@ -481,9 +481,7 @@ The motor torque required to produce the J1 design torque is:
 
 $$T_{\text{motor}} = \frac{1.52}{6 \times 0.90} = 0.281\text{ N}\cdot\text{m}$$
 
-This is below the motor's $0.59\text{ N}\cdot\text{m}$ holding torque and is within a plausible operating range based on the available NEMA 17 torque-speed data. The exact performance with the selected TMC2209 driver still depends on its current setting and thermal capability.
-
-The 6:1 reduction is therefore retained as the preliminary J1 selection.
+The $0.281\text{ N}\cdot\text{m}$ figure is a calculated motor-torque requirement, not evidence that the motor can provide it while running. The supplied NEMA 17 curve begins at 90 RPM and does not establish available torque at either the 30 RPM nominal or 60 RPM maximum J1 motor speed. It also uses different test conditions from the proposed TMC2209 configuration. The 6:1 ratio remains a preliminary candidate; verify torque at operating speed with applicable manufacturer data or a controlled test using the actual motor, driver, and supply.
 
 ---
 

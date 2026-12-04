@@ -36,13 +36,13 @@ The project is intentionally developed incrementally rather than attempting full
 | PC → USB → Teensy communication  | In progress           |
 | Embedded diagnostics and testing | In progress           |
 | Robotics mini-projects           | In progress / planned |
-| Mechanical arm design            | Not yet started       |
+| Mechanical arm design            | Preliminary J1 documentation; CAD not started |
 | Motor/driver integration         | Not yet started       |
 | Encoder integration              | Not yet started       |
 | Closed-loop joint control        | Not yet implemented   |
 | Full 6-DOF integration           | Future                |
 
-The physical components for the project have been acquired, but the arm has **not yet been mechanically designed, assembled, or connected into a working robotic system**.
+The physical components for the project have been acquired. Preliminary J1 mechanical documentation exists, but the arm has **not yet been modeled in CAD, assembled, or connected into a working robotic system**.
 
 ---
 
@@ -85,7 +85,7 @@ These exercises will cover areas such as:
 
 ### Mechanical Design
 
-Mechanical development has not yet begun. The next major stage will establish:
+Mechanical design documentation includes preliminary J1 requirements and concepts; CAD and physical mechanical development have not yet begun. The next major stage will establish and validate:
 
 * Joint architecture
 * Workspace and payload requirements

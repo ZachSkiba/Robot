@@ -97,7 +97,10 @@ Safety is enforced hierarchically. A lower layer always overrides a higher layer
 ### 1. Motion Core (Teensy 4.1)
 - **Step Generation:** Uses hardware timer interrupts, not delay()  
 - **Buffering:** Maintains a circular buffer of ~500ms of motion to absorb Windows/Python scheduler jitter  
-- **Sensors:** Reads 6x AS5600 Encoders via I²C (Polled via DMA or non-blocking ISR)
+- **J1 sensors (design intent):** MT6701 measures output angle; a separate Hall sensor/magnet establishes the home reference. These are distinct functions.
+- **Other joint sensors:** Encoder assignments and interfaces remain to be verified; do not assume six AS5600 devices.
+
+The J1 Hall sensor is not a travel limit, hard stop, E-stop, or cable-winding safeguard. The candidate module's output circuit and polarity must be verified and interfaced safely with 3.3 V GPIO. No J1 pin assignment or active homing firmware integration exists yet; current ROS2 homing code is hardware-independent.
 
 ### 2. Comms Bridge (ESP32-C3)
 - **Isolation:** Physically separate chip to ensure Wi-Fi stack crashes do not freeze the robot  

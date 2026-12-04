@@ -101,7 +101,7 @@
 - Define what “zero” means
 
 **Nicholas**
-- Mount limit switches
+- Mount the J1 Hall sensor and rotating reference magnet; use separately specified limit hardware for other joints if required
 - Test mechanical stops
 - Verify no self-collisions
 
@@ -111,7 +111,7 @@
 - Log homing data
 
 **Interaction**
-- Mechanical limits ↔ software limits aligned
+- Keep the J1 Hall home reference separate from software travel limits and any physical overtravel protection
 - Repeat homing multiple times to verify repeatability
 
 ---
@@ -202,7 +202,7 @@
 | Translate Simulation → Physical Design | 12 | 1.5 | Includes CAD review and parameter locking |
 | Mechanical Assembly            | 16          | 2     | Printing/fabrication + assembly + verification |
 | Electronics & Wiring           | 12          | 1.5   | Wiring, mounting, strain relief |
-| Homing & Safety                | 12          | 1.5   | Limit switches, software enforcement |
+| Homing & Safety                | 12          | 1.5   | J1 Hall reference, joint-specific homing, software enforcement |
 | Motion Execution               | 16          | 2     | Command testing, tuning, velocity limits |
 | Telemetry & Logging            | 12          | 1.5   | Logger setup, schema validation, auto-save |
 | Phase 1 Deliverables & Demo    | 8           | 1     | README, demo, final validation |

@@ -5,6 +5,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 
 add_library(robot_control_lib
+  src/j1_homing.cpp
   src/robot_node.cpp
 )
 
@@ -48,6 +49,14 @@ if(BUILD_TESTING)
   if(TARGET robot_node_test)
     target_link_libraries(robot_node_test robot_control_lib)
     ament_target_dependencies(robot_node_test rclcpp)
+  endif()
+
+  ament_add_gtest(j1_homing_test
+    test/test_j1_homing.cpp
+  )
+
+  if(TARGET j1_homing_test)
+    target_link_libraries(j1_homing_test robot_control_lib)
   endif()
 endif()
 

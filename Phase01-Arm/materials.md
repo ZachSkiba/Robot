@@ -26,8 +26,9 @@
 - [ ] Spur gears  
 
 #### Safety & Referencing
-- [ ] 3× limit switches  
-- [ ] Switch mounting hardware  
+- [ ] J1 Hall-effect sensor module and separate rotating reference magnet
+- [ ] Verified 3.3 V-safe Hall input interface; module output stage/pull-up/polarity must be checked before wiring
+- [ ] Separate limit/reference hardware for other joints only if their designs require it
 
 #### Tools
 - [ ] Digital calipers  

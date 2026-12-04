@@ -21,8 +21,13 @@ The envelope defines the space available for the J1 mechanism. It does not mean 
 | **Preferred J1 travel** | $540^\circ$ |
 | **Maximum output speed** | 10 RPM |
 | **Output acceleration** | $1.047\text{ rad/s}^2$ |
-| **J1 motor** | NEMA 17, $42 \times 42 \times 47\text{ mm}$ |
+| **J1 motor** | STEPPERONLINE 17HS19-2004S NEMA 17 candidate; $42 \times 42 \times 47\text{ mm}$, approximately 390 g |
+| **Motor holding torque** | $0.59\text{ N}\cdot\text{m}$; not an available-running-torque value |
 | **Output feedback** | MT6701 magnetic encoder |
+| **Home reference** | Stationary Hall sensor and rotating reference magnet |
+| **Maximum assembly diameter** | $\varnothing 300\text{ mm}$ |
+| **Maximum assembly height** | 120 mm |
+| **Arm mounting flange target** | $\varnothing 70\text{ mm}$ |
 | **Construction** | Predominantly 3D-printed |
 | **Base configuration** | Freestanding |
 
@@ -31,7 +36,7 @@ The current fully extended horizontal-arm estimate gives:
 * **Moving assembly horizontal center of mass:** Approximately 280 mm from J1
 * **Static overturning moment:** Approximately $20.92\text{ N}\cdot\text{m}$
 
-These are preliminary estimates based on the Phase 2 mass model. They will be used for packaging and structural design until actual CAD mass properties are available.
+These are preliminary estimates based on the Phase 2 mass model. They are used for screening only; the mass model and center of mass must be replaced with CAD mass properties before structural sizing.
 
 #### 10.2 Maximum Base Diameter
 
@@ -51,13 +56,13 @@ A 1/2-inch plywood plate may be used for an initial prototype, but its bending s
 
 #### 10.3 Output Shaft Location
 
-The J1 output shaft will be located at the geometric center of the base.
-* **Shaft axis:** Vertical.
-* **Shaft center:** Coincident with the robot's main yaw axis.
-* **Output:** Rotating upper arm mounting flange.
-* **Support:** Two vertically spaced bearings, subject to bearing selection and load analysis.
+The J1 output axis will be located at the geometric center of the base.
+* **Axis:** Vertical and coincident with the robot's main yaw axis.
+* **Output:** Rotating upper-arm mounting flange on the bearing-supported platform.
+* **Preliminary support concept:** Central 6807-2RS radial locator, four 6001-2RS lower peripheral support rollers, and a captured circular track with upper retaining rollers.
+* **Output structure:** Printed platform and locating boss are the current no-metal-shaft design direction; geometry and load capacity are not established.
 
-This arrangement provides a direct central rotation axis and allows the motor and transmission to be packaged around it.
+This is a concept, not a selected or validated bearing arrangement. Bearing reactions, axial load path, overturning load path, preload/clearance, track stiffness and wear, printed axle bending, bearing retention, and platform/housing deflection remain unverified. It supersedes the earlier two-vertically-spaced-bearing concept for the current preliminary layout.
 
 #### 10.4 Motor Location and Orientation
 
@@ -69,7 +74,7 @@ Proposed orientation:
 * Small drive pulley (20T) attached to the motor shaft.
 * Larger driven pulley (120T) attached to the output shaft or its supported hub.
 
-The motor should be mounted on an adjustable bracket to permit belt installation, alignment, and tension adjustment. The motor's nominal radial center distance is set to approximately 83 mm for initial CAD layout (based on the 20T/120T HTD 3M geometry and 300 mm pitch-length belt), subject to bracket adjustment, actual purchasable belt availability, and housing clearance.
+The motor should be mounted on an adjustable bracket to permit belt installation, alignment, and tension adjustment. Use approximately 83 mm as the initial motor-axis center distance. For the 20T/120T HTD 3M pitch diameters, the open-belt geometric pitch length is approximately 403 mm at exactly 83 mm center distance (approximately 403 mm at 82.7 mm as well). This is a calculated pitch length, not confirmation of a commercially available belt size; choose the catalog belt and adjustable center distance together.
 
 #### 10.5 Maximum Assembly Height
 
@@ -106,12 +111,11 @@ The preliminary J1 transmission uses a 6:1 synchronous belt reduction (retaining
 For preliminary CAD layout, the starting transmission specification uses:
 * **Belt profile:** HTD 3M (3 mm tooth pitch, curvilinear tooth profile—preferred over generic trapezoidal belts for compact, low-speed positioning).
 * **Belt width:** 9 mm (compromise between 6 mm and 15 mm widths to balance load capacity and axial space).
-* **Belt pitch length & center distance:** For an open belt drive, approximate belt length is:
+* **Belt pitch length & center distance:** For an open belt drive, approximate pitch length is:
   $$L = 2C + \frac{\pi}{2}(D + d) + \frac{(D - d)^2}{4C}$$
-  Solving for a standard 300 mm pitch-length belt gives a nominal center distance of:
-  $$\boxed{C \approx 82.7\text{ mm} \rightarrow 83\text{ mm}}$$
+  At $C=83\text{ mm}$, this gives $L\approx403.5\text{ mm}$ (about 403 mm). A 300 mm belt is not compatible with this center distance. The actual catalog belt length and final center distance must be selected together, with adjustment in the motor mount.
 
-The 120T pulley (~115 mm pitch diameter) fits within the $\varnothing 300\text{ mm}$ base footprint. These dimensions are preliminary CAD starting values—not a released manufacturing specification—and remain subject to manufacturer power/torque and tooth-loading ratings, actual belt catalog availability, tensioner adjustment, and CAD packaging verification.
+The 120T pulley (~115 mm pitch diameter) fits nominally within the $\varnothing 300\text{ mm}$ base footprint. These dimensions are preliminary CAD starting values—not a released manufacturing specification—and remain subject to manufacturer torque/tooth-loading ratings, actual belt catalog availability, tension adjustment, and CAD packaging verification.
 
 Proposed physical arrangement inside the stationary J1 housing:
 * Small 20T pulley on the NEMA 17 motor shaft.
@@ -119,6 +123,7 @@ Proposed physical arrangement inside the stationary J1 housing:
 * Belt running approximately horizontally between the two pulley axes.
 * Adjustable motor bracket for belt tensioning and installation.
 * Housing clearance around both pulleys and the belt.
+* HTD 3M, 9 mm belt width as a candidate only; capacity and tooth engagement are not verified.
 
 #### 10.8 Encoder Mounting Space
 
@@ -139,11 +144,11 @@ The preferred J1 travel is $540^\circ$, so cable routing must accommodate more t
 The preliminary design will provide:
 * A central or protected cable passage.
 * A controlled cable loop with sufficient slack.
-* Physical travel limits or an equivalent cable-protection arrangement.
-* Home/limit switch mounting provisions.
+* Separate software travel limits, enabled only after a valid home reference.
+* A Hall home-reference sensor and rotating magnet; this sensor is not a travel limit or hard stop.
 * Clearance between moving cables and the belt transmission.
 
-A $540^\circ$ rotation limit is not automatically safe for cables. The cable loop must be physically checked through the complete travel range. Continuous rotation would require a different solution, such as a slip ring.
+A $540^\circ$ rotation target is not automatically safe for cables. The cable loop must be physically checked through the complete travel range. A single magnet produces a reference event every $360^\circ$ and cannot, by itself, identify which multi-turn branch the joint occupies after power loss; the startup-safe region and permitted homing path remain unresolved. Continuous rotation would require a different solution, such as a slip ring.
 
 #### 10.10 Preliminary Design Envelope Summary
 
@@ -153,7 +158,7 @@ A $540^\circ$ rotation limit is not automatically safe for cables. The cable loo
 | **Maximum J1 assembly height** | 120 mm | Proposed |
 | **Output shaft location** | Center of base | Selected |
 | **Output shaft orientation** | Vertical | Selected |
-| **Bearing arrangement** | Two spaced bearings | Proposed |
+| **Bearing arrangement** | Central 6807 radial locator + 4 lower 6001 rollers + captured track and upper retainers | Preliminary concept; not validated |
 | **Motor** | NEMA 17 | Selected candidate |
 | **Motor orientation** | Vertical, shaft downward | Proposed |
 | **Motor location** | Offset from output shaft (~83 mm nominal) | Selected layout |
@@ -167,13 +172,13 @@ A $540^\circ$ rotation limit is not automatically safe for cables. The cable loo
 | **Belt pitch** | 3 mm | Selected preliminary |
 | **Belt profile** | HTD 3M | Preliminary selection |
 | **Belt width** | 9 mm | Preliminary selection |
-| **Belt length** | 402 mm | Preliminary selection (confirm catalog availability) |
-| **Pulley center distance** | 83 mm | Calculated estimate (82.7 mm; adjustable in CAD) |
+| **Belt pitch length** | Approximately 403 mm at 83 mm center distance | Geometric calculation; catalog belt size TBD |
+| **Pulley center distance** | Approximately 83 mm | Preliminary layout; adjust with selected belt |
 | **Belt location** | Inside J1 housing | Selected layout |
 | **Encoder** | MT6701 | Selected candidate |
 | **Encoder location** | Coaxial with output shaft | Selected layout |
 | **Cable routing** | Protected passage and controlled loop | Requires validation |
-| **Base material** | Plywood prototype; reinforced structure to be evaluated | TBD |
+| **Base mounting configuration** | Freestanding; final base footprint and mounting interface TBD | Requires stability and mounting validation |
 
 #### 10.11 Initial CAD Layout
 
@@ -188,20 +193,21 @@ The first CAD model should contain simplified component envelopes rather than de
 3. Preliminary bearing housing.
 4. NEMA 17 motor envelope.
 5. Motor (20T) and output (120T) pulley envelopes at ~83 mm center distance.
-6. HTD 3M (9 mm wide, 300 mm pitch length) timing belt path.
+6. Candidate HTD 3M, 9 mm timing-belt path; use approximately 403 mm as the geometric pitch-length estimate, not a catalog selection.
 7. Top mounting flange ($\varnothing 70\text{ mm}$).
 8. MT6701 PCB and magnet envelopes.
-9. Cable passage and rotation-clearance envelope.
+9. Stationary Hall sensor, rotating reference magnet, and non-interfering detection clearance.
+10. Cable passage and rotation-clearance envelope for the full 540-degree target.
 
 ---
 
 ### Step 10 Conclusion
 
-The preliminary J1 packaging concept uses a centered vertical output shaft, two spaced bearings, an offset stationary NEMA 17 motor driving a 20T/120T (6:1) HTD 3M belt transmission (9 mm wide, 300 mm pitch length, ~83 mm nominal center distance), an enclosed belt path, and a coaxial MT6701 output encoder within a $\varnothing 300\text{ mm}$ base and 120 mm height target.
+The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) candidate HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the 9 mm belt width is only a candidate, and the geometric belt pitch length is approximately 403 mm at an 83 mm center distance.
 
-Remaining validation items before release include confirming HTD 3M belt/pulley load ratings and 300 mm belt availability, verifying NEMA 17 running torque at 60 RPM, and checking actual center-distance adjustability and structural stability in CAD.
+Remaining validation items include bearing and track reactions, printed-part stresses and deflection, base stability, belt/tooth capacity and availability, motor torque at 60 RPM under the actual driver/supply conditions, cable safety through 540 degrees, Hall/encoder integration, and CAD/physical validation. The available NEMA 17 curve begins at 90 RPM and therefore does not verify torque at the 60 RPM required for 10 RPM J1 output.
 
-**Next:** Step 11 — Design the output shaft and bearing arrangement. Bearing spacing, shaft diameter, and housing dimensions will govern much of the remaining J1 layout.
+**Next:** Step 11 — Validate the preliminary output-support concept and establish its load path. Do not treat the bearing layout, printed locating structure, or base as finalized.
 
 ### Step 11. Design the J1 Output Support and Bearing Arrangement
 
@@ -310,7 +316,7 @@ $$F = \frac{M_{\text{design}}}{2r} = \frac{31.38}{2(0.12)} = 130.8\text{ N}$$
 
 This is the approximate force at each side of an opposing support couple, not the load on every bearing.
 
-This calculation is only a preliminary sizing estimate. Actual individual roller loads depend on roller placement, track stiffness, platform stiffness, preload, and the arm's orientation.
+The estimated moving-arm weight is $7.62(9.81)\approx74.7\text{ N}$; this is separate from the overturning couple. Neither value establishes actual bearing reactions. Actual individual roller loads depend on roller placement, track stiffness, platform stiffness, preload/clearance, and arm orientation. Bearing ratings, life, reactions, and load sharing have not been verified.
 
 ---
 
@@ -368,4 +374,554 @@ Before finalizing the CAD model, verify:
 | **Metal shafts** | None |
 | **Main structural material** | Selected 3D-printing materials |
 
-**Conclusion:** This is a reasonable architecture for a predominantly printed J1, but the printed roller axles and circular track are the two areas to scrutinize most carefully. The design should not proceed to final dimensions until their loads, deflection, and wear are checked. The next CAD task should be a cross-sectional layout showing the central bearing, rotating platform, lower rollers, upper retaining rollers, and captured circular track together to establish the actual load path before dimensioning individual parts.
+**Conclusion:** This is an unvalidated support concept, not a confirmed suitable architecture. Before detailed dimensions are released, check the complete overturning/axial/radial load path, individual bearing reactions, preload and clearance, track stiffness and wear, printed axle bending, bearing retention, and platform/housing deflection. First CAD task: show the central bearing, rotating platform, lower rollers, upper retaining rollers, and captured track in one cross-section.
+
+### Step 12. Design the Belt Transmission
+
+**Objective:** Design the synchronous toothed-belt drive for J1 to achieve the preliminary 6:1 reduction ratio, transmit the required torque smoothly, and fit within the J1 mechanical envelope.
+
+---
+
+#### 12.1. Preliminary Transmission Configuration
+
+The J1 transmission will use a synchronous toothed-belt drive. The NEMA 17 motor drives a large output pulley through a 6:1 reduction. Both pulleys will be 3D-printed as part of the predominantly printed mechanism.
+
+| Feature | Preliminary Specification | Status |
+| :--- | :--- | :--- |
+| **Belt type** | Synchronous toothed belt | Selected |
+| **Belt profile** | HTD 3M | Preliminary selection |
+| **Belt pitch** | 3 mm | Selected preliminary |
+| **Belt width** | 9 mm | Preliminary selection |
+| **Motor pulley** | 20 teeth | Selected preliminary |
+| **Output pulley** | 120 teeth | Selected preliminary |
+| **Reduction ratio** | 6:1 | Selected preliminary |
+| **Motor speed at 10 RPM output** | 60 RPM | Calculated |
+| **Required output torque** | $1.52\text{ N}\cdot\text{m}$ | Preliminary design value |
+| **Required motor torque** | $0.281\text{ N}\cdot\text{m}$ | Calculated at 90% efficiency |
+| **Pulley material** | 3D-printed engineering plastic | Selected design approach |
+| **Belt pitch length** | Approximately 403 mm | Geometric estimate; catalog size TBD |
+| **Pulley center distance** | Approximately 83 mm | Preliminary layout |
+| **Belt location** | Inside J1 housing | Selected |
+| **Tensioning** | Adjustable motor mount | Proposed |
+
+---
+
+#### 12.2. Pulley Geometry
+
+The pulley pitch diameters are calculated using:
+
+$$D_p = \frac{N p}{\pi}$$
+
+where:
+* $D_p$ = pulley pitch diameter
+* $N$ = number of pulley teeth
+* $p$ = belt pitch
+
+**Motor pulley:**
+
+$$D_{p1} = \frac{20(3)}{\pi} = 19.10\text{ mm}$$
+
+**Output pulley:**
+
+$$D_{p2} = \frac{120(3)}{\pi} = 114.59\text{ mm}$$
+
+The resulting reduction ratio is:
+
+$$i = \frac{120}{20} = 6:1$$
+
+The output pulley will be substantially larger than the motor pulley. This is acceptable within the proposed 300 mm maximum base diameter, but the pulley, bearing supports, housing walls, and belt clearance must all fit within the available envelope.
+
+---
+
+#### 12.3. Belt Length and Center Distance
+
+For an open-belt arrangement, the approximate belt pitch length is:
+
+$$L = 2C + \frac{\pi}{2}(D_1 + D_2) + \frac{(D_2 - D_1)^2}{4C}$$
+
+Using:
+* $C = 83\text{ mm}$
+* $D_1 = 19.10\text{ mm}$
+* $D_2 = 114.59\text{ mm}$
+
+$$L \approx 403.5\text{ mm}$$
+
+The calculated geometric pitch length is approximately 403 mm. The prior 300 mm belt estimate is incorrect for this pulley arrangement and center distance. A geometric pitch length is not a commercially available belt specification; select an actual catalog belt and set the adjustable center distance/tension range to match it.
+
+At 60 RPM motor speed, the 20T pulley gives a nominal belt linear speed of approximately $60\text{ mm/s}$ using the 3 mm pitch. At 83 mm center distance, the small-pulley wrap angle is approximately $110^\circ$, or about 6.1 teeth geometrically in contact; this is not an effective-tooth or torque-capacity rating. For $1.52\text{ N}\cdot\text{m}$ at the 120T pulley pitch radius, the ideal net belt-tension difference is approximately $26.5\text{ N}$. Pretension adds radial load, and actual tight/slack-side tensions require the selected belt manufacturer's data and a defined tensioning method.
+
+---
+
+#### 12.4. Printed Pulley Design
+
+Both pulleys will be 3D-printed rather than purchased metal pulleys.
+
+The design should include:
+* Correct HTD 3M tooth geometry.
+* Sufficient pulley width for the selected 9 mm belt.
+* Flanges or another suitable belt-retention feature.
+* A secure connection between the motor pulley and the NEMA 17 motor shaft.
+* A secure connection between the output pulley and the printed rotating output assembly.
+* Adequate material around the pulley hub to resist cracking and deformation.
+
+The output pulley is the more demanding component because it transmits the reduced motor torque to the rotating J1 assembly. Its hub and attachment features must be designed to prevent slipping or cracking under repeated loading.
+
+---
+
+#### 12.5. Motor Mount and Belt Tensioning
+
+The NEMA 17 motor will be mounted vertically with its shaft pointing downward, as proposed in Step 10.
+
+The motor mount should:
+* Be rigidly connected to the stationary J1 housing.
+* Allow small adjustments to the motor position.
+* Provide enough movement to install and tension the belt.
+* Maintain pulley alignment during operation.
+* Prevent belt tension from bending or shifting the motor mount.
+
+An adjustable slotted motor bracket is a suitable preliminary design. The motor should be secured with mechanical fasteners rather than relying on printed threads alone.
+
+---
+
+#### 12.6. Design Validation Requirements
+
+Before finalizing the transmission, verify:
+1. **Belt capacity:** Confirm that the selected HTD 3M belt and 9 mm width can transmit the required torque at the intended operating speed.
+2. **Tooth loading:** Check the number of teeth engaged on the 20T motor pulley and verify that the belt can handle the resulting tooth forces.
+3. **Printed pulley strength:** Evaluate the output pulley hub, tooth strength, print orientation, and resistance to layer separation.
+4. **Pulley attachment:** Verify that both pulleys remain securely attached to their respective shafts.
+5. **Belt alignment:** Ensure the motor and output pulleys are parallel and their pitch planes are aligned.
+6. **Tensioning:** Provide sufficient adjustment to install and tension the selected belt without excessive loading on the printed supports.
+7. **Clearance:** Confirm that the approximately 115 mm output pulley fits inside the J1 housing without interfering with the bearings, encoder, or other components.
+
+> **Important Design Limitation:** The $1.52\text{ N}\cdot\text{m}$ output torque is a preliminary J1 yaw-drive design value, not a verified continuous operating torque. The $0.281\text{ N}\cdot\text{m}$ motor screen assumes 90% transmission efficiency and omits unmodeled rotating parts. The candidate motor's available torque at 60 RPM is not established by the available curve, which begins at 90 RPM. Belt capacity, effective tooth engagement, pretension, printed pulley strength, and actual pulley attachment are unverified.
+
+### Step 13. Design the Motor Mounting System
+
+**Objective:** Design the mounting arrangement and bracket for the J1 drive motor to maintain pulley alignment, resist belt tension, allow belt installation and tension adjustment, and fit within the J1 mechanical envelope.
+
+---
+
+#### 13.1. Motor Selection and Orientation
+
+The J1 drive motor will be a NEMA 17 stepper motor, with the STEPPERONLINE `17HS19-2004S` retained as the preliminary candidate.
+
+The proposed mounting arrangement is:
+* Motor mounted vertically inside the stationary J1 housing.
+* Motor shaft pointing downward.
+* HTD 3M motor pulley attached to the motor shaft.
+* Motor body supported by a rigid, 3D-printed mounting bracket.
+* Motor positioned approximately 83 mm from the central J1 output axis, based on the preliminary belt layout.
+
+The downward-facing motor shaft allows the timing belt and pulleys to occupy the space below the motor mounting plane. This arrangement also keeps the motor stationary while the output pulley drives the rotating J1 assembly.
+
+---
+
+#### 13.2. Motor Mounting Bracket
+
+The motor bracket will be predominantly 3D-printed and attached to the stationary J1 base structure.
+
+The bracket should incorporate:
+* A standard NEMA 17 mounting pattern.
+* Four motor mounting holes compatible with the motor's front mounting face.
+* A central clearance opening (and pilot boss relief) for the motor shaft and pulley.
+* Sufficient structural thickness around the mounting holes.
+* Reinforcement ribs or gussets to limit bracket deflection.
+* An adjustable mounting arrangement for belt installation and tensioning.
+
+The bracket must resist the belt forces without allowing the motor to rotate, shift, or tilt during operation.
+
+---
+
+#### 13.3. Belt Tension Adjustment
+
+The motor mount will use slotted mounting holes or an equivalent linear adjustment mechanism.
+
+The adjustment should allow the motor to move slightly toward or away from the output pulley. This provides two functions:
+1. Allows the timing belt to be installed without forcing it over the pulley teeth.
+2. Allows belt tension to be adjusted after installation.
+
+Once the desired tension is established, the motor bracket must be securely clamped to the stationary base using mechanical fasteners. The adjustment slots should be oriented along the line connecting the motor and output pulley centers.
+
+---
+
+#### 13.4. Printed Material and Construction
+
+The motor bracket will be 3D-printed using an engineering plastic suitable for structural loading.
+
+| Component | Proposed Material | Purpose |
+| :--- | :--- | :--- |
+| **Motor mounting bracket** | PET-CF or PC | Structural support and stiffness |
+| **Reinforcement ribs** | Integral printed features | Reduce bending and twisting |
+| **Motor mounting fasteners** | Metal screws | Secure motor to bracket |
+| **Base attachment** | Metal screws and inserts or through-bolts | Secure bracket to stationary structure |
+
+PET-CF is a preliminary choice because of its stiffness. PC is another candidate where toughness and impact resistance are more important. Actual suitability depends on the specific filament, print orientation, and operating temperature.
+
+Metal fasteners and inserts will be used at critical mounting interfaces rather than relying on printed threads alone.
+
+---
+
+#### 13.5. Mechanical Design Requirements
+
+The motor mounting system must satisfy the following requirements:
+* Maintain motor-to-output pulley alignment.
+* Resist belt tension without excessive deformation.
+* Prevent motor movement during acceleration and deceleration.
+* Provide adequate clearance for the motor body, shaft, and pulley.
+* Allow belt installation and tension adjustment.
+* Provide access to motor mounting fasteners.
+* Avoid interference with the encoder, bearings, rotating platform, and housing.
+* Keep the motor and its wiring stationary relative to the J1 base.
+
+---
+
+#### 13.6. CAD Implementation
+
+The initial CAD model should include:
+1. NEMA 17 motor envelope using the selected motor's actual dimensions.
+2. Four-hole NEMA 17 mounting pattern.
+3. Central shaft and pulley clearance opening.
+4. Printed mounting bracket with reinforcement ribs.
+5. Adjustable mounting slots oriented along the pulley centerline.
+6. Fastener access and clearance.
+7. Motor pulley positioned in the same plane as the output pulley.
+
+The bracket should be modeled as a separate component so its geometry can be revised without modifying the main J1 housing.
+
+**Design decision:** Use a vertically mounted, downward-facing NEMA 17 with a rigid, adjustable, 3D-printed motor bracket. Use linear slots for belt tension adjustment.
+
+> **Important:** Do not finalize bracket thickness or rib dimensions yet. Those should be checked against the actual belt tension and pulley loading. Also, avoid making the bracket unnecessarily flexible just to obtain belt tension; the adjustment should come from controlled translation, not bending the printed part.
+
+### Step 14. Design the Encoder Mounting System
+
+**Objective:** Design the mounting, alignment, and homing/limit provisions for the MT6701 magnetic rotary encoder on J1 to measure actual output angle reliably and establish a repeatable reference position.
+
+---
+
+#### 14.1. Encoder Selection and Measurement Location
+
+The MT6701 magnetic rotary encoder will be used as the preliminary J1 output-position sensor.
+
+The encoder will measure the actual rotation of the J1 output assembly rather than relying on motor rotation. This is important because motor-side measurements cannot detect belt slippage, pulley movement, or other transmission errors downstream of the motor.
+
+The proposed arrangement is:
+* A diametrically magnetized permanent magnet attached concentrically to the J1 output shaft.
+* The MT6701 sensor PCB mounted to the stationary J1 housing.
+* The sensor positioned coaxially with the output shaft.
+* A controlled axial gap maintained between the magnet and sensor.
+* A protective enclosure or cover to prevent physical contact and contamination.
+
+---
+
+#### 14.2. Magnet Mounting
+
+The encoder magnet will rotate with the J1 output shaft.
+
+The magnet mounting feature should:
+* Hold the magnet concentrically with the output shaft.
+* Prevent magnet movement during acceleration and deceleration.
+* Maintain the correct magnet orientation.
+* Keep the magnet centered over the MT6701 sensing element.
+* Allow magnet removal or replacement if necessary.
+
+A small 3D-printed magnet holder can be integrated into the rotating output assembly. The holder should provide a secure mechanical fit without relying entirely on adhesive.
+
+> **Important:** The MT6701 requires a suitable diametrically magnetized magnet. A generic axially magnetized disc magnet is not an interchangeable substitute. The magnet dimensions, magnetic strength, and allowable air gap must be checked against the encoder datasheet.
+
+---
+
+#### 14.3. Sensor PCB Mounting
+
+The MT6701 PCB will be attached to the stationary J1 housing using a dedicated 3D-printed mounting bracket.
+
+The bracket should include:
+* PCB mounting holes matching the selected breakout board.
+* A central opening for the output shaft and magnet.
+* Adjustment provisions for centering the sensor over the magnet.
+* Axial adjustment or shimming to establish the required magnet-to-sensor gap.
+* Protection against accidental contact with the rotating assembly.
+
+The PCB must remain stationary while the magnet rotates above it. The mounting bracket should be stiff enough to prevent vibration or movement from changing the encoder alignment.
+
+---
+
+#### 14.4. Encoder Alignment and Clearance
+
+Correct alignment is essential for reliable magnetic angle measurement.
+
+The following conditions must be maintained:
+1. The magnet and sensor must share the same rotational axis.
+2. The magnet must be centered over the sensor's active sensing element.
+3. The axial gap must remain within the manufacturer's specified operating range.
+4. The magnet must not contact the PCB or sensor components.
+5. The mounting arrangement must prevent the sensor from moving relative to the stationary housing.
+
+The final magnet dimensions and air gap will be selected after identifying the exact MT6701 board and magnet being purchased.
+
+---
+
+#### 14.5. Hall-Effect Home Reference
+
+Use a non-contact Hall sensor fixed to the stationary J1 housing and a separate reference magnet attached to the rotating J1 platform. The magnet/sensor pair must remain mechanically clear throughout rotation. The Hall event establishes a repeatable reference; the coaxial MT6701 remains the separate primary output-position sensor.
+
+The homing controller must use a bounded, configurable search speed and travel/time limit, stable input filtering, controlled stopping, and explicit success/failure reporting. If repeatability testing supports it, use a bounded back-off and slow re-approach before capturing the MT6701 angle as the reference. Fail rather than report success when the event is missed, the input remains active through back-off, the encoder is invalid, or E-stop/watchdog interruption occurs. Sensor edge polarity must be configurable until the actual module behavior is verified.
+
+A single magnet produces one reference event per revolution. The MT6701 gives instantaneous single-turn angle, not absolute multi-turn position. Because J1 may move while unpowered and the travel target is 540 degrees, a single home event cannot identify the correct multi-turn branch from an arbitrary unknown startup position. Define a safe startup region/known homing direction, use a unique multi-turn reference, or provide other absolute multi-turn information before enabling unrestricted travel. Do not treat the Hall event as a hard stop, travel limit, or cable-winding protection.
+
+---
+
+#### 14.6. Electrical and Control Interface
+
+The MT6701 will provide angular position feedback to the J1 controller.
+
+The preliminary encoder specifications include:
+* 14-bit angular measurement resolution (16,384 positions per revolution).
+* Non-contact magnetic position sensing.
+* Digital communication options, depending on the selected breakout board.
+* Direct measurement of the J1 output angle.
+
+The selected breakout board must be checked for its actual interface, supply voltage, output configuration, and pinout before designing the PCB mounting and wiring. The encoder's nominal resolution should not be confused with absolute measurement accuracy. Actual accuracy depends on magnet alignment, air gap, magnetic field quality, and sensor calibration.
+
+The Hall module candidate (HiLetgo 3144E/A3144 module listing) is labeled 5 V, but its output stage, pull-up arrangement, polarity, and pinout have not been verified. Do not connect its output directly to an ESP32 or other 3.3 V GPIO until the actual module circuit and electrical levels are checked. Select and document a 3.3 V-safe interface (or appropriate level conditioning) before wiring; no J1 GPIO pin assignment is established. Verify the module on the bench, including its active state and behavior with the target magnet. The ROS2 homing component is currently hardware-independent and is not connected to a GPIO, motor driver, or MT6701 interface.
+
+---
+
+#### 14.7. Printed Components and Materials
+
+| Component | Proposed Material | Purpose |
+| :--- | :--- | :--- |
+| **Magnet holder** | PC or PET-CF | Secure magnet to rotating assembly |
+| **Sensor mounting bracket** | PET-CF | Maintain sensor alignment |
+| **Encoder protective cover** | PETG or PC | Protect PCB and magnet |
+| **Hall sensor bracket** | PET-CF or PC | Secure stationary Hall module |
+| **Hall reference-magnet holder** | PC or PET-CF | Secure separate magnet to rotating platform |
+
+Use separate magnets for the MT6701 position encoder and Hall home reference unless testing proves a combined magnetic arrangement does not degrade either sensor. Verify field interaction and detection geometry. Metal fasteners/inserts may secure PCBs and loaded brackets; do not rely on printed threads for highly loaded joints.
+
+---
+
+#### 14.8. CAD Implementation
+
+The initial CAD model should include:
+1. A concentric magnet mounting feature on the rotating output assembly.
+2. A printed magnet holder compatible with the selected magnet.
+3. A stationary MT6701 PCB mounting bracket.
+4. Adjustment provisions for radial centering and axial air-gap setting.
+5. Clearance between the rotating magnet holder and stationary sensor PCB.
+6. A protective encoder cover.
+7. A stationary Hall sensor and bracket.
+8. A separate rotating home-reference magnet and non-contact clearance envelope.
+9. Cable-routing provisions for the encoder, Hall sensor, and full 540-degree rotation range.
+
+The encoder should be modeled as a separate assembly so its position can be adjusted without redesigning the main output shaft or housing.
+
+**Design decision:** Use an MT6701 mounted coaxially with the J1 output and a separate Hall sensor/magnet pair for home reference. The MT6701 magnet rotates with the output; both sensor PCBs remain stationary. Do not include a J1 microswitch, switch actuator, or mechanical homing cam.
+
+The exact magnets, breakout boards, air gaps, Hall sensor polarity, safe electrical interface, and detection positions remain to be established and bench-verified.
+
+---
+
+#### 14.9. Design Validation Requirements
+
+Before finalizing the encoder mounting system, verify:
+* Magnet type and dimensions are compatible with the MT6701.
+* Magnet-to-sensor spacing is within the manufacturer's specified range.
+* Magnet and sensor are sufficiently concentric.
+* The magnet holder cannot loosen during repeated rotation.
+* The sensor bracket maintains alignment under vibration.
+* The encoder wiring does not interfere with the rotating assembly.
+* The sensor produces a consistent angle measurement throughout the intended travel.
+* The Hall sensor reliably detects the reference magnet through the complete speed/air-gap tolerance range.
+* No magnet/sensor/bracket contact or interference occurs over full rotation.
+* Electrical levels and active polarity are verified before connection to the controller.
+* Filtering rejects brief noise without missing valid transitions at homing speed.
+* Homing fails safely on missed/stuck-active sensor, timeout, invalid encoder, or E-stop/watchdog interruption.
+* Repeated detections at each revolution do not reset or alias the multi-turn position.
+
+> **Important Travel-Control Distinction:** The Hall sensor establishes a reference only. Software travel limits are permitted only after a valid reference and known multi-turn branch; they are distinct from the Hall sensor, E-stop/watchdog, and any separately designed physical overtravel protection. The cable loop must be physically validated throughout the full travel range. The Hall sensor does not prevent cable winding or provide physical overtravel protection.
+
+### Step 15. Design the Structural Components
+
+**Objective:** Define the modular 3D-printed structural components, materials, interfaces, and assembly requirements for J1 to carry operating loads, preserve alignment, and support iterative CAD and prototyping.
+
+The J1 assembly will use a predominantly 3D-printed structural design. The base, bearing housing, motor bracket, shaft support, arm mounting flange, encoder bracket, and belt guards will be designed as separate components where practical to simplify printing, assembly, and future modifications.
+
+The structural design must support the rotating robot assembly, maintain bearing and pulley alignment, and resist the forces generated during operation.
+
+---
+
+#### 15.1. Base Plate
+
+The base plate will provide the stationary mounting structure for the entire J1 assembly.
+
+Preliminary design requirements:
+* Maximum outside diameter of approximately 300 mm.
+* Mounting provisions for the bearing housing and motor bracket.
+* Adequate stiffness to prevent excessive deflection.
+* Through-holes or reinforced mounting points for attachment to the supporting surface.
+* Cable-routing openings for motor and encoder wiring.
+* Sufficient clearance for the rotating assembly.
+
+**Material:** PET-CF or PC for a printed structural base. A plywood plate may be retained as an initial prototype mounting fixture.
+
+The base plate should incorporate ribs or other reinforcement features rather than relying exclusively on a thick, flat printed disk.
+
+---
+
+#### 15.2. Bearing Housing
+
+The bearing housing will support the central J1 output assembly and maintain alignment between the rotating and stationary components.
+
+The design should include:
+* Accurate bearing mounting seats.
+* Adequate material surrounding the bearing interfaces.
+* Mechanical bearing retention features.
+* Alignment features for the output shaft.
+* Mounting provisions connecting the housing to the base plate.
+* Clearance for the belt transmission and output pulley.
+
+**Material:** PET-CF or PC.
+
+Bearing seats should be designed around the actual bearing dimensions and verified after printing. Avoid relying on printed threads or friction alone to retain highly loaded bearings. Use appropriate shoulders, retaining plates, and metal fasteners.
+
+---
+
+#### 15.3. Motor Bracket
+
+The motor bracket will support the vertically mounted NEMA 17 motor with its shaft pointing downward.
+
+The bracket should include:
+* Standard NEMA 17 mounting pattern.
+* Motor shaft and pulley clearance.
+* Adjustable mounting slots for belt installation and tensioning.
+* Reinforcement ribs to resist bending.
+* Secure attachment points to the stationary base.
+
+**Material:** PET-CF or PC.
+
+The bracket must remain sufficiently rigid to maintain pulley alignment under belt tension.
+
+---
+
+#### 15.4. Output Shaft Support
+
+The output shaft support will connect the rotating J1 platform to the bearing arrangement.
+
+The design must:
+* Maintain concentricity with the J1 rotational axis.
+* Transfer radial, axial, and overturning loads into the bearing support structure.
+* Provide secure attachment to the output pulley.
+* Provide mounting provisions for the rotating platform and arm interface.
+* Accommodate the MT6701 magnet holder.
+
+The shaft support will be predominantly 3D-printed, with metal bearings and fasteners used where required.
+
+**Material:** PC or PET-CF, subject to structural validation.
+
+The printed shaft geometry and bearing arrangement must be evaluated for bending, torsion, deformation, and stress concentrations. Do not assume that a printed shaft is suitable simply because its nominal diameter is large enough.
+
+---
+
+#### 15.5. Arm Mounting Flange
+
+The arm mounting flange will connect the rotating J1 assembly to the robot's upper structure.
+
+The preliminary flange diameter is 70 mm.
+
+Design features should include:
+* Symmetrical mounting holes.
+* Adequate material around fastener locations.
+* A concentric interface with the output shaft support.
+* Sufficient thickness and reinforcement to resist overturning loads.
+* Accessible fasteners for assembly and maintenance.
+
+**Material:** PC or PET-CF.
+
+Through-bolts or metal inserts should be used at highly loaded connections. The flange should distribute loads into the rotating structure rather than concentrating them around a few printed screw holes.
+
+---
+
+#### 15.6. Encoder Bracket
+
+The encoder bracket will support the stationary MT6701 PCB and Hall-effect home sensor.
+
+It should provide:
+* Coaxial alignment with the output shaft.
+* Adjustment provisions for the MT6701 magnet-to-sensor gap.
+* Mounting holes for the encoder PCB.
+* A separate mounting location for the Hall-effect sensor.
+* Protected cable-routing features.
+* Clearance from the rotating magnet holder.
+
+**Material:** PET-CF or PETG.
+
+The bracket should be removable so the encoder can be accessed and recalibrated without disassembling the entire J1 mechanism.
+
+---
+
+#### 15.7. Belt Guards
+
+A protective belt guard will be incorporated around the synchronous belt and pulleys where practical.
+
+The guard should:
+* Prevent accidental contact with moving belt components.
+* Protect the belt from debris.
+* Allow access for belt installation and tension adjustment.
+* Avoid interfering with the rotating output assembly.
+* Include removable sections for maintenance.
+
+**Material:** PETG or PC.
+
+The guard is primarily a protective enclosure and does not need to carry significant structural loads.
+
+---
+
+#### 15.8. Material Selection Summary
+
+| Component | Proposed Material | Primary Consideration |
+| :--- | :--- | :--- |
+| **Base plate** | PET-CF / PC | Structural stiffness |
+| **Bearing housing** | PET-CF / PC | Bearing retention and alignment |
+| **Motor bracket** | PET-CF / PC | Stiffness under belt tension |
+| **Output shaft support** | PC / PET-CF | Strength and torsional rigidity |
+| **Arm mounting flange** | PC / PET-CF | Load distribution |
+| **Encoder bracket** | PET-CF / PETG | Dimensional stability and alignment |
+| **Belt guard** | PETG / PC | Protection and accessibility |
+| **Prototype components** | PLA / PLA-CF | Fit and geometry verification |
+
+Material selection will ultimately depend on the specific filament properties, print orientation, infill strategy, wall thickness, and operating temperature.
+
+---
+
+#### 15.9. General Structural Design Requirements
+
+The structural components should satisfy the following requirements:
+1. Maintain alignment between the output shaft, bearings, pulleys, and encoder.
+2. Resist the radial, axial, and overturning loads applied to J1.
+3. Minimize structural deflection under operating loads.
+4. Provide sufficient reinforcement around mounting holes and bearing seats.
+5. Allow practical assembly, disassembly, and maintenance.
+6. Minimize unnecessary material and rotating mass.
+7. Use metal fasteners, bearings, and inserts at critical interfaces.
+8. Avoid relying on unsupported printed threads for highly loaded connections.
+
+---
+
+#### 15.10. CAD Implementation
+
+The structural components should initially be modeled separately and then assembled into the complete J1 mechanism.
+
+The CAD assembly should include:
+* Stationary base plate and bearing housing.
+* Central output shaft and rotating support structure.
+* NEMA 17 motor and adjustable bracket.
+* Printed motor and output pulleys.
+* Timing belt and protective guard.
+* Arm mounting flange.
+* MT6701 encoder and Hall-effect homing sensor.
+* Fasteners, inserts, and bearing retention features.
+
+**Design decision:** Use a predominantly 3D-printed structural assembly, with PC and PET-CF as the primary functional material candidates. PETG will be used for protective and less heavily loaded components, while PLA and PLA-CF will primarily support prototyping and fit verification.
+
+> **Important Before Moving to Step 16:** We still need to resolve the exact bearing arrangement and output shaft geometry. Those decisions determine the central housing, shaft support, rotating platform, and base geometry. Do not finalize all these printed components independently before establishing their load paths and interfaces.

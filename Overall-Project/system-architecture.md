@@ -14,7 +14,7 @@ Split-Brain, Hard Real-Time, Safety-Critical
 | Update Rate | 1 kHz trajectory planner tick / Hardware-timer-driven step pulse engine (edge-accurate) |
 | Latency Model | USB: Host-scheduled (Buffered, Non-Blocking) · Wi-Fi: Nondeterministic (Telemetry Only) |
 | Safety System | Hardware Watchdog (Teensy) + Power-Dominant Physical E-Stop + Firmware Motion Limits |
-| Sensors | 6 × AS5600 encoders installed · 1 active (Elbow) for Phase 1 (temporary solution) |
+| Sensors | J1: MT6701 output encoder + separate Hall home reference (planned, not integrated); other joint sensors/interfaces TBD |
 | Motion Profile | Trapezoidal (Phase 1 MVP) → S-Curve (Phase 2 Upgrade) |
 | Payload Capacity | 2.0 kg preliminary target; feasibility not established |
 
@@ -26,7 +26,7 @@ This preliminary motor allocation supersedes earlier motor and transmission assi
 
 | Joint | Motor | Transmission | Placement | Notes |
 |-------|-------|-------------|-----------|-------|
-| Base rotation (J1) | NEMA 17 | Belt-driven; 6:1 preliminary | Fixed to stationary base | Detailed belt-length value is inconsistent in the J1 design document; verify before release |
+| Base rotation (J1) | NEMA 17 | 20T/120T, 6:1 preliminary | Fixed to stationary base | HTD 3M, 9 mm belt is a candidate; calculated geometric pitch length is ~403 mm at ~83 mm center distance, not a catalog selection. Motor torque at 60 RPM is unverified |
 | Shoulder (J2) | NEMA 23 | Belt-driven; 20:1 candidate | Shoulder assembly | Ratio and output capacity unverified |
 | Elbow (J3) | NEMA 23 | Remote belt drive; 12:1 candidate | Moving arm near the bottom of the J2 shoulder assembly | Motor is carried by the moving arm, not the stationary base or elbow |
 | Wrist articulation (J4) | NEMA 17 | Belt-driven; 12:1 candidate | Proximal forearm or near J3 | Placement and output capacity unverified |
@@ -50,7 +50,7 @@ This preliminary motor allocation supersedes earlier motor and transmission assi
 | Power | 24 V 15 A PSU | Star grounding point is mandatory |
 | Wi-Fi Power | ESP32-C3 via dedicated LDO | Prevents RF noise injection into logic rails |
 | Signal Integrity | Ferrite Beads | On USB cable, long encoder, and near Wi-Fi cables |
-| I²C Robustness | PCA9615 / LTC4311 | Differential conversion for all encoders to avoid EMI issues |
+| Sensor interface | Per-sensor breakout and electrical verification | Do not assume I²C for J1 MT6701; Hall module output/pull-up/polarity need verification and a 3.3 V-safe interface |
 
 ---
 
@@ -72,6 +72,7 @@ This defines the path from “Moving” → “Research Grade.”
 - All step timing is precomputed and buffered  
 - Main loop, USB, Wi-Fi, and I²C cannot influence step timing  
 - Teensy enforces max joint velocity, acceleration, soft limits, and motion completion autonomy  
+- J1 Hall input establishes a home reference only; it is separate from the MT6701 output angle, software travel limits, E-stop, and watchdog
 
 **DS Authority (new):**  
 - Acceptable jerk proxy (from step timing variance)  
@@ -89,12 +90,14 @@ This defines the path from “Moving” → “Research Grade.”
 
 ### 2. Sensor Strategy (Encoders)
 
-**Hardware:** All 6 "Star" I2C topology or, better yet, use encoders with SPI (like the AS5048A or AS5047P) wired using differential I²C (PCA9615/LTC4311)
+**Hardware:** J1 uses the MT6701 as its preliminary output encoder and a separate Hall sensor/magnet for home reference. Verify the exact breakout interfaces, supplies, pinouts, Hall output circuit, and 3.3 V-safe input before wiring. Do not assume the J1 encoder uses I²C or that all six joints use the same encoder. Other joint encoder assignments remain TBD.
 
 **Phase 1 (MVP): Single-Joint Feedback**  
-- Active: Elbow (J3) only  
-- Bus: I²C enabled for one device  
+- Planned test: Elbow (J3) only; not integrated in the full arm
+- Bus: Configure one device only if the selected encoder interface is I²C
 - Goal: Detect stall or load anomaly on heaviest joint  
+
+The J3 encoder experiment is separate from the planned J1 MT6701/Hall arrangement; J1 homing is not implemented in the active firmware.
 
 **Firmware Safeguards:**  
 - I²C timeout + non-blocking reads  
@@ -190,7 +193,7 @@ This defines the path from “Moving” → “Research Grade.”
 ### B. Signal Wiring
 
 - Shielded twisted pair for encoders  
-- Differential I²C for all joints  
+- Select each encoder interface before wiring; use differential/extender hardware only for confirmed long I²C runs  
 - Pull-ups near Teensy: 2.2 kΩ  
 - Level shifter for DM556T  
 - All moving cables in drag chains  

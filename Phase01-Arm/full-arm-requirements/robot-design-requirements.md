@@ -31,7 +31,7 @@ J4 and J5 provide two independent wrist articulation motions. J6 rotates the too
 | **Reach** | Approximately 500 mm, J1 axis to tool center point (TCP), fully extended |
 | **Payload** | 2 kg |
 | **J1 motor** | NEMA 17 |
-| **J1 reduction** | Undetermined |
+| **J1 reduction** | 6:1 preliminary candidate (20T/120T); not validated |
 | **Transmission** | Belt-driven joints |
 | **Construction** | Primarily 3D-printed components with metal hardware |
 | **Base** | Freestanding, suitable for table or floor mounting |
@@ -221,9 +221,9 @@ Topology optimization may be used to reduce mass in links and brackets. However,
 
 #### 4.3 Preliminary J1 Mechanical Architecture
 
-A shaftless, bearing-supported rotating platform is a candidate starting architecture for J1. This would support the rotating arm structure without requiring a long metal output shaft, while the stationary NEMA 17 motor drives the rotating platform through a pulley and belt.
+A preliminary J1 concept uses a rotating platform with a printed central locating boss, a central 6807-2RS radial locator, four 6001-2RS lower peripheral rollers, and a captured circular track with upper retaining rollers. The stationary 17HS19-2004S NEMA 17 candidate drives the platform through 20T/120T (6:1) pulleys. The current baseline does not use a metal output shaft. This bearing and support arrangement is not validated.
 
-Final bearing selection, bearing spacing, pulley geometry, belt width, reduction ratio, motor mounting, and structural dimensions remain undetermined until the mechanical load calculations are complete.
+The HTD 3M, 9 mm belt is a preliminary candidate. The calculated geometric pitch length is approximately 403 mm at approximately 83 mm center distance; an available catalog belt must be selected together with the adjustable motor mount. Bearing reactions, support and base stability, belt capacity, motor torque at 60 RPM, and printed-part stress/deflection remain unverified. J1 homing uses a stationary Hall sensor and rotating reference magnet separate from the MT6701 output encoder. No GPIO assignment or validated electrical interface is established.
 
 ---
 

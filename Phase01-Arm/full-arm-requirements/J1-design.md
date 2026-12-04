@@ -22,11 +22,12 @@ The J1 assembly will be designed around the following targets:
 | **Positioning accuracy** | $\pm 1^\circ$ at each positioning-joint output | Preliminary target; not guaranteed by encoder resolution alone |
 | **Maximum TCP deflection** | 5 mm under rated static payload | Preliminary requirement |
 | **J1 gear reduction** | 6:1 | Preliminary candidate; dynamic torque and belt design are unverified |
-| **Main actuator** | NEMA 17 | 17HS19-2004S is the procurement candidate; actual unit and operating torque remain unverified |
-| **Motor controller** | ESP32 initially, Teensy migration later | Development strategy |
-| **Position feedback** | Magnetic absolute encoder | Selected from available inventory |
+| **Main actuator** | STEPPERONLINE 17HS19-2004S NEMA 17 candidate | Approx. 390 g; 0.59 N·m holding torque, not running torque |
+| **Motor controller** | Teensy 4.1 is the repository's planned motion controller | J1 GPIO/motor/encoder integration is not implemented; no pin is assigned |
+| **Position feedback** | MT6701 output encoder and separate Hall home reference | Hardware interface and homing sequence require bench validation |
 | **Construction** | Predominantly 3D printed | Design requirement |
 | **Main structure** | Printed components with metal fasteners and bearing support | Proposed |
+| **J1 envelope** | 300 mm maximum diameter, 120 mm maximum height, 70 mm arm flange target | Preliminary packaging targets |
 
 The 2 kg payload and 500 mm reach are design goals, not established capabilities. The final design must be evaluated against motor torque, joint loading, bearing capacity, belt tension, structural stiffness, and printed-part strength.
 
@@ -46,15 +47,7 @@ The design should prioritize mechanical reliability, reasonable manufacturing co
 The previously documented NEMA 23 model and its 3 N·m holding-torque figure are not the J1 allocation. Do not use them to size J1. The preliminary J1 output torque target is in the mechanical-requirements document; verify the selected motor's available torque at operating speed.
 
 ### Controller Strategy
-The initial development will use the ESP32 because it is less expensive and easier to experiment with.
-
-**Planned development sequence:**
-1. ESP32-based initial motor control and encoder integration.
-2. Validate the mechanical assembly, homing sequence, and basic motion.
-3. Migrate to the Teensy 4.1 for the final controller architecture.
-4. Validate the final system with the intended motor drivers and safety hardware.
-
-The Teensy is the preferred final controller because of its real-time processing capabilities. The ESP32 is a development choice, not a permanent limitation on the mechanical design.
+The repository's planned motion controller is the Teensy 4.1. No J1-specific Teensy GPIO mapping or integrated motor/encoder firmware exists yet. The candidate Hall module's output stage and pull-up are unverified; verify its actual circuit and provide a 3.3 V-safe interface before connecting it to any 3.3 V MCU input. Do not infer a pin assignment from this document.
 
 > **Safety Note:** The motor should remain independently disableable through the E-stop and driver-enable/power architecture. A controller migration alone does not provide functional safety.
 
@@ -93,15 +86,17 @@ Mounting the encoder directly on the J1 output shaft is the better choice when t
 * Mount the sensor PCB to the stationary bearing housing or base plate so it cannot rotate with the shaft.
 * Maintain concentricity and keep the magnet-to-sensor air gap within the manufacturer's specification.
 
-Use the **MT6701** as the preliminary choice if your breakout board exposes its I²C or SSI interface, which provides the 14-bit absolute angle output. Keep in mind that 14-bit resolution is not the same as 14-bit absolute accuracy-check the datasheet for angular nonlinearity and error limits.
+Use the interface verified for the exact MT6701 breakout board; do not assume its interface, pinout, supply, or output mode from the sensor name alone. Confirm the selected mode's resolution and accuracy from the applicable datasheet. Nominal resolution is not the same as absolute accuracy.
 
-> **Important Distinction:** Output-shaft feedback does not replace a homing routine or travel limits. Pair the encoder with a dedicated home/limit switch or reference method, and include mechanical travel stops where appropriate.
+> **Important Distinction:** The MT6701 measures single-turn output angle; it does not establish a known multi-turn position after power loss. A separate Hall sensor and rotating reference magnet establish a home reference. Software travel limits apply only after homing and resolving the valid multi-turn branch. The Hall reference is not a travel limit, hard stop, cable-winding safeguard, or E-stop.
+
+The Hall home magnet is separate from the MT6701 encoder magnet. Keep the two magnetic sensing arrangements from interfering and verify both on the bench.
 
 ---
 
 ## 4. Belt Drive and Gear Reduction
 
-The belt-driven architecture is preliminary. The full-arm transmission calculation identifies 6:1 as a J1 reduction candidate, but it is not a validated selection. Belt hardware and pulley dimensions remain unselected pending torque-speed, load, and packaging checks.
+The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
 
 For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 
@@ -109,11 +104,13 @@ For J1, use a toothed synchronous belt drive in keeping with the preliminary sys
 
 | Parameter | Recommendation |
 | :--- | :--- |
-| **Belt profile, pitch, and width** | TBD from transmitted torque, speed, tooth engagement, and manufacturer ratings |
-| **Belt and pulley materials** | TBD after load, wear, and manufacturability review |
-| **Reduction** | 6:1 preliminary candidate; verify against output torque and speed |
-| **Pulley tooth counts** | TBD after belt capacity and packaging checks |
-| **Tensioning** | Provide an adjustable mount or tensioning feature if supported by final packaging |
+| **Belt profile** | HTD 3M candidate; capacity unverified |
+| **Belt width** | 9 mm candidate; capacity unverified |
+| **Reduction** | 20T:120T = 6:1 preliminary candidate |
+| **Pulley center distance** | Approximately 83 mm preliminary |
+| **Calculated belt pitch length** | Approximately 403 mm geometric estimate; choose available catalog belt with center distance |
+| **Pulley material** | 3D-printed candidate; tooth, hub, and fatigue strength unverified |
+| **Tensioning** | Adjustable motor mount proposed; final range and pretension TBD |
 
 ### Why a Belt Drive?
 * Allows the motor to be positioned away from the joint.
@@ -129,7 +126,7 @@ Both pulleys can be 3D printed, but the motor pulley and output pulley need diff
 
 The output pulley should not simply be attached to a printed arm section and expected to carry all the joint loads. It needs a mechanically supported hub connected to the bearing-supported output structure.
 
-> **Important Design Decision:** Do not select belt pitch, width, or tooth counts until transmitted torque, belt tension, tooth engagement, and manufacturer load ratings are checked.
+> **Important Design Limitation:** The pitch, width, and tooth counts above are preliminary J1 geometry, not validated component ratings. Confirm transmitted torque, belt tension, tooth engagement, and manufacturer load ratings before release.
 
 ### Selecting the Reduction
 For a belt reduction:
@@ -199,31 +196,14 @@ A better arrangement would be:
 1. A thick plywood or aluminum base plate.
 2. J1 structural housing mounted to the base plate.
 3. Metal fasteners securing the housing.
-4. A bearing-supported rotating output shaft.
+4. A bearing-supported rotating platform with a printed locating boss; no metal output shaft is in the current design baseline.
 5. A large timing pulley connected to the rotating output structure.
 6. A smaller pulley driven by the NEMA 17 motor.
 
-### Base Mounting Recommendation
-For the first prototype, thick plywood is acceptable as a mounting foundation.
-
-However, I recommend:
-* Using approximately 18–25 mm plywood as an initial prototype base.
-* Through-bolting the assembly rather than relying on wood screws.
-* Using washers and a backing plate to distribute loads.
-* Keeping the bearing support and motor mount rigidly connected.
-
-For the eventual version, an aluminum mounting plate would provide a more repeatable and dimensionally stable foundation.
+The base material, footprint, and attachment pattern remain open. Any prototype mounting plate must be checked for bending, local fastener loads, and freestanding stability; the 300 mm envelope alone does not establish stability.
 
 ### Motor Orientation
-Your proposed motor orientation is reasonable.
-
-The NEMA 17 mounting orientation is not established. If mounted vertically, check:
-* Motor body above the mounting interface.
-* Shaft pointing downward.
-* Motor pulley below the motor mounting plane.
-* Belt connecting the motor pulley to the larger J1 pulley.
-
-This can produce a compact base footprint while keeping the motor close to the rotational axis.
+The preliminary arrangement mounts the motor vertically with its shaft pointing downward, with the motor center approximately 83 mm from the J1 axis.
 
 The main concern is ensuring that the motor mount does not interfere with the output shaft, bearing arrangement, belt path, or rotating structure.
 
@@ -242,15 +222,12 @@ However, this requires an important distinction:
 A correct homing sequence can establish the initial position and allow the controller to track movement beyond one revolution. The encoder and control system must also correctly track the multi-turn position.
 
 ### Requirements for a 540° Range
-* Use an absolute encoder for the joint's instantaneous angular position.
-* Use a dedicated homing switch or reference sensor.
-* Establish a known home position during startup.
-* Track commanded movement beyond 360°.
-* Implement software travel limits.
+* Use the MT6701 for instantaneous single-turn output angle and a separate Hall sensor/magnet for the home-reference event.
+* Home through a bounded, filtered search with explicit failure reporting; re-approach only if supported by repeatability tests.
+* Resolve the multi-turn branch before enabling software travel limits.
 * Provide adequate cable slack and a controlled cable-routing loop.
-* Include mechanical travel protection where appropriate.
 
-A 540° range is feasible in principle, but cable management must be designed around it. If unrestricted continuous rotation is eventually required, a slip ring may be necessary.
+A single reference magnet is encountered every 360 degrees. Because J1 may move while unpowered, one Hall event and a single-turn encoder cannot determine the correct multi-turn branch from every arbitrary startup position. Establish a safe startup region/known homing route, add a unique multi-turn reference, or provide other absolute multi-turn sensing. Validate cables throughout the 540-degree range; the Hall sensor does not prevent cable winding or provide physical overtravel protection.
 
 I would design the mechanical assembly to accommodate 540° if practical, but I would not make that a condition for the first successful prototype.
 
@@ -296,11 +273,11 @@ $$T = (2)(9.81)(0.45) = 8.83\text{ N}\cdot\text{m}$$
 
 This is the payload contribution only; the mechanical-requirements calculation also includes the modeled link, motor, and gripper masses.
 
-The current mechanical model estimates J1's arm inertia as $0.88157\text{ kg}\cdot\text{m}^2$. At the preliminary angular acceleration of $60^\circ/\text{s}^2$ ($1.0472\text{ rad/s}^2$), this gives $0.9232\text{ N}\cdot\text{m}$ of acceleration torque and a $1.52\text{ N}\cdot\text{m}$ output-side design target after the stated friction allowance and design factor. With a 6:1 reduction and assumed 90% belt efficiency, the motor torque screen is approximately $0.281\text{ N}\cdot\text{m}$.
+The current simplified mechanical model estimates J1 inertia as $0.88157\text{ kg}\cdot\text{m}^2$, giving $0.9232\text{ N}\cdot\text{m}$ inertial torque at $1.0472\text{ rad/s}^2$. Applying the document's preliminary 10% friction allowance and 1.5 design factor gives a $1.52\text{ N}\cdot\text{m}$ output-side screen. At 6:1 and assumed 90% transmission efficiency, the motor screen is approximately $0.281\text{ N}\cdot\text{m}$. These results are calculation checks on the stated model, not validated loads: the model omits the J1 motor rotor, rotating platform, transmission hardware, and other unmodeled mass.
 
-At 6:1, the motor would run at 30 RPM for a $30^\circ/\text{s}$ output target and 60 RPM at the $60^\circ/\text{s}$ maximum. The available NEMA 17 curve begins at 90 RPM, so it does not verify torque at these J1 operating speeds; the 6:1 ratio remains a candidate, not a confirmed feasible selection. The calculation also excludes the J1 motor rotor, rotating platform, transmission hardware, and other unmodeled mass.
+At 6:1, the motor runs at 60 RPM for the $10$ RPM output maximum. The available NEMA 17 torque-speed curve begins at 90 RPM, so it does not verify torque at the required speed. The 6:1 ratio and selected motor are not confirmed feasible.
 
-The same full-arm model estimates a $20.92\text{ N}\cdot\text{m}$ static overturning moment at J1 in the fully extended horizontal configuration. Bearing reactions and base stability still require checks using the final support spacing, geometry, and base footprint.
+The same model estimates a $20.92\text{ N}\cdot\text{m}$ static overturning moment at J1 in the fully extended horizontal configuration. Base stability is unresolved: the 300 mm diameter is a packaging target, not proof of stability, and the existing tipping-mass estimate must be reconciled with the final center of mass, footprint, arm pose, payload, and mounting before sizing the base.
 
 > **Important Distinction:** This payload moment applies to a horizontal shoulder axis, not directly to J1's vertical rotation axis. J1 must instead be evaluated for rotational inertia, acceleration torque, bearing loads, and overturning moments.
 
@@ -327,19 +304,20 @@ This is the proposed direction to use when developing the initial CAD assembly.
 | **Future controller** | Teensy 4.1 |
 | **J1 encoder** | MT6701 |
 | **Encoder mounting** | Directly measuring J1 output shaft |
-| **Belt profile, pitch, and width** | TBD by torque and speed verification |
-| **Pulley material** | TBD by load and wear verification |
+| **Hall home reference** | Stationary Hall module and separate rotating magnet; polarity and electrical interface TBD |
+| **Belt** | HTD 3M, 9 mm candidate; capacity and availability unverified |
+| **Pulley arrangement** | 20T/120T, 6:1; approximately 83 mm center distance; geometric pitch length approximately 403 mm |
+| **Pulley material** | 3D-printed candidate; strength and wear unverified |
 | **Structural material** | PC / PET-CF |
-| **Reduction** | 6:1 preliminary candidate; verify torque at operating speed and finalize after belt/package checks |
-| **Motor orientation** | TBD after motor model and packaging are confirmed |
-| **Base** | Through-bolted plywood prototype |
-| **Bearing support** | Metal bearings in rigid printed housings |
+| **Motor orientation** | Vertical; shaft pointing down |
+| **Base** | Freestanding; footprint, material, and mounting interface TBD |
+| **Bearing support** | Central 6807 radial locator + 4 lower 6001 rollers + captured track/upper retainers; preliminary and unvalidated |
 | **Rotation target** | Up to 540° |
 | **Overall reach** | Approximately 500 mm |
 | **Payload target** | 2 kg |
 | **Manufacturing** | Predominantly 3D printed |
 
-> **Encoder Correction:** The MT6701's 14-bit absolute reading is available through I²C or SSI. Its PWM output is 12-bit, and its incremental ABZ mode has a separate programmable resolution. We should use the appropriate digital interface on the actual breakout board rather than assume every output provides 14-bit resolution.
+> **Encoder / Electrical Check:** The MT6701's actual breakout-board interface, supply, and pinout must be verified. The HiLetgo Hall module listing says 5 V but does not establish its output circuit or polarity. Verify the circuit and use a 3.3 V-safe input interface before connecting to the Teensy; no GPIO pin is assigned.
 
 ---
 
@@ -347,25 +325,25 @@ This is the proposed direction to use when developing the initial CAD assembly.
 
 These are the items that should be resolved during CAD development rather than arbitrarily fixed now:
 
-1. **Bearing arrangement:** Determine the spacing and configuration needed to support radial, axial, and overturning loads.
-2. **Output shaft:** Determine shaft diameter, material, bearing interfaces, and pulley attachment.
-3. **Pulley dimensions:** Finalize tooth counts and center distance to achieve the desired reduction.
-4. **Belt sizing:** Verify belt width, allowable tension, and torque capacity.
-5. **Motor mount:** Develop an adjustable, rigid NEMA 17 mounting bracket.
-6. **Encoder mounting:** Design a concentric magnet mount and protected sensor housing.
-7. **Base attachment:** Finalize the through-bolt pattern and reinforcement.
-8. **Cable management:** Verify that 540° rotation is possible without cable interference.
-9. **Structural validation:** Evaluate printed-part stresses, deflection, and bearing-seat strength.
-10. **Payload validation:** Calculate the complete arm's mass distribution and joint torque requirements.
+1. **Support load path:** Calculate bearing reactions and validate radial, axial, and overturning support; assess track, preload, and wear.
+2. **Printed support geometry:** Validate locating boss/platform deflection, printed axle bending, bearing seats, and retention; current design excludes a metal shaft.
+3. **Belt system:** Select a catalog belt with the adjustable center distance; verify tension, wrap, capacity, and tooth loading.
+4. **Motor feasibility:** Obtain torque-speed data applicable at 60 RPM and the actual driver/supply conditions.
+5. **Hall/encoder interface:** Confirm magnets, air gaps, sensor electrical behavior/polarity, and 3.3 V-safe wiring.
+6. **Multi-turn homing:** Resolve branch ambiguity and establish safe startup behavior after power loss.
+7. **Base and mounting:** Finalize freestanding footprint, material, interface, and stability.
+8. **Cable management:** Physically validate the full 540-degree path.
+9. **Structural validation:** Evaluate printed-part stress, deflection, creep, wear, and manufacturing orientation.
+10. **Payload validation:** Reconcile the complete arm's CAD mass distribution and joint loads.
 
 ---
 
 ## 12. Recommended CAD Development Sequence
 
 1. **Base mounting plate:** Establish the overall footprint and mounting interface.
-2. **Bearing-supported J1 housing:** Establish the fixed structure, bearing positions, and rotating shaft.
+2. **Bearing-supported J1 housing:** Model the central locator, peripheral rollers, captured track, and rotating platform as a preliminary load path.
 3. **NEMA 17 motor mounting:** Establish its orientation and service access in the J1 layout.
-4. **Belt and pulley assembly:** Determine the ratio and belt dimensions only after motor torque-speed and belt capacity checks; keep the pulley arrangement adaptable.
-5. **Encoder assembly:** Integrate the MT6701 and magnet with the output shaft.
+4. **Belt and pulley assembly:** Model 20T/120T 6:1 and the approximately 403 mm geometric pitch length, then choose a catalog belt/center-distance combination after capacity checks.
+5. **Encoder and home-reference assemblies:** Keep the MT6701 position magnet and Hall home magnet/sensor distinct; provide adjustment and electrical access.
 6. **Rotating upper structure:** Design the interface that connects J1 to the rest of the arm.
 7. **CAD validation:** Check clearances, interference, assembly access, rotation limits, and mounting.

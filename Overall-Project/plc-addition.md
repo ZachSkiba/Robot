@@ -41,10 +41,10 @@ All hardware already in your inventory.
 |-----------|-------------------|------|
 | Mega 2560 | Already owned | PLC brain running OpenPLC |
 | Teensy 4.1 | Already owned | Motion controller for arm |
-| KW12-3 Limit Switches | Already owned | Part present sensor + home detection |
+| KW12-3 Limit Switches | Already owned | PLC part-present sensing; not J1 homing. Any other homing use requires a separate joint-level specification. |
 | E-Stop Button | Already owned | Safety input to PLC |
 | Stepper motors and drivers | Candidate hardware; exact models, inventory status, and compatibility need confirmation | Preliminary allocation: J1/J4/J5 NEMA 17, J2/J3 NEMA 23, J6 and the separate gripper NEMA 11 |
-| AS5600 Encoders | Already owned | Joint feedback |
+| AS5600 Encoders | Already owned | Candidate feedback for other joints; J1 output feedback uses the MT6701 |
 | 24V PSU | Already owned | Main power |
 | Capacitors + TVS Diodes | Already owned | Noise protection |
 

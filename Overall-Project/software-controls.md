@@ -54,7 +54,8 @@ Use Teensy 4.1 + PlatformIO for all hard real-time motor control and ROS2 + Pyth
 
 **Hardware**  
 ├─ Motor drivers (TMC2209 or DM556 per joint)  
-├─ Encoders (prefer SPI AS5047P; AS5600 if necessary)  
+├─ J1: MT6701 output encoder + separate Hall home-reference sensor
+├─ Other joint encoder assignments/interfaces TBD
 └─ Safety relay + E-Stop with feedback
 
 **Notes:** When running on Flow X16, the PC side can be either native Ubuntu (dual-boot) or Ubuntu in WSL2. Use WSL2 for day-to-day development; use native Ubuntu for GPU-heavy Gazebo runs or final hardware validation if USB/latency issues appear.
@@ -68,7 +69,7 @@ Use Teensy 4.1 + PlatformIO for all hard real-time motor control and ROS2 + Pyth
   - **Hybrid laptops (Flow X16):** WSL2 Ubuntu first; dual-boot native Ubuntu only if required.  
 - **MCU:** Teensy 4.1 (600 MHz).  
 - **Motor drivers:** TMC2209 candidates for J1/J4/J5 (NEMA 17), J6 and the separate gripper (NEMA 11); DM556 candidates for the J2/J3 NEMA 23 motors. Driver compatibility remains to be verified.
-- **Encoders:** Prefer SPI absolute (AS5047P). If AS5600 (I²C), follow I²C rules.  
+- **J1 sensors:** MT6701 output feedback and Hall home reference are the preliminary choices; verify the exact breakout interfaces, supplies, and pinouts. Other joint encoder assignments are TBD.
 - **Network:** Ethernet for final; USB CDC OK for bring-up (WSL2 supports USB passthrough via `usbipd`).  
 - **Safety:** Safety relay with feedback contacts, physical E-Stop, inline fuse, decoupling caps and TVS diodes per cart.
 
@@ -304,23 +305,23 @@ On any violation → disable joint, set fault flag, require manual reset.
 
 - **Watchdog:** Disables motor enables if firmware hangs.  
 - **Comm timeout (20 ms):** Disables motors.  
-- **Software limits:** Soft and hard limit switches for homing & protection.  
+- **J1 reference and travel limits:** Hall sensor establishes home only; enforce J1 software travel limits only after a valid reference and resolved multi-turn branch. This sensor is not a hard limit or E-stop. Other joints require their own documented reference/limit strategy.
 - **Fault state machine:** Fault → latched disable → manual reset.
 
 ---
 
 ## 11 - Single-Joint Bring-Up Checklist (Execute exactly)
 
-1. Power off. Wire motor driver, encoder, limit switch, E-Stop relay. Verify wiring and fuses.  
+1. Power off. Wire motor driver, MT6701, Hall sensor through a verified 3.3 V-safe interface, and E-Stop relay. Verify wiring and fuses; do not assume the candidate Hall module's output stage or pinout.
 2. Power on (no motor enabled). Verify MCU boots and sends heartbeat.  
 3. Check encoder readings: run raw monitor at low speed; verify monotonic motion and no jumps.  
-4. Homing: move slowly to limit switch; set q = home zero. Verify limit switch reporting.  
+4. J1 homing: run a bounded, filtered Hall search; stop safely, back off and re-approach only if configured, then establish the reference from the MT6701 output angle. Explicitly fail on missed/stuck sensor, timeout, invalid encoder, or interruption. Do not enable software travel limits until the multi-turn branch is known. Other joints use their separately defined homing method.
 5. Enable motor at very low gain: Kp small, Ki=0, Kd=0. Apply small step (few degrees) at low velocity. Observe.  
 6. Increase Kp until light oscillation, then reduce 20–30%. Record value.  
 7. Increase Kd until oscillation gone. Record value.  
 8. Add Ki slowly to remove steady-state error. Use very small increments; observe long time constants.  
 9. Test trajectories: ramp, step, sinusoid. Monitor encoder vs command, current draw, temperature.  
-10. Fault tests: cut comms, trigger limit switch, trip E-Stop → MCU must stop and latch.  
+10. Fault tests: cut comms, test J1 Hall miss/stuck/noise conditions, and trip E-Stop/watchdog → motion must stop and latch. Keep E-stop independent of the Hall input.
 11. Document tuned gains and limits in repo.
 
 ---
@@ -528,3 +529,5 @@ Use devcontainer.json to open the repo in container inside WSL.
 
 - Full `main.cpp` firmware skeleton implementing ISR loop, IIR filter, PID, CRC, and comm framing.
 - Full `hardware_interface_node` Python/ROS2 implementation for 250–500 Hz streaming.
+
+J1-specific homing integration is not yet available in the active firmware. The current ROS2 package contains a hardware-independent homing component and unit tests only; GPIO, motor-driver, MT6701, E-stop, and watchdog integration remain future hardware work.

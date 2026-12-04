@@ -101,7 +101,9 @@ Materials, components, and tools required for the robotic arm project, organized
 | 24 V power supply (15 A) | 1 | Headroom required |
 | Physical E-stop (NC) | 1 | Logic-independent |
 | Safety relay | 1 | Cuts EN or 24 V |
-| Encoders (AS5600 / AS5048A) | 1–6 | Phase dependent |
+| J1 output encoder | 1 | MT6701 candidate; breakout interface, supply, and pinout TBD |
+| J1 home reference | 1 Hall sensor + separate magnet | HiLetgo A3144 module candidate; verify output circuit/polarity and provide a 3.3 V-safe interface before wiring |
+| Other joint encoders | TBD | Select per joint; do not assume all use the same device or interface |
 
 **Mini-projects in Phase 3:**  
 - Watchdog + heartbeat validation.  

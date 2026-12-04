@@ -9,7 +9,7 @@
 
 ### 1.1 Motor Torque and Thermal Capacity
 
-**Risk:**  
+**Risk:**
 The motor allocation is preliminary, and exact models, torque-speed curves, rotor inertias, duty-cycle ratings, and inventory status are not confirmed. Holding-torque listings do not establish the torque available at the required joint speed.
 
 **Context:**  
@@ -61,19 +61,35 @@ All joints are preliminarily belt-driven, but belt profile, dimensions, pulley r
 ### 2.1 I²C Bus Capacitance (The “Long Wire” Problem)
 
 **Risk:**  
-The current architecture uses AS5600 encoders (I²C) distributed across the arm. Standard I²C is designed for PCB traces, not **6-foot cables**.
+The earlier architecture proposed distributed AS5600 encoders over I²C. J1 now has a preliminary MT6701 output encoder and separate Hall home reference; their exact breakout interfaces are unverified, and other joint encoder assignments remain open. Standard I²C is designed for short PCB connections, not **6-foot cables**.
 
 **Impact:**
 - Signal reflections or capacitance can lock the bus (SDA stuck low).
 - Phantom sensor readings.
 
 **Mitigation:**
-- **Differential Transceivers (Critical):** PCA9615 or LTC4311 boards are required for reliability.
-- **Low Frequency:** Run I²C clock at **≤ 100 kHz** initially.
+- Select the physical interface for each actual encoder before designing the bus; do not assume MT6701 uses I²C.
+- If long I²C runs are selected, validate bus capacitance and consider appropriate differential/extender hardware such as PCA9615.
+- Begin at a conservative clock rate and verify signal integrity on the assembled wiring.
+
+### 2.2 J1 Hall Electrical Interface and Multi-Turn Homing
+
+**Risk:**  
+The candidate HiLetgo A3144 module listing is labeled 5 V, but its output stage, pull-up, pinout, and active polarity are not verified. J1's single magnet produces a reference every 360 degrees, while the MT6701 provides single-turn angle only.
+
+**Impact:**
+- An unverified module output could expose a 3.3 V controller input to an unsafe voltage.
+- After power loss, one Hall event and a single-turn angle may not identify the correct branch of the 540-degree travel range.
+
+**Mitigation:**
+- Verify the actual module circuit and use a 3.3 V-safe electrical interface; configure polarity from bench measurements.
+- Bound homing by time/travel and fail explicitly on missed/stuck signals or invalid encoder data.
+- Resolve startup/multi-turn ambiguity with a safe known homing route, unique reference, or absolute multi-turn information before enabling software travel limits.
+- Keep Hall homing separate from physical overtravel protection, E-stop, watchdog, and cable management.
 
 ---
 
-### 2.2 Ground Loops in the “Star” Topology
+### 2.3 Ground Loops in the “Star” Topology
 
 **Risk:**  
 High-current devices (NEMA 23) and sensitive logic (Teensy/ESP32) share a single PSU.
