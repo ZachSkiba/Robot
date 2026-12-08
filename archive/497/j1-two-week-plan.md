@@ -36,7 +36,7 @@ If behind schedule, finish J1 CAD and its load/interface checks first. Reduce J2
 
 ## Bring-home checklist
 
-The inventory below is based on the status recorded in [teensy-materials.md](../../Overall-Project/teensy-materials.md). Re-check the physical bins before packing; a spreadsheet status is not proof that an item is at home.
+The inventory below is based on the status recorded in [teensy-materials.md](../../docs/project/Overall-Project/teensy-materials.md). Re-check the physical bins before packing; a spreadsheet status is not proof that an item is at home.
 
 The generic [Phase 1 materials checklist](../../Phase01-Arm/materials.md) still lists an older NEMA 17/A4988 mini-arm setup. Do not treat it as the J1 bill of materials; use measured hardware and the current project requirements instead.
 

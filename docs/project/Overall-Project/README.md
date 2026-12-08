@@ -1,7 +1,7 @@
 # 6-DOF Robotic Arm Platform
 
 ## Overview
-This folder contains system-level planning for a 6-DOF robotic arm. The project is early-stage: the root [README](../README.md) is the source of truth for implementation status, and planned safety behavior has not been validated on hardware.
+This folder contains system-level planning for a 6-DOF robotic arm. The project is early-stage: the root [README](../../../README.md) is the source of truth for implementation status, and planned safety behavior has not been validated on hardware.
 
 The intended architecture separates high-level planning on a PC from motion execution on an embedded controller. This architecture and its safety behavior are design goals, not current runtime guarantees.
 
@@ -45,7 +45,7 @@ The intent is not just to make motors move, but to create a scalable engineering
 
 ## Current Status
 
-The current state of embedded bring-up, mechanical design, and integration is tracked in the root [README](../README.md). J1 CAD, assembly, and hardware integration have not begun. The [system architecture](system-architecture.md) describes design intent and open decisions; it is not an implementation specification.
+The current state of embedded bring-up, mechanical design, and integration is tracked in the root [README](../../../README.md). J1 CAD, assembly, and hardware integration have not begun. The [system architecture](system-architecture.md) describes design intent and open decisions; it is not an implementation specification.
 
 ---
 

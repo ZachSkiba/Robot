@@ -189,7 +189,6 @@ The project is maintained collaboratively, with individual contributions tracked
 ```text
 Robot/
 ├── .devcontainer/
-├── Overall-Project/
 ├── Phase00-Plan/
 ├── Phase01-Arm/
 ├── Phase02-Trajectory/
@@ -199,6 +198,10 @@ Robot/
 ├── Phase06-Autonomy/
 ├── src/
 ├── docs/
+│   ├── cad/
+│   ├── project/
+│   ├── board-workflow/
+│   └── setup/
 ├── archive/
 └── README.md
 ```

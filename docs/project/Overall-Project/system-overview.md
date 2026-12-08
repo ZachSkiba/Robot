@@ -1,6 +1,6 @@
 # System Overview
 
-> **Status:** The architecture and safety behaviors below are design intent, not implemented or validated functionality. Current status is tracked in the root [README](../README.md); see [system-architecture.md](system-architecture.md) for J1-specific details and open decisions.
+> **Status:** The architecture and safety behaviors below are design intent, not implemented or validated functionality. Current status is tracked in the root [README](../../../README.md); see [system-architecture.md](system-architecture.md) for J1-specific details and open decisions.
 
 ## Purpose
 Technical, system-level view of the proposed 6-DOF robotic arm.

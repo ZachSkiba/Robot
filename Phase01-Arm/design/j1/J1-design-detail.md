@@ -380,7 +380,7 @@ Before finalizing the CAD model, verify:
 
 ### Step 12. Design the Belt Transmission
 
-See the concise [J1 transmission requirements](transmission-requirements.md) for the current preliminary geometry, calculation assumptions, and verification checklist.
+See the concise [J1 transmission requirements](../requirements/transmission-requirements.md) for the current preliminary geometry, calculation assumptions, and verification checklist.
 
 **Objective:** Design the synchronous toothed-belt drive for J1 to achieve the preliminary 6:1 reduction ratio, transmit the required torque smoothly, and fit within the J1 mechanical envelope.
 

@@ -96,7 +96,7 @@ The Hall home magnet is separate from the MT6701 encoder magnet. Keep the two ma
 
 ## 4. Belt Drive and Gear Reduction
 
-The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. See [J1 transmission requirements](transmission-requirements.md) for the calculation and required verification. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
+The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. See [J1 transmission requirements](../requirements/transmission-requirements.md) for the calculation and required verification. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
 
 For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 

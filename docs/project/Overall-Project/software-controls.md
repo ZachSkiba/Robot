@@ -1,6 +1,6 @@
 # Legacy Software-Control Proposal (Not Approved)
 
-> **Do not use as a current implementation specification, wiring guide, or hardware runbook.** This proposal contains unverified and conflicting choices, including binary TCP, 5 kHz PID / 10 kHz encoder rates, a 20 ms communication timeout, and an E-stop relay design. None of those are implemented or approved. Current implementation status is in the root [README](../README.md); current design intent and unresolved J1 decisions are in [system-architecture.md](system-architecture.md).
+> **Do not use as a current implementation specification, wiring guide, or hardware runbook.** This proposal contains unverified and conflicting choices, including binary TCP, 5 kHz PID / 10 kHz encoder rates, a 20 ms communication timeout, and an E-stop relay design. None of those are implemented or approved. Current implementation status is in the root [README](../../../README.md); current design intent and unresolved J1 decisions are in [system-architecture.md](system-architecture.md).
 
 Retained for historical planning context. Reconcile or remove its proposed rates, protocol, safety topology, and bring-up procedures before using any part of it.
 

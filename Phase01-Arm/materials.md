@@ -1,6 +1,6 @@
 ## Phase 1 - Materials Checklist
 
-> **Legacy checklist:** This is an early mini-arm parts list, not the current J1 bill of materials or the approved full-arm allocation. See the [current J1 design](full-arm-requirements/J1-design.md) and [project materials plan](../Overall-Project/materials.md) for the preliminary design direction and unresolved selections.
+> **Legacy checklist:** This is an early mini-arm parts list, not the current J1 bill of materials or the approved full-arm allocation. See the [current J1 design](design/j1/J1-design.md) and [project materials plan](../docs/project/Overall-Project/materials.md) for the preliminary design direction and unresolved selections.
 
 ### Required
 

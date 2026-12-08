@@ -1,6 +1,6 @@
 # 6-DOF Robotic Arm - System Architecture
 
-> **Status:** Proposed architecture and engineering targets only; this is not a released design or evidence of a working safety-critical system. See the root [README](../README.md) for implementation status.
+> **Status:** Proposed architecture and engineering targets only; this is not a released design or evidence of a working safety-critical system. See the root [README](../../../README.md) for implementation status.
 
 The repository is in early development. The ROS 2 `robot_control` package contains a minimal node scaffold and hardware-independent J1 homing utilities/tests. Integrated Teensy motion firmware, an ESP32 bridge, J1 sensor wiring, pin assignments, and hardware homing are not present.
 

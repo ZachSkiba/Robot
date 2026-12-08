@@ -27,4 +27,4 @@ Check clearances, belt and pulley alignment, bearing retention, encoder and Hall
 
 Record the CAD revision, assumptions, calculations, analysis setup, and test results. Validate critical printed components under controlled conditions before powered operation. Do not claim a part or assembly is safe or load-rated solely because it passed a simulation.
 
-The J1 architecture, current assumptions, and unresolved validation items are documented in [J1 design](../Phase01-Arm/full-arm-requirements/J1-design.md) and [mechanical requirements](../Phase01-Arm/full-arm-requirements/mechanical-requirements.md).
+The J1 architecture, current assumptions, and unresolved validation items are documented in [J1 design](../../Phase01-Arm/design/j1/J1-design.md) and [mechanical requirements](../../Phase01-Arm/design/requirements/mechanical-requirements.md).
