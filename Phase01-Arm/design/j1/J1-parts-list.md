@@ -76,23 +76,22 @@
 
 > Some of these may eventually be combined into one printed component. Keep them separate initially so their geometry and function are clear.
 
-##### B. Purchased-Component Representations (Up to 13)
+##### B. Purchased-Component Representations (Up to 12)
 
 | # | Component | Design Information |
 | :--- | :--- | :--- |
 | 1 | **NEMA 17 motor** | `17HS19-2004S` |
 | 2 | **6807-2RS bearing** | $35 \times 47 \times 7\text{ mm}$; central locating role is still to be validated |
-| 3 | **6001-2RS bearings** | $12 \times 28 \times 8\text{ mm}$; peripheral rollers |
-| 4 | **608-2RS bearings** | $8 \times 22 \times 7\text{ mm}$; only if needed for auxiliary rollers or supports |
-| 5 | **HTD-3M timing belt** | $9\text{ mm}$ width provisional; final length TBD |
-| 6 | **MT6701 encoder PCB** | Output position measurement |
-| 7 | **Encoder magnet** | Diametrically magnetized |
-| 8 | **Hall sensor module** | Homing reference (note: bare 3-pin A3144 recommended over PCB module for compact bracket packaging) |
-| 9 | **Homing magnet** | Rotating reference target |
-| 10 | **M4 fasteners** | Structural connections |
-| 11 | **Heat-set inserts** | Printed-part threaded interfaces |
-| 12 | **Pulley attachment hardware** | Screws, clamping hub, or other selected retention method |
-| 13 | **Cable-management hardware** | Guides, clips, strain relief, as needed |
+| 3 | **Eight 608-2RS bearings** | $8 \times 22 \times 7\text{ mm}$; four lower support rollers and four upper retaining rollers |
+| 4 | **HTD-3M timing belt** | 405 mm × 9 mm × 2.4 mm, 3 mm pitch, 135 teeth; rubber with reinforced nylon cords. Requested 4-pack is Buy Later. [Provided listing](https://www.amazon.com/HUANLING-420-3M-9-Timing-Length-Height/dp/B0GS9D1BWV/) identifies a 420-3M-9 variant; verify the 405 mm/135-tooth variation before ordering. |
+| 5 | **MT6701 encoder PCB** | Output position measurement |
+| 6 | **Encoder magnet** | Diametrically magnetized |
+| 7 | **Hall sensor module** | Homing reference (note: bare 3-pin A3144 recommended over PCB module for compact bracket packaging) |
+| 8 | **Homing magnet** | Rotating reference target |
+| 9 | **M4 fasteners** | Structural connections |
+| 10 | **Heat-set inserts** | Printed-part threaded interfaces |
+| 11 | **Pulley attachment hardware** | Screws, clamping hub, or other selected retention method |
+| 12 | **Cable-management hardware** | Guides, clips, strain relief, as needed |
 
 ##### C. Assembly-Level Features to Resolve
 

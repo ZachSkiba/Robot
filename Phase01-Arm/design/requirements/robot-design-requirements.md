@@ -222,9 +222,9 @@ Topology optimization may be used to reduce mass in links and brackets. However,
 
 #### 4.3 Preliminary J1 Mechanical Architecture
 
-A preliminary J1 concept uses a rotating platform with a printed central locating boss, a central 6807-2RS radial locator, four 6001-2RS lower peripheral rollers, and a captured circular track with upper retaining rollers. The stationary 17HS19-2004S NEMA 17 candidate drives the platform through 20T/120T (6:1) pulleys. The current baseline does not use a metal output shaft. This bearing and support arrangement is not validated.
+A preliminary J1 concept uses a rotating platform with a printed central locating boss, a central 6807-2RS radial-locator candidate, and eight 608-2RS peripheral rollers (four lower supports and four upper retainers) around a captured circular track. The stationary 17HS19-2004S NEMA 17 candidate drives the platform through 20T/120T (6:1) pulleys. The current baseline does not use a metal output shaft. The bearing load path is not validated.
 
-The HTD 3M, 9 mm belt is a preliminary candidate. The calculated geometric pitch length is approximately 403 mm at approximately 83 mm center distance; an available catalog belt must be selected together with the adjustable motor mount. Bearing reactions, support and base stability, belt capacity, motor torque at 60 RPM, and printed-part stress/deflection remain unverified. J1 homing uses a stationary Hall sensor and rotating reference magnet separate from the MT6701 output encoder. No GPIO assignment or validated electrical interface is established.
+The HTD 3M, 9 mm belt is a preliminary candidate. The calculated geometric pitch length is approximately 403 mm at approximately 83 mm center distance; a 405 mm/135-tooth belt is requested as a Buy-Later candidate, but the supplied URL identifies a 420 mm/140-tooth variant. Confirm the selected size and set the adjustable motor mount accordingly. Bearing reactions, support and base stability, belt capacity, motor torque at 60 RPM, and printed-part stress/deflection remain unverified. J1 homing uses a stationary Hall sensor and rotating reference magnet separate from the MT6701 output encoder. No GPIO assignment or validated electrical interface is established.
 
 ---
 

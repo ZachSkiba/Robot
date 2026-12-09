@@ -59,10 +59,10 @@ A 1/2-inch plywood plate may be used for an initial prototype, but its bending s
 The J1 output axis will be located at the geometric center of the base.
 * **Axis:** Vertical and coincident with the robot's main yaw axis.
 * **Output:** Rotating upper-arm mounting flange on the bearing-supported platform.
-* **Preliminary support concept:** Central 6807-2RS radial locator, four 6001-2RS lower peripheral support rollers, and a captured circular track with upper retaining rollers.
+* **Bearing plan:** A central 6807-2RS radial-locator candidate and eight 608-2RS peripheral rollers (four lower supports and four upper retainers) around a captured circular track.
 * **Output structure:** Printed platform and locating boss are the current no-metal-shaft design direction; geometry and load capacity are not established.
 
-This is a concept, not a selected or validated bearing arrangement. Bearing reactions, axial load path, overturning load path, preload/clearance, track stiffness and wear, printed axle bending, bearing retention, and platform/housing deflection remain unverified. It supersedes the earlier two-vertically-spaced-bearing concept for the current preliminary layout.
+The eight 608-2RS peripheral rollers are the selected J1 roller size and count; the central 6807-2RS remains a candidate. The complete arrangement is not structurally validated. Bearing reactions, axial and overturning load paths, preload/clearance, track stiffness and wear, printed axle bending, bearing retention, and platform/housing deflection remain unverified. It supersedes the earlier two-vertically-spaced-bearing concept for the current preliminary layout.
 
 #### 10.4 Motor Location and Orientation
 
@@ -74,7 +74,7 @@ Proposed orientation:
 * Small drive pulley (20T) attached to the motor shaft.
 * Larger driven pulley (120T) attached to the output shaft or its supported hub.
 
-The motor should be mounted on an adjustable bracket to permit belt installation, alignment, and tension adjustment. Use approximately 83 mm as the initial motor-axis center distance. For the 20T/120T HTD 3M pitch diameters, the open-belt geometric pitch length is approximately 403 mm at exactly 83 mm center distance (approximately 403 mm at 82.7 mm as well). This is a calculated pitch length, not confirmation of a commercially available belt size; choose the catalog belt and adjustable center distance together.
+The motor should be mounted on an adjustable bracket to permit belt installation, alignment, and tension adjustment. Use approximately 83 mm as the initial motor-axis center distance. For the 20T/120T HTD 3M pitch diameters, the open-belt geometric pitch length is approximately 403 mm at exactly 83 mm center distance (approximately 403 mm at 82.7 mm as well). A 405 mm/135-tooth belt is the requested Buy-Later candidate, but the supplied product URL identifies a 420 mm/140-tooth variation. Confirm the selected size and adjust center distance together; the geometry and belt capacity still require verification.
 
 #### 10.5 Maximum Assembly Height
 
@@ -113,7 +113,7 @@ For preliminary CAD layout, the starting transmission specification uses:
 * **Belt width:** 9 mm (compromise between 6 mm and 15 mm widths to balance load capacity and axial space).
 * **Belt pitch length & center distance:** For an open belt drive, approximate pitch length is:
   $$L = 2C + \frac{\pi}{2}(D + d) + \frac{(D - d)^2}{4C}$$
-  At $C=83\text{ mm}$, this gives $L\approx403.5\text{ mm}$ (about 403 mm). A 300 mm belt is not compatible with this center distance. The actual catalog belt length and final center distance must be selected together, with adjustment in the motor mount.
+  At $C=83\text{ mm}$, this gives $L\approx403.5\text{ mm}$ (about 403 mm). A 300 mm belt is not compatible with this center distance. The requested 405 mm belt is a candidate close to this estimate; verify the supplied listing's selected variation and set the final center distance with the adjustable motor mount.
 
 The 120T pulley (~115 mm pitch diameter) fits nominally within the $\varnothing 300\text{ mm}$ base footprint. These dimensions are preliminary CAD starting values—not a released manufacturing specification—and remain subject to manufacturer torque/tooth-loading ratings, actual belt catalog availability, tension adjustment, and CAD packaging verification.
 
@@ -161,7 +161,7 @@ In the status column, “preliminary” and “candidate” describe the current
 | **Maximum J1 assembly height** | 120 mm | Proposed |
 | **Output shaft location** | Center of base | Preliminary layout |
 | **Output shaft orientation** | Vertical | Preliminary layout |
-| **Bearing arrangement** | Central 6807 radial locator + 4 lower 6001 rollers + captured track and upper retainers | Preliminary concept; not validated |
+| **Bearing arrangement** | Central 6807 locator candidate + 8 peripheral 608-2RS rollers (4 lower, 4 upper) + captured track | Roller size/count selected; load path unvalidated |
 | **Motor** | NEMA 17 | Candidate |
 | **Motor orientation** | Vertical, shaft downward | Proposed |
 | **Motor location** | Offset from output shaft (~83 mm nominal) | Preliminary layout |
@@ -175,7 +175,7 @@ In the status column, “preliminary” and “candidate” describe the current
 | **Belt pitch** | 3 mm | Preliminary candidate |
 | **Belt profile** | HTD 3M | Preliminary selection |
 | **Belt width** | 9 mm | Preliminary selection |
-| **Belt pitch length** | Approximately 403 mm at 83 mm center distance | Geometric calculation; catalog belt size TBD |
+| **Belt pitch length** | Approximately 403 mm at 83 mm center distance; 405 mm candidate | Geometric calculation; verify catalog variation and final center distance |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout; adjust with selected belt |
 | **Belt location** | Inside J1 housing | Preliminary layout |
 | **Encoder** | MT6701 | Preferred J1 output-encoder candidate |
@@ -198,7 +198,7 @@ The first CAD model should contain simplified component envelopes rather than de
 3. Preliminary bearing housing.
 4. NEMA 17 motor envelope.
 5. Motor (20T) and output (120T) pulley envelopes at ~83 mm center distance.
-6. Candidate HTD 3M, 9 mm timing-belt path; use approximately 403 mm as the geometric pitch-length estimate, not a catalog selection.
+6. HTD 3M, 9 mm timing-belt path; use approximately 403 mm as the geometric estimate and validate the 405 mm candidate/selected variation.
 7. Top mounting flange ($\varnothing 70\text{ mm}$).
 8. MT6701 PCB and magnet envelopes.
 9. Stationary Hall sensor, rotating reference magnet, and non-interfering detection clearance.
@@ -208,7 +208,7 @@ The first CAD model should contain simplified component envelopes rather than de
 
 ### Step 10 Conclusion
 
-The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) candidate HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the 9 mm belt width is only a candidate, and the geometric belt pitch length is approximately 403 mm at an 83 mm center distance.
+The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) candidate HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the 405 mm, 9 mm-wide belt is a candidate only, its supplied URL identifies a 420 mm variant, and the geometric belt pitch length is approximately 403 mm at an 83 mm center distance.
 
 Remaining validation items include bearing and track reactions, printed-part stresses and deflection, base stability, belt/tooth capacity and availability, motor torque at 60 RPM under the actual driver/supply conditions, hard-stop strength and stopping margin, cable safety through 350 degrees, Hall/encoder integration, and CAD/physical validation. The available NEMA 17 curve begins at 90 RPM and therefore does not verify torque at the 60 RPM required for 10 RPM J1 output.
 
@@ -216,18 +216,18 @@ Remaining validation items include bearing and track reactions, printed-part str
 
 ### Step 11. Design the J1 Output Support and Bearing Arrangement
 
-**Objective:** Create a bearing-supported rotating platform that carries the robot arm, supports the overturning loads, and rotates smoothly. The assembly should use the bearings already selected and predominantly 3D-printed structural components.
+**Objective:** Create a bearing-supported rotating platform that carries the robot arm, supports the overturning loads, and rotates smoothly. Use the selected eight 608-2RS peripheral rollers; the central locating bearing remains a candidate.
 
 ---
 
 #### 11.1. Design Approach
 
-The current candidate concept uses a central locating bearing with four peripheral support rollers. Treat all listed parts as candidates, not selected or load-rated components.
+The current concept uses a central locating-bearing candidate with eight selected 608-2RS peripheral rollers. Bearing size/count selection does not establish that the components are load-rated or that the support arrangement is adequate.
 
 * The central bearing keeps the rotating platform concentric with the stationary base.
-* Four peripheral bearings support the rotating platform around its outside edge.
-* The peripheral bearings roll against a circular track underneath the rotating platform.
-* Additional upper retaining rollers or a captured track prevent the platform from lifting when the arm's overturning moment unloads the opposite side.
+* Four lower peripheral bearings support the rotating platform around its outside edge.
+* Four upper peripheral bearings and the captured track prevent the platform from lifting when the arm's overturning moment unloads the opposite side.
+* All eight peripheral bearings roll against the circular track assembly as the platform rotates.
 
 This separates the two main jobs: the central bearing locates the rotation axis, while the peripheral rollers support the platform and resist overturning.
 
@@ -235,20 +235,16 @@ This separates the two main jobs: the central bearing locates the rotation axis,
 
 #### 11.2. Bearing Selection
 
-Candidate bearings listed for evaluation:
+J1 bearing plan (bearing ratings and load paths remain to be validated):
 
 | Location | Bearing | Dimensions | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Center** | `6807-2RS` | $35 \times 47 \times 7\text{ mm}$ | Radial locating bearing |
-| **Peripheral supports** | `6001-2RS` | $12 \times 28 \times 8\text{ mm}$ | Support rollers |
-| **Backup / prototyping** | `608-2RS` | $8 \times 22 \times 7\text{ mm}$ | Small, lower-load applications |
+| **Peripheral supports and retainers** | `608-2RS` | $8 \times 22 \times 7\text{ mm}$ | Eight total: four lower supports and four upper retainers |
 
-Current candidate layout (unvalidated):
+Current layout (bearing reactions and fit unvalidated):
 * $1 \times \text{6807-2RS}$ central bearing.
-* $4 \times \text{6001-2RS}$ lower support rollers.
-* Provision for 2–4 upper retaining rollers, if needed after the retaining geometry is designed.
-
-The `608` bearings are not part of the primary design. They are smaller and offer no compelling advantage for the main support arrangement.
+* $8 \times \text{608-2RS}$ peripheral rollers: four lower supports and four upper retaining rollers.
 
 ---
 
@@ -270,20 +266,19 @@ The printed boss and housing need sufficient wall thickness and reinforcement to
 
 #### 11.4. Peripheral Support Rollers
 
-Use four `6001-2RS` bearings positioned evenly around the central axis.
+Use four `608-2RS` bearings as lower supports, positioned evenly around the central axis, and four `608-2RS` bearings as upper retaining rollers in the captured-track assembly.
 
 Preliminary layout:
-* Four rollers spaced $90^\circ$ apart.
+* Four lower rollers spaced $90^\circ$ apart, with the upper rollers positioned to capture the track and share uplift loads.
 * Roller centerline radius: approximately 120 mm.
 * Roller arrangement diameter: approximately 240 mm.
-* Each bearing is mounted on a short, horizontal printed axle.
+* Each 608 bearing is mounted on an 8 mm axle or a validated bearing-compatible support.
 * The bearing outer race contacts a circular track underneath the rotating platform.
 
 The roller axes should point radially toward the center of the platform. This allows the outer races to roll tangentially as the platform rotates.
 
 Printed components:
-* Four reinforced roller mounting brackets.
-* Four short printed axle supports.
+* Reinforced brackets and axle supports for all eight rollers.
 * A stationary circular support structure.
 * A rotating circular track attached to the platform.
 
@@ -305,7 +300,7 @@ Therefore, the design needs a captured circular track:
 * The track is captured between the lower and upper rollers.
 * The roller spacing and clearances must prevent excessive rocking without binding.
 
-The retaining rollers can also use `6001` bearings, subject to checking their loads and packaging.
+The upper retaining rollers use the other four 608-2RS bearings. Verify that their smaller envelope and load ratings are suitable for the captured-track geometry.
 
 ---
 
@@ -352,7 +347,7 @@ Do not rely on printed threads for heavily loaded bearing retention. Use the app
 Before finalizing the CAD model, verify:
 1. The `6807` bearing is securely captured without distorting its races.
 2. The printed central boss has an appropriate fit inside the bearing.
-3. The four `6001` bearings are supported on both sides.
+3. All eight 608 bearings are retained securely, rotate freely, and fit their supports without race distortion.
 4. The circular track is concentric with the central bearing.
 5. The track cannot lift out of the roller assembly.
 6. The printed platform does not flex excessively under the overturning moment.
@@ -368,9 +363,9 @@ Before finalizing the CAD model, verify:
 
 | Feature | Selection |
 | :--- | :--- |
-| **Bearing architecture** | Central locator + 4 peripheral rollers |
+| **Bearing architecture** | Central locator + 8 peripheral rollers (4 lower, 4 upper) |
 | **Central bearing** | $1 \times \text{6807-2RS}$ |
-| **Peripheral rollers** | $4 \times \text{6001-2RS}$ |
+| **Peripheral rollers** | $8 \times \text{608-2RS}$ |
 | **Central support** | Printed locating boss and housing |
 | **Roller axles** | Printed, double-supported |
 | **Rotating platform** | Reinforced printed structure |
@@ -406,7 +401,7 @@ The current J1 concept uses a synchronous toothed-belt drive with a NEMA 17 moto
 | **Required output torque** | $1.52\text{ N}\cdot\text{m}$ | Preliminary design value |
 | **Required motor torque** | $0.281\text{ N}\cdot\text{m}$ | Calculated at 90% efficiency |
 | **Pulley material** | 3D-printed engineering plastic | Candidate; strength unverified |
-| **Belt pitch length** | Approximately 403 mm | Geometric estimate; catalog size TBD |
+| **Belt pitch length** | Approximately 403 mm; 405 mm candidate | Geometric estimate; verify catalog variation and center distance |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout |
 | **Belt location** | Inside J1 housing | Preliminary layout |
 | **Tensioning** | Adjustable motor mount | Proposed |
@@ -453,7 +448,7 @@ Using:
 
 $$L \approx 403.5\text{ mm}$$
 
-The calculated geometric pitch length is approximately 403 mm. The prior 300 mm belt estimate is incorrect for this pulley arrangement and center distance. A geometric pitch length is not a commercially available belt specification; select an actual catalog belt and set the adjustable center distance/tension range to match it.
+The calculated geometric pitch length is approximately 403 mm. The prior 300 mm belt estimate is incorrect for this pulley arrangement and center distance. A 405 mm, 135-tooth belt is now the requested candidate, but the supplied product URL identifies a 420 mm, 140-tooth variant; confirm the selected size and set the adjustable center distance/tension range to match it.
 
 At 60 RPM motor speed, the 20T pulley gives a nominal belt linear speed of approximately $60\text{ mm/s}$ using the 3 mm pitch. At 83 mm center distance, the small-pulley wrap angle is approximately $110^\circ$, or about 6.1 teeth geometrically in contact; this is not an effective-tooth or torque-capacity rating. For $1.52\text{ N}\cdot\text{m}$ at the 120T pulley pitch radius, the ideal net belt-tension difference is approximately $26.5\text{ N}$. Pretension adds radial load, and actual tight/slack-side tensions require the selected belt manufacturer's data and a defined tensioning method.
 

@@ -28,7 +28,7 @@ This preliminary motor allocation supersedes earlier motor and transmission assi
 
 | Joint | Motor | Transmission | Placement | Notes |
 |-------|-------|-------------|-----------|-------|
-| Base rotation (J1) | NEMA 17 | 20T/120T, 6:1 preliminary | Fixed to stationary base | HTD 3M, 9 mm belt is a candidate; calculated geometric pitch length is ~403 mm at ~83 mm center distance, not a catalog selection. Motor torque at 60 RPM is unverified |
+| Base rotation (J1) | NEMA 17 | 20T/120T, 6:1 preliminary | Fixed to stationary base | HTD 3M, 405 mm × 9 mm, 135-tooth belt is a Buy-Later candidate; supplied URL identifies a 420 mm/140-tooth variant. Geometric pitch length is ~403 mm at ~83 mm center distance. Motor torque at 60 RPM is unverified |
 | Shoulder (J2) | NEMA 23 | Belt-driven; 20:1 candidate | Shoulder assembly | Ratio and output capacity unverified |
 | Elbow (J3) | NEMA 23 | Remote belt drive; 12:1 candidate | Moving arm near the bottom of the J2 shoulder assembly | Motor is carried by the moving arm, not the stationary base or elbow |
 | Wrist articulation (J4) | NEMA 17 | Belt-driven; 12:1 candidate | Proximal forearm or near J3 | Placement and output capacity unverified |

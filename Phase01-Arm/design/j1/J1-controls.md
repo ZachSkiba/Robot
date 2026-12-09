@@ -77,7 +77,7 @@ Recommended configuration:
 
 ### 5. Friction Compensation and Deadband Handling
 
-Because J1 uses rubber-sealed 6807-2RS and 6001-2RS rollers running on a 3D-printed track, breakaway stiction (~0.90 N·m) is substantially higher than the Phase 2 allowance (0.092 N·m).
+J1 uses a central 6807-2RS candidate and eight 608-2RS peripheral rollers running on a captured track. The previously estimated ~0.90 N·m breakaway stiction used 6001 roller assumptions and is obsolete; re-estimate friction with the selected 608 bearings and validate it on the assembled mechanism.
 
 Without velocity-sign Coulomb feedforward and clamped integral anti-windup, J1 may exhibit stick-slip hunting around the target.
 
@@ -144,92 +144,31 @@ $$
 F_N\approx249\text{ N}
 $$
 
-The resulting friction budget is:
+The following are preliminary screening estimates, not a validated friction budget. The peripheral-bearing estimate from the former 6001 design is withdrawn:
 
 | Friction Source | Engineering Basis | Estimated J1 Torque |
 |---|---|---:|
 | Central 6807-2RS bearing | 35 × 47 × 7 mm, dual rubber contact seals (2RS) | 0.035 N·m (0.02–0.05) |
-| Peripheral 6001-2RS rollers (6×) | 4 lower + 2 upper rollers, $r=14$ mm, $R_{track}=120$ mm; ~0.006 N·m seal drag per bearing | 0.309 N·m (up to 0.41 with 8 rollers) |
+| Peripheral 608-2RS rollers (8×) | 4 lower + 4 upper rollers; $r=11$ mm, $R_{track}=120$ mm; seal drag and load distribution TBD | TBD; prior 6001-based estimate withdrawn |
 | Steel-on-polymer track rolling resistance | Steel outer races on 3D-printed PET-CF/PC track, $c_{rr}\approx0.008$, $F_N\approx249$ N, $R=0.12$ m | 0.239 N·m (0.15–0.45) |
 | HTD 3M belt pretension and hysteresis | No-load belt flexing and pulley hub drag | 0.050 N·m (0.03–0.08) |
 | Cable bundle drag | Flexing wiring harness across J1 passage | 0.030 N·m (0.02–0.06) |
 
-### Total Estimated Friction
+### Friction and Torque Margin After the Bearing Update
 
-**Coulomb friction:**
+The former totals ($\tau_{c,J1}=0.663$ N·m and $\tau_{s,J1}=0.895$ N·m), their motor-side equivalents, and the derived peak-torque/margin figures were based on the 6001 roller layout. They are withdrawn and must not be used for tuning or motor sizing with eight 608-2RS rollers.
 
-$$
-\boxed{\tau_{c,J1}=0.663\text{ N}\cdot\text{m}}
-$$
-
-Equivalent motor-side torque through the 6:1 transmission:
-
-$$
-\tau_{c,m}=\frac{0.663}{6}=0.123\text{ N}\cdot\text{m}
-$$
-
-**Breakaway stiction:**
-
-Using a Stribeck breakaway factor of 1.35:
-
-$$
-\tau_{s,J1}=1.35\tau_{c,J1}
-$$
-
-$$
-\boxed{\tau_{s,J1}=0.895\text{ N}\cdot\text{m}}
-$$
-
-Equivalent motor-side torque:
-
-$$
-\tau_{s,m}=\frac{0.895}{6}=0.149\text{ N}\cdot\text{m}
-$$
-
-### Critical Torque-Margin Warning
-
-Peak J1 torque required to break stiction while accelerating the loaded extended arm at 60°/s²:
-
-$$
-\alpha=60\frac{\pi}{180}=1.0472\text{ rad/s}^2
-$$
-
-$$
-\tau_{peak,J1}=J_{J1}\alpha+\tau_{s,J1}
-$$
-
-$$
-\tau_{peak,J1}=0.888(1.0472)+0.895
-$$
-
-$$
-\boxed{\tau_{peak,J1}=1.825\text{ N}\cdot\text{m}}
-$$
-
-Referred to the NEMA 17 shaft through a 6:1 transmission at 90% efficiency:
-
-$$
-\tau_{peak,m}=\frac{1.825}{6(0.90)}
-$$
-
-$$
-\boxed{\tau_{peak,m}=0.338\text{ N}\cdot\text{m}}
-$$
-
-Against the NEMA 17's estimated 0.43 N·m dynamic torque at 2.0 A/phase:
-
-- Remaining torque margin: approximately 21%.
-- Margin becomes extremely small if the TMC2209 is thermally derated to 1.5 A RMS.
+Recalculate the total after verifying the actual bearing seal drag, support loads, track rolling resistance, and assembly preload/clearance. Then measure breakaway and running torque on the completed J1 assembly and recompute the motor torque margin using the selected motor/driver operating conditions.
 
 ### Recommended Hardware and Control Improvements
 
-1. **Replace peripheral 6001-2RS bearings with 6001-ZZ metal-shielded bearings.**
+1. **Measure friction for the selected eight 608-2RS rollers.**
 
-   Non-contact shields reduce seal drag substantially, potentially saving approximately 0.22–0.26 N·m at J1.
+   Compare shielded or lower-drag variants only if measured friction compromises the torque margin; retain the selected bearing size and count unless the load and packaging analysis is revised.
 
 2. **Limit loaded extended J1 acceleration to 30–40°/s².**
 
-   This reduces the required acceleration torque and increases the available motor torque margin.
+   This reduces the required acceleration torque; verify the remaining margin after updating the friction model.
 
 ## 2.2 Nonlinear Stribeck Friction Model
 
@@ -249,13 +188,15 @@ Parameters:
 
 | Parameter | Value | Description |
 |---|---:|---|
-| $\tau_c$ | 0.663 N·m | Coulomb friction at J1 |
-| $\tau_s$ | 0.895 N·m | Breakaway stiction at J1 |
+| $\tau_c$ | TBD | Fit from measured Coulomb friction with the selected bearing layout |
+| $\tau_s$ | TBD | Fit from measured breakaway stiction with the selected bearing layout |
 | $v_s$ | 0.05 rad/s | Stribeck transition speed (~2.9°/s) |
 | $\epsilon_v$ | 0.005 rad/s | Numerical smoothing parameter |
-| $b_{visc,j}$ | 0.25 N·m·s/rad | Estimated viscous drag |
+| $b_{visc,j}$ | TBD | Fit from measured viscous drag |
 
-The viscous damping estimate represents grease, belt hysteresis, and stepper back-EMF damping.
+The former $\tau_c$, $\tau_s$, and viscous-drag estimates predate the eight-bearing 608-2RS layout; replace them with measurements before using this model for controller tuning.
+
+The fitted viscous damping term can represent grease, belt hysteresis, and stepper back-EMF damping.
 
 This is substantially lower than the course model's artificial:
 
@@ -560,7 +501,7 @@ Mounting an MT6701 on both the NEMA 17 motor shaft ($\theta_m$) and J1 output sh
 
 ## 4.1 Why a Single Output Encoder Has a Performance Limit
 
-Between the NEMA 17 and J1 platform is a 403 mm HTD 3M, 9 mm fiberglass timing belt, together with 3D-printed PET-CF/PC pulleys and a slotted printed motor mount.
+The preliminary NEMA 17-to-platform drive uses a 405 mm HTD 3M, 9 mm belt candidate (the listing describes rubber with reinforced nylon cords), together with 3D-printed PET-CF/PC pulleys and a slotted printed motor mount. The supplied URL identifies a 420 mm/140-tooth variant, so verify the selected 405 mm/135-tooth option before ordering.
 
 These components introduce finite torsional compliance:
 

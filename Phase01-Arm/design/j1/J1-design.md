@@ -96,7 +96,7 @@ The Hall home magnet is separate from the MT6701 encoder magnet. Keep the two ma
 
 ## 4. Belt Drive and Gear Reduction
 
-The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; this is not a catalog belt selection. See [J1 transmission requirements](../requirements/transmission-requirements.md) for the calculation and required verification. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
+The belt-driven architecture is preliminary. The current J1 layout uses candidate 20T and 120T HTD 3M pulleys (6:1), 9 mm belt width, and approximately 83 mm center distance. The calculated geometric pitch length is approximately 403 mm; the requested 405 mm, 135-tooth HTD 3M belt is a close Buy-Later candidate. The supplied product URL identifies a 420 mm, 140-tooth variant, so verify the selected variation before ordering. See [J1 transmission requirements](../requirements/transmission-requirements.md) for the calculation and required verification. Verify belt capacity, effective tooth engagement, pretension, and package fit before release.
 
 For J1, use a toothed synchronous belt drive in keeping with the preliminary system requirement. Do not finalize the belt profile or dimensions before checking the load and motor data.
 
@@ -108,7 +108,7 @@ For J1, use a toothed synchronous belt drive in keeping with the preliminary sys
 | **Belt width** | 9 mm candidate; capacity unverified |
 | **Reduction** | 20T:120T = 6:1 preliminary candidate |
 | **Pulley center distance** | Approximately 83 mm preliminary |
-| **Calculated belt pitch length** | Approximately 403 mm geometric estimate; choose available catalog belt with center distance |
+| **Calculated belt pitch length** | Approximately 403 mm geometric estimate; requested 405 mm belt candidate, with catalog variant and center distance to verify |
 | **Pulley material** | 3D-printed candidate; tooth, hub, and fatigue strength unverified |
 | **Tensioning** | Adjustable motor mount proposed; final range and pretension TBD |
 
@@ -295,13 +295,13 @@ This is the proposed direction to use when developing the initial CAD assembly.
 | **J1 encoder** | MT6701 |
 | **Encoder mounting** | Directly measuring J1 output shaft |
 | **Hall home reference** | Stationary Hall module and separate rotating magnet; polarity and electrical interface TBD |
-| **Belt** | HTD 3M, 9 mm candidate; capacity and availability unverified |
+| **Belt** | HTD 3M, 405 mm × 9 mm, 135-tooth Buy-Later candidate; supplied URL identifies 420 mm/140 teeth |
 | **Pulley arrangement** | 20T/120T, 6:1; approximately 83 mm center distance; geometric pitch length approximately 403 mm |
 | **Pulley material** | 3D-printed candidate; strength and wear unverified |
 | **Structural material** | PC / PET-CF |
 | **Motor orientation** | Vertical; shaft pointing down |
 | **Base** | Freestanding; footprint, material, and mounting interface TBD |
-| **Bearing support** | Central 6807 radial locator + 4 lower 6001 rollers + captured track/upper retainers; preliminary and unvalidated |
+| **Bearing support** | Central 6807 locator candidate + 8 peripheral 608-2RS rollers (4 lower, 4 upper) + captured track; load path unvalidated |
 | **Rotation target** | 350° total, nominally −175° to +175° |
 | **Overall reach** | Approximately 500 mm |
 | **Payload target** | 2 kg |
@@ -333,7 +333,7 @@ These are the items that should be resolved during CAD development rather than a
 1. **Base mounting plate:** Establish the overall footprint and mounting interface.
 2. **Bearing-supported J1 housing:** Model the central locator, peripheral rollers, captured track, and rotating platform as a preliminary load path.
 3. **NEMA 17 motor mounting:** Establish its orientation and service access in the J1 layout.
-4. **Belt and pulley assembly:** Model 20T/120T 6:1 and the approximately 403 mm geometric pitch length, then choose a catalog belt/center-distance combination after capacity checks.
+4. **Belt and pulley assembly:** Model 20T/120T 6:1 and the approximately 403 mm geometric pitch length; check the 405 mm belt candidate, confirm its catalog variation, and adjust center distance after capacity checks.
 5. **Encoder and home-reference assemblies:** Keep the MT6701 position magnet and Hall home magnet/sensor distinct; provide adjustment and electrical access.
 6. **Rotating upper structure:** Design the interface that connects J1 to the rest of the arm.
 7. **CAD validation:** Check clearances, interference, assembly access, rotation limits, and mounting.
