@@ -98,10 +98,10 @@ The proposed safety authority is hierarchical. None of the following responses i
 ### 1. Motion Core (Teensy 4.1)
 - **Step Generation:** Hardware-timer step generation is a target, not current functionality
 - **Buffering:** A motion buffer is proposed; capacity and behavior have not been implemented
-- **J1 sensors (design intent):** MT6701 measures output angle; a separate Hall sensor/magnet establishes the home reference. These are distinct functions.
+- **J1 design intent:** MT6701 measures output angle; a separate Hall sensor/magnet establishes the home reference. Mechanical hard stops constrain J1 to 350° total travel (nominally −175° to +175°); rehome after power loss and unwrap the MT6701 0°/360° transition.
 - **Other joint sensors:** Encoder assignments and interfaces remain to be verified; do not assume six AS5600 devices.
 
-The J1 Hall sensor is not a travel limit, hard stop, E-stop, or cable-winding safeguard. The candidate module's output circuit and polarity must be verified and interfaced safely with 3.3 V GPIO. No J1 pin assignment or active homing firmware integration exists yet; current ROS2 homing code is hardware-independent.
+The J1 Hall sensor is not a travel limit, hard stop, E-stop, or cable-winding safeguard. Software limits must be set inboard of the independent hard stops by a validated margin. The candidate module's output circuit and polarity must be verified and interfaced safely with 3.3 V GPIO. No J1 pin assignment or active homing firmware integration exists yet; current ROS2 homing code is hardware-independent.
 
 ### 2. Comms Bridge (ESP32-C3)
 - **Isolation:** A separate bridge is proposed; fault isolation has not been demonstrated

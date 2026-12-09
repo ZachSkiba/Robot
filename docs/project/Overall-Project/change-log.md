@@ -39,12 +39,12 @@
 
 ## J1 Hall-Effect Homing
 
-J1 uses a non-contact home reference: the Hall sensor is fixed to the stationary housing and a separate reference magnet is attached to the rotating platform. The MT6701 remains the primary output-position encoder; its encoder magnet is separate from the Hall reference magnet.
+J1 uses a non-contact home reference: the Hall sensor is fixed to the stationary housing and a separate reference magnet is attached to the rotating platform. The MT6701 measures output angle; its encoder magnet is separate from the Hall reference magnet. Rehome after power loss.
 
-The Hall event establishes home only. It is not a two-direction travel limit, hard stop, cable-winding safeguard, or E-stop. Software travel limits are separate and must remain disabled until a valid reference and the correct multi-turn branch are known.
+Mechanical hard stops constrain total travel to 350 degrees, nominally −175 to +175 degrees from calibrated home. Set software travel limits inboard of stop contact by a validated stopping-distance and tolerance margin. The Hall event establishes home only; it is not a travel limit, hard stop, cable-winding safeguard, or E-stop.
 
-The preliminary homing sequence uses a bounded search at configurable safe speed, stable input filtering, a controlled stop, and a bounded back-off/slow re-approach when repeatability testing supports it. Capture the MT6701 output angle at the reference and report failure explicitly on a missed/stuck signal, timeout, invalid encoder, or motion interruption.
+Use a bounded two-pass homing sequence: select a safe direction from the MT6701 angle and stored calibrated home offset, search at safe speed, stop on a debounced Hall detection, back off until release and clearance, approach slowly, and capture the MT6701 angle only after the stop is confirmed. Report failure explicitly on an unsafe path, missed/stuck signal, timeout, invalid or discontinuous encoder, or motion interruption. Calibrate Hall repeatability; a Hall sensor is not inherently more accurate than a microswitch.
 
-A single magnet produces an event every 360 degrees. With a 540-degree travel target and possible motion while power is off, one Hall event and a single-turn angle cannot identify the correct multi-turn branch from every arbitrary startup position. A safe known startup region/route, unique multi-turn reference, or other absolute multi-turn information is still required. Validate cable routing for the complete travel range.
+The 350-degree travel envelope is less than one revolution, so no additional multi-turn absolute sensor is required once the calibrated home offset is established and encoder continuity is maintained. Handle the MT6701's 0°/360° transition when tracking. Validate hard-stop strength, stopping margin, and cable routing across the full range.
 
 The HiLetgo 3144E/A3144 module listing is labeled 5 V, but its output stage, pull-up, polarity, and pinout are not verified. Do not connect it directly to a 3.3 V controller input until its actual circuit is checked and a 3.3 V-safe interface is selected. No J1 GPIO pin is assigned. The repository's software homing component is not connected to active J1 firmware or hardware.

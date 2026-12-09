@@ -186,12 +186,13 @@ Define preliminary operating conditions so motors, transmissions, bearings, and 
 | **Maximum allowable deflection** | 5 mm at TCP under rated static payload |
 | **Payload** | 2 kg |
 | **Maximum reach** | 500 mm |
-| **J1 rotation** | Up to $540^\circ$ of travel, subject to cable-management constraints |
+| **J1 rotation** | $350^\circ$ total travel, nominally $-175^\circ$ to $+175^\circ$ from calibrated home; mechanical hard stops required |
 | **Gripper** | Two-finger parallel gripper; gripping force and opening range TBD |
 
 * **Speed, acceleration, and duty cycle:** The $60^\circ/\text{s}$ speed limit comes from existing project assumptions. Acceleration and duty cycle are preliminary targets to check against motor torque-speed curves, driver limits, and motor thermal ratings.
 * **Reach and payload:** Use 2 kg at 500 mm reach (J1 axis to TCP) as the preliminary arm-level design case. This is a target to validate, not an established capability.
 * **Positioning accuracy:** Must account for encoder accuracy, belt backlash, and structural compliance—not encoder resolution alone. The $\pm 1^\circ$ requirement applies to the six positioning joints, not the gripper opening/closing mechanism.
+* **J1 homing and travel protection:** Use a stationary Hall sensor and rotating reference magnet as the homing reference, an MT6701 for output-angle measurement, and independent mechanical hard stops. Rehome after power loss; software limits must remain inboard of the hard stops by a validated stopping-distance and tolerance margin.
 * **Gripper performance:** Establish the required gripping force, finger travel, and payload retention method during gripper design. The NEMA 11 gripper motor must be evaluated against those requirements separately from the six arm-joint motors.
 
 #### 3.2 Expected Operating Configurations

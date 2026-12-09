@@ -15,7 +15,7 @@ The J1 assembly will be designed around the following targets:
 | :--- | :--- | :--- |
 | **Payload capacity** | 2 kg | Target; requires validation |
 | **Arm reach** | Approximately 500 mm | Preliminary requirement; requires validation |
-| **Rotation** | Up to 540° | Preferred, subject to cable routing |
+| **Rotation** | 350° total, nominally −175° to +175° from calibrated home | Mechanical hard stops required; stop design and cable routing require validation |
 | **Maximum joint speed** | $60^\circ/\text{s}$ | Preliminary system requirement |
 | **Angular acceleration** | $60^\circ/\text{s}^2$ | Preliminary system requirement |
 | **Expected duty cycle** | 25% intermittent | Preliminary target; thermal validation required |
@@ -88,7 +88,7 @@ Mounting the encoder directly on the J1 output shaft is the better choice when t
 
 Use the interface verified for the exact MT6701 breakout board; do not assume its interface, pinout, supply, or output mode from the sensor name alone. Confirm the selected mode's resolution and accuracy from the applicable datasheet. Nominal resolution is not the same as absolute accuracy.
 
-> **Important Distinction:** The MT6701 measures single-turn output angle; it does not establish a known multi-turn position after power loss. A separate Hall sensor and rotating reference magnet establish a home reference. Software travel limits apply only after homing and resolving the valid multi-turn branch. The Hall reference is not a travel limit, hard stop, cable-winding safeguard, or E-stop.
+> **Important Distinction:** The MT6701 measures single-turn output angle; a separate Hall sensor and rotating reference magnet establish home. J1 must rehome after power loss. The 350° mechanical travel envelope is less than one revolution, so a valid home offset and continuous encoder tracking identify position within that envelope. The Hall reference is not a travel limit, hard stop, cable-winding safeguard, or E-stop.
 
 The Hall home magnet is separate from the MT6701 encoder magnet. Keep the two magnetic sensing arrangements from interfering and verify both on the bench.
 
@@ -213,23 +213,13 @@ The motor should be supported through a rigid mounting interface rather than rel
 
 ## 7. Rotation Range and Homing
 
-The preferred rotation range is up to 540°.
+The J1 design target is **350° total travel**, nominally from −175° to +175° relative to the calibrated Hall home position. Positive mechanical hard stops on the stationary base and rotating platform shall enforce this envelope independently of software. Set normal software limits inboard of the hard stops by a validated stopping-distance and tolerance margin; do not use stop contact as routine motion control.
 
-However, this requires an important distinction:
+Use the MT6701 as the single-turn output-position encoder and a separate stationary Hall sensor with rotating reference magnet for homing. After power loss, start unhomed and perform a bounded two-pass homing sequence: search toward the Hall reference, stop on a debounced detection, back away until the sensor releases and clearance is reached, then approach slowly and capture the MT6701 angle after a confirmed stop. Re-approach speed, filtering, and homing travel limits require bench validation.
 
-> **Homing establishes the reference position; it does not eliminate cable winding.**
+Because 350° is less than 360°, no two positions in the permitted range differ by one complete encoder revolution. The controller must nevertheless unwrap the MT6701's 0°/360° transition between consecutive samples, reject implausible jumps, and invalidate tracking if continuity is lost. No separate multi-turn absolute sensor is required for this bounded range, but the Hall sensor does not protect against a failed stop or unsafe cable routing.
 
-A correct homing sequence can establish the initial position and allow the controller to track movement beyond one revolution. The encoder and control system must also correctly track the multi-turn position.
-
-### Requirements for a 540° Range
-* Use the MT6701 for instantaneous single-turn output angle and a separate Hall sensor/magnet for the home-reference event.
-* Home through a bounded, filtered search with explicit failure reporting; re-approach only if supported by repeatability tests.
-* Resolve the multi-turn branch before enabling software travel limits.
-* Provide adequate cable slack and a controlled cable-routing loop.
-
-A single reference magnet is encountered every 360 degrees. Because J1 may move while unpowered, one Hall event and a single-turn encoder cannot determine the correct multi-turn branch from every arbitrary startup position. Establish a safe startup region/known homing route, add a unique multi-turn reference, or provide other absolute multi-turn sensing. Validate cables throughout the 540-degree range; the Hall sensor does not prevent cable winding or provide physical overtravel protection.
-
-I would design the mechanical assembly to accommodate 540° if practical, but I would not make that a condition for the first successful prototype.
+Route and validate cables over the full mechanical range. Mechanical stops, software limits, Hall homing, E-stop, and watchdog protection are separate functions.
 
 ---
 
@@ -312,7 +302,7 @@ This is the proposed direction to use when developing the initial CAD assembly.
 | **Motor orientation** | Vertical; shaft pointing down |
 | **Base** | Freestanding; footprint, material, and mounting interface TBD |
 | **Bearing support** | Central 6807 radial locator + 4 lower 6001 rollers + captured track/upper retainers; preliminary and unvalidated |
-| **Rotation target** | Up to 540° |
+| **Rotation target** | 350° total, nominally −175° to +175° |
 | **Overall reach** | Approximately 500 mm |
 | **Payload target** | 2 kg |
 | **Manufacturing** | Predominantly 3D printed |
@@ -330,9 +320,9 @@ These are the items that should be resolved during CAD development rather than a
 3. **Belt system:** Select a catalog belt with the adjustable center distance; verify tension, wrap, capacity, and tooth loading.
 4. **Motor feasibility:** Obtain torque-speed data applicable at 60 RPM and the actual driver/supply conditions.
 5. **Hall/encoder interface:** Confirm magnets, air gaps, sensor electrical behavior/polarity, and 3.3 V-safe wiring.
-6. **Multi-turn homing:** Resolve branch ambiguity and establish safe startup behavior after power loss.
+6. **Homing and travel protection:** Finalize the two-pass Hall homing profile, calibrate the reference, and design/validate hard stops and inboard software limits.
 7. **Base and mounting:** Finalize freestanding footprint, material, interface, and stability.
-8. **Cable management:** Physically validate the full 540-degree path.
+8. **Cable management:** Physically validate the full 350-degree path and clearances at both hard stops.
 9. **Structural validation:** Evaluate printed-part stress, deflection, creep, wear, and manufacturing orientation.
 10. **Payload validation:** Reconcile the complete arm's CAD mass distribution and joint loads.
 

@@ -9,6 +9,7 @@ namespace
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kTwoPi = 2.0 * kPi;
+constexpr double kMaxJ1HomingTravelRad = 350.0 * kPi / 180.0;
 
 double wrapped_delta(double current_rad, double previous_rad)
 {
@@ -204,6 +205,7 @@ bool J1Homing::configuration_is_valid() const
          config_.max_backoff_travel_rad > config_.backoff_clearance_rad &&
          std::isfinite(config_.max_total_travel_rad) &&
          config_.max_total_travel_rad >= config_.max_backoff_travel_rad &&
+         config_.max_total_travel_rad <= kMaxJ1HomingTravelRad &&
          std::isfinite(config_.max_encoder_delta_per_sample_rad) &&
          config_.max_encoder_delta_per_sample_rad > 0.0 &&
          config_.max_encoder_delta_per_sample_rad <= kPi &&

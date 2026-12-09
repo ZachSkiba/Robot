@@ -18,7 +18,7 @@ The envelope defines the space available for the J1 mechanism. It does not mean 
 | **Maximum reach from J1** | Approximately 500 mm |
 | **Payload** | 2 kg |
 | **J1 axis** | Vertical |
-| **Preferred J1 travel** | $540^\circ$ |
+| **J1 travel** | $350^\circ$ total, nominally $-175^\circ$ to $+175^\circ$ from calibrated home |
 | **Maximum output speed** | 10 RPM |
 | **Output acceleration** | $1.047\text{ rad/s}^2$ |
 | **J1 motor** | STEPPERONLINE 17HS19-2004S NEMA 17 candidate; $42 \times 42 \times 47\text{ mm}$, approximately 390 g |
@@ -139,16 +139,17 @@ The encoder should be located where the motor pulley and belt cannot interfere w
 
 #### 10.9 Cable Routing and Rotation
 
-The preferred J1 travel is $540^\circ$, so cable routing must accommodate more than one complete revolution.
+J1 travel is limited to $350^\circ$ total, nominally $-175^\circ$ to $+175^\circ$ from calibrated home. Cable routing must accommodate this complete range without stretching, pinching, or contacting the transmission or hard stops.
 
 The preliminary design will provide:
 * A central or protected cable passage.
 * A controlled cable loop with sufficient slack.
-* Separate software travel limits, enabled only after a valid home reference.
+* Software travel limits set inboard of the hard-stop contact points by a validated stopping-distance and tolerance margin.
 * A Hall home-reference sensor and rotating magnet; this sensor is not a travel limit or hard stop.
+* Positive mechanical hard stops on the stationary base and rotating platform at the nominal travel endpoints.
 * Clearance between moving cables and the belt transmission.
 
-A $540^\circ$ rotation target is not automatically safe for cables. The cable loop must be physically checked through the complete travel range. A single magnet produces a reference event every $360^\circ$ and cannot, by itself, identify which multi-turn branch the joint occupies after power loss; the startup-safe region and permitted homing path remain unresolved. Continuous rotation would require a different solution, such as a slip ring.
+The Hall sensor is the home reference; the MT6701 measures output angle. The controller must rehome after power loss and correctly unwrap the encoder's 0°/360° transition. Since the total travel is less than 360°, the allowed position range has no repeated single-turn angle. The Hall sensor does not replace hard stops, E-stop, watchdog, or cable protection.
 
 #### 10.10 Preliminary Design Envelope Summary
 
@@ -179,7 +180,9 @@ In the status column, “preliminary” and “candidate” describe the current
 | **Belt location** | Inside J1 housing | Preliminary layout |
 | **Encoder** | MT6701 | Preferred J1 output-encoder candidate |
 | **Encoder location** | Coaxial with output shaft | Preferred mounting concept |
-| **Cable routing** | Protected passage and controlled loop | Requires validation |
+| **J1 travel** | $350^\circ$ total, nominally $-175^\circ$ to $+175^\circ$ | Mechanical stops and usable software margin require validation |
+| **Mechanical hard stops** | Base-to-platform stops at both travel endpoints | Geometry, strength, and stopping margin require validation |
+| **Cable routing** | Protected passage and controlled loop for full travel | Requires validation |
 | **Base mounting configuration** | Freestanding; final base footprint and mounting interface TBD | Requires stability and mounting validation |
 
 #### 10.11 Initial CAD Layout
@@ -199,7 +202,7 @@ The first CAD model should contain simplified component envelopes rather than de
 7. Top mounting flange ($\varnothing 70\text{ mm}$).
 8. MT6701 PCB and magnet envelopes.
 9. Stationary Hall sensor, rotating reference magnet, and non-interfering detection clearance.
-10. Cable passage and rotation-clearance envelope for the full 540-degree target.
+10. Cable passage, hard-stop geometry, and rotation-clearance envelope for the full 350-degree range.
 
 ---
 
@@ -207,7 +210,7 @@ The first CAD model should contain simplified component envelopes rather than de
 
 The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) candidate HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the 9 mm belt width is only a candidate, and the geometric belt pitch length is approximately 403 mm at an 83 mm center distance.
 
-Remaining validation items include bearing and track reactions, printed-part stresses and deflection, base stability, belt/tooth capacity and availability, motor torque at 60 RPM under the actual driver/supply conditions, cable safety through 540 degrees, Hall/encoder integration, and CAD/physical validation. The available NEMA 17 curve begins at 90 RPM and therefore does not verify torque at the 60 RPM required for 10 RPM J1 output.
+Remaining validation items include bearing and track reactions, printed-part stresses and deflection, base stability, belt/tooth capacity and availability, motor torque at 60 RPM under the actual driver/supply conditions, hard-stop strength and stopping margin, cable safety through 350 degrees, Hall/encoder integration, and CAD/physical validation. The available NEMA 17 curve begins at 90 RPM and therefore does not verify torque at the 60 RPM required for 10 RPM J1 output.
 
 **Next:** Step 11 — Validate the preliminary output-support concept and establish its load path. Do not treat the bearing layout, printed locating structure, or base as finalized.
 
@@ -599,7 +602,7 @@ The bracket should be modeled as a separate component so its geometry can be rev
 
 ### Step 14. Design the Encoder Mounting System
 
-**Objective:** Design the mounting, alignment, and homing/limit provisions for the MT6701 magnetic rotary encoder on J1 to measure actual output angle reliably and establish a repeatable reference position.
+**Objective:** Design the MT6701 output-angle mounting, separate Hall home reference, two-pass homing provisions, and mechanical hard stops for J1.
 
 ---
 
@@ -667,11 +670,11 @@ The final magnet dimensions and air gap will be selected after identifying the e
 
 #### 14.5. Hall-Effect Home Reference
 
-Use a non-contact Hall sensor fixed to the stationary J1 housing and a separate reference magnet attached to the rotating J1 platform. The magnet/sensor pair must remain mechanically clear throughout rotation. The Hall event establishes a repeatable reference; the coaxial MT6701 remains the separate primary output-position sensor.
+Use a non-contact Hall sensor fixed to the stationary J1 housing and a separate reference magnet attached to the rotating J1 platform. The magnet/sensor pair must remain mechanically clear throughout rotation. The Hall sensor is the primary homing reference; the coaxial MT6701 remains the separate output-position sensor.
 
-The homing controller must use a bounded, configurable search speed and travel/time limit, stable input filtering, controlled stopping, and explicit success/failure reporting. If repeatability testing supports it, use a bounded back-off and slow re-approach before capturing the MT6701 angle as the reference. Fail rather than report success when the event is missed, the input remains active through back-off, the encoder is invalid, or E-stop/watchdog interruption occurs. Sensor edge polarity must be configurable until the actual module behavior is verified.
+The homing controller must use a bounded, configurable search speed and travel/time limit, stable input filtering, controlled stopping, and explicit success/failure reporting. Use a two-pass sequence: detect the Hall reference, stop, back away until the sensor releases and clearance is reached, then approach slowly and capture the MT6701 angle after the stop is confirmed. Fail rather than report success when the event is missed, the input remains active through back-off, the encoder is invalid, or E-stop/watchdog interruption occurs. Sensor edge polarity must be configurable until the actual module behavior is verified. Rehome after power loss.
 
-A single magnet produces one reference event per revolution. The MT6701 gives instantaneous single-turn angle, not absolute multi-turn position. Because J1 may move while unpowered and the travel target is 540 degrees, a single home event cannot identify the correct multi-turn branch from an arbitrary unknown startup position. Define a safe startup region/known homing direction, use a unique multi-turn reference, or provide other absolute multi-turn information before enabling unrestricted travel. Do not treat the Hall event as a hard stop, travel limit, or cable-winding protection.
+Mechanical hard stops shall constrain total travel to 350 degrees, nominally −175 to +175 degrees from calibrated home. Since this range is less than one revolution, each permitted position maps to a unique MT6701 single-turn angle relative to the calibrated home offset. The controller must unwrap the 0°/360° transition between samples and stop normal motion at software limits set inboard of the hard stops. The Hall sensor is not a hard stop, software limit, E-stop, or cable-winding protection.
 
 ---
 
@@ -716,11 +719,12 @@ The initial CAD model should include:
 6. A protective encoder cover.
 7. A stationary Hall sensor and bracket.
 8. A separate rotating home-reference magnet and non-contact clearance envelope.
-9. Cable-routing provisions for the encoder, Hall sensor, and full 540-degree rotation range.
+9. Mechanical hard stops at the nominal −175° and +175° endpoints, designed for credible overtravel loads.
+10. Cable-routing provisions for the encoder, Hall sensor, and full 350-degree rotation range.
 
 The encoder should be modeled as a separate assembly so its position can be adjusted without redesigning the main output shaft or housing.
 
-**Design decision:** Use an MT6701 mounted coaxially with the J1 output and a separate Hall sensor/magnet pair for home reference. The MT6701 magnet rotates with the output; both sensor PCBs remain stationary. Do not include a J1 microswitch, switch actuator, or mechanical homing cam.
+**Design decision:** Use an MT6701 mounted coaxially with the J1 output, a separate Hall sensor/magnet pair for home reference, and mechanical hard stops limiting total travel to 350 degrees. The MT6701 magnet rotates with the output; both sensor PCBs remain stationary. Do not include a J1 microswitch, switch actuator, or mechanical homing cam.
 
 The exact magnets, breakout boards, air gaps, Hall sensor polarity, safe electrical interface, and detection positions remain to be established and bench-verified.
 
@@ -735,15 +739,17 @@ Before finalizing the encoder mounting system, verify:
 * The magnet holder cannot loosen during repeated rotation.
 * The sensor bracket maintains alignment under vibration.
 * The encoder wiring does not interfere with the rotating assembly.
-* The sensor produces a consistent angle measurement throughout the intended travel.
-* The Hall sensor reliably detects the reference magnet through the complete speed/air-gap tolerance range.
-* No magnet/sensor/bracket contact or interference occurs over full rotation.
+* The sensor produces a consistent angle measurement throughout the 350-degree range, including the 0°/360° transition.
+* The Hall sensor reliably detects the reference magnet through the complete speed/air-gap tolerance range and gives repeatable home readings with the selected approach direction.
+* Hard stops restrict travel to the nominal −175° and +175° endpoints and withstand the credible overtravel loads without loosening or damaging the assembly.
+* Software limits stop motion inboard of hard-stop contact by the validated stopping-distance and tolerance margin.
+* No magnet/sensor/bracket contact or interference occurs over the full travel.
 * Electrical levels and active polarity are verified before connection to the controller.
 * Filtering rejects brief noise without missing valid transitions at homing speed.
 * Homing fails safely on missed/stuck-active sensor, timeout, invalid encoder, or E-stop/watchdog interruption.
-* Repeated detections at each revolution do not reset or alias the multi-turn position.
+* The homing sequence remains bounded and succeeds only after a confirmed stop and encoder-reference capture.
 
-> **Important Travel-Control Distinction:** The Hall sensor establishes a reference only. Software travel limits are permitted only after a valid reference and known multi-turn branch; they are distinct from the Hall sensor, E-stop/watchdog, and any separately designed physical overtravel protection. The cable loop must be physically validated throughout the full travel range. The Hall sensor does not prevent cable winding or provide physical overtravel protection.
+> **Important Travel-Control Distinction:** The Hall sensor establishes a reference only. Software travel limits are enabled only after a valid reference and are set inboard of independent mechanical hard stops. Both remain distinct from the E-stop/watchdog. Validate the cable loop throughout the full travel range; neither the Hall sensor nor software limits physically prevent overtravel or cable damage.
 
 ### Step 15. Design the Structural Components
 

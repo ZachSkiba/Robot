@@ -21,7 +21,7 @@ Printed polymers are anisotropic and can creep or fail between layers. A generic
 
 ## 3. Verify the complete assembly
 
-Check clearances, belt and pulley alignment, bearing retention, encoder and Hall-sensor mounting, cable routing through the intended J1 travel, assembly access, and fastener engagement. Keep the MT6701 output-position encoder separate in function from the Hall home reference.
+Check clearances, belt and pulley alignment, bearing retention, encoder and Hall-sensor mounting, cable routing through the full 350° J1 travel, and assembly access. Model mechanical hard stops at nominal −175° and +175°, confirm their strength and clearance, and preserve a validated stopping margin for software limits. Keep the MT6701 output-position encoder separate in function from the Hall home reference.
 
 ## 4. Prototype and validate
 

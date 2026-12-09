@@ -305,7 +305,7 @@ On any violation → disable joint, set fault flag, require manual reset.
 
 - **Watchdog:** Disables motor enables if firmware hangs.  
 - **Comm timeout (20 ms):** Disables motors.  
-- **J1 reference and travel limits:** Hall sensor establishes home only; enforce J1 software travel limits only after a valid reference and resolved multi-turn branch. This sensor is not a hard limit or E-stop. Other joints require their own documented reference/limit strategy.
+- **J1 reference and travel limits:** Rehome after power loss using a bounded two-pass Hall search, back-off, and slow re-approach; select a safe homing direction from the MT6701 angle and stored calibrated home offset. Capture the reference only after a confirmed stop. Unwrap the encoder's 0°/360° transition and invalidate tracking on discontinuity. Enforce software limits only after successful homing and set them inboard of the independent hard stops limiting total travel to 350° (nominally −175° to +175°). The Hall sensor is not a hard stop or E-stop. Other joints require their own documented reference/limit strategy.
 - **Fault state machine:** Fault → latched disable → manual reset.
 
 ---
@@ -315,7 +315,7 @@ On any violation → disable joint, set fault flag, require manual reset.
 1. Power off. Wire motor driver, MT6701, Hall sensor through a verified 3.3 V-safe interface, and E-Stop relay. Verify wiring and fuses; do not assume the candidate Hall module's output stage or pinout.
 2. Power on (no motor enabled). Verify MCU boots and sends heartbeat.  
 3. Check encoder readings: run raw monitor at low speed; verify monotonic motion and no jumps.  
-4. J1 homing: run a bounded, filtered Hall search; stop safely, back off and re-approach only if configured, then establish the reference from the MT6701 output angle. Explicitly fail on missed/stuck sensor, timeout, invalid encoder, or interruption. Do not enable software travel limits until the multi-turn branch is known. Other joints use their separately defined homing method.
+4. J1 homing: rehome after power loss using the MT6701 angle and stored calibrated home offset to choose a safe direction, then run a bounded, filtered Hall search; stop, back off until sensor release and clearance, then re-approach slowly and establish the reference from the MT6701 output angle after a confirmed stop. Explicitly fail on an unsafe homing path, missed/stuck sensor, timeout, invalid/discontinuous encoder, or interruption. Enable software travel limits only after homing and set them inboard of the hard stops. Verify encoder rollover handling, hard-stop clearance/strength, and cable routing through the 350° range. Other joints use their separately defined homing method.
 5. Enable motor at very low gain: Kp small, Ki=0, Kd=0. Apply small step (few degrees) at low velocity. Observe.  
 6. Increase Kp until light oscillation, then reduce 20–30%. Record value.  
 7. Increase Kd until oscillation gone. Record value.  

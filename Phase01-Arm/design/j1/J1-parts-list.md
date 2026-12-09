@@ -104,6 +104,7 @@ These are not necessarily separate part files, but they must be addressed in the
 | **Roller count** | Number, angular spacing, and load distribution |
 | **Roller axles** | Diameter, support method, bending strength, and retention |
 | **Raceway** | Geometry, contact surface, wear, and alignment |
+| **Mechanical hard stops** | Base-to-platform stop geometry at nominal −175° and +175°; strength, attachment, and software stopping margin |
 | **Output pulley attachment** | How torque transfers into the rotating platform |
 | **Arm interface** | Bolt pattern, dimensions, and load transfer |
 | **Motor adjustment** | How belt tension is set and maintained |

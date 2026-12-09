@@ -214,7 +214,7 @@ Use the MT6701 as the preliminary encoder choice:
 * Sensor PCB mounted to the stationary housing
 * Encoder positioned coaxially with the output shaft
 
-This measures actual joint output position rather than only motor rotation. Provide mounting provisions for the separate Hall home sensor and reference magnet. Specify any J1 travel-limit or physical overtravel protection separately; the current J1 design does not select a mechanical homing or limit switch.
+This measures actual joint output position rather than only motor rotation. Provide mounting provisions for the separate Hall home sensor and reference magnet, and add independent mechanical hard stops for 350° total travel (nominally −175° to +175°). J1 homing uses the Hall reference, not a mechanical switch; set software limits inboard of the hard stops.
 
 ### Step 15. Design the Structural Components
 Develop the CAD geometry for:
@@ -279,7 +279,7 @@ Use CAD interference checks and appropriate stress/deflection analysis where use
 
 ### Step 19. Review Unresolved Design Decisions
 Before releasing the design, document any remaining assumptions or limitations. For example:
-* Whether the 540° travel requirement is feasible with the cable arrangement
+* Whether cable routing, hard-stop strength, and stopping margins are adequate throughout the specified 350° travel
 * Whether the selected belt has sufficient torque capacity
 * Whether printed pulleys are suitable or should be replaced with aluminum
 * Whether the wood mounting fixture is adequate for the planned prototype testing

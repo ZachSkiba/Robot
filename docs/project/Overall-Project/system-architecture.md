@@ -16,7 +16,7 @@ The repository is in early development. The ROS 2 `robot_control` package contai
 | Update Rate | 1 kHz is a target requiring measurement; no motion loop or pulse engine is implemented |
 | Latency Model | USB is the proposed command path; Wi-Fi is intended for noncritical telemetry only |
 | Safety System | E-stop, watchdog, and firmware limits are design requirements, not verified protections |
-| Sensors | J1: MT6701 primary output-position encoder + separate Hall home reference; not integrated. Other joint interfaces TBD |
+| Sensors | J1: MT6701 output-position encoder + separate Hall home reference; both not integrated. Mechanical hard stops limit J1 to 350° total travel |
 | Motion Profile | Trapezoidal profile is a proposed initial approach; S-curve is a future option |
 | Payload | 2.0 kg preliminary target; feasibility not established |
 
@@ -74,7 +74,9 @@ This defines the path from “Moving” → “Research Grade.”
 - Test buffering, timing, and underrun behavior before relying on them
 - Demonstrate that host, telemetry, and sensor activity cannot violate pulse timing
 - The intended controller would enforce verified velocity, acceleration, and software limits after valid referencing; this is not implemented
-- J1 Hall input establishes a home reference only; it is separate from the MT6701 output angle, software travel limits, E-stop, and watchdog
+- J1 uses a bounded two-pass Hall homing sequence and must rehome after power loss; the MT6701 0°/360° transition must be unwrapped while tracking
+- J1 hard stops independently limit travel to nominally −175° to +175°; software limits must remain inboard by a validated stopping-distance margin
+- The Hall input establishes home only; it is separate from the MT6701 output angle, software travel limits, hard stops, E-stop, and watchdog
 
 **Potential analysis outputs (not implemented):**
 - Acceptable jerk proxy (from step timing variance)  
@@ -92,7 +94,7 @@ This defines the path from “Moving” → “Research Grade.”
 
 ### 2. Sensor Strategy (Encoders)
 
-**J1 design direction:** MT6701 is the primary output-position encoder; a separate Hall sensor and rotating magnet provide a home-reference event. Neither is integrated. Verify the exact breakout interfaces, supply, pinout, Hall output circuit, and 3.3 V-safe input before wiring. Do not assume the MT6701 uses I²C or that all joints use the same encoder. Other joint encoder assignments remain TBD.
+**J1 design direction:** MT6701 measures output angle; a separate Hall sensor and rotating magnet provide the primary home reference. Independent mechanical hard stops constrain total travel to 350° (nominally −175° to +175°), and the controller rehomes after power loss. Verify the exact breakout interfaces, supply, pinout, Hall output circuit, and 3.3 V-safe input before wiring. Do not assume the MT6701 uses I²C or that all joints use the same encoder. Other joint encoder assignments remain TBD.
 
 **Implementation status:** A hardware-independent J1 homing state machine and unit tests exist in `src/robot_control`. They do not read a physical Hall input or MT6701 and do not command a motor.
 

@@ -72,20 +72,23 @@ The earlier architecture proposed distributed AS5600 encoders over I²C. J1 now 
 - If an I²C interface and long run are selected, validate bus capacitance and signal integrity; consider a suitable extender only after confirming compatibility.
 - Begin at a conservative clock rate and verify signal integrity on the assembled wiring.
 
-### 2.2 J1 Hall Electrical Interface and Multi-Turn Homing
+### 2.2 J1 Hall Interface, Homing, and Mechanical Stops
 
 **Risk:**  
-The candidate HiLetgo A3144 module listing is labeled 5 V, but its output stage, pull-up, pinout, and active polarity are not verified. J1's single magnet produces a reference every 360 degrees, while the MT6701 provides single-turn angle only.
+The candidate HiLetgo A3144 module listing is labeled 5 V, but its output stage, pull-up, pinout, and active polarity are not verified. Hall repeatability depends on magnet orientation, air gap, threshold, approach direction, and mounting stiffness. The proposed hard stops and their attachments are not yet designed or validated.
 
 **Impact:**
 - An unverified module output could expose a 3.3 V controller input to an unsafe voltage.
-- After power loss, one Hall event and a single-turn angle may not identify the correct branch of the 540-degree travel range.
+- Poor sensor or stop design could cause failed homing, inaccurate zeroing, or mechanical damage during overtravel.
+- Inadequate software stopping margin could cause routine contact with the hard stops.
 
 **Mitigation:**
 - Verify the actual module circuit and use a 3.3 V-safe electrical interface; configure polarity from bench measurements.
-- Bound homing by time/travel and fail explicitly on missed/stuck signals or invalid encoder data.
-- Resolve startup/multi-turn ambiguity with a safe known homing route, unique reference, or absolute multi-turn information before enabling software travel limits.
-- Keep Hall homing separate from physical overtravel protection, E-stop, watchdog, and cable management.
+- Calibrate Hall repeatability experimentally using the selected approach direction and verify the full two-pass homing sequence.
+- Mechanically constrain total travel to 350° (nominally −175° to +175°), validate stop strength, and set software limits inboard by the measured stopping-distance and tolerance margin.
+- Use the calibrated home offset with the absolute MT6701 reading to select a safe homing direction after power loss; do not make a blind fixed-direction sweep that could reach a hard stop.
+- Rehome after power loss; unwrap the MT6701 0°/360° transition and invalidate tracking on encoder discontinuity.
+- Keep Hall homing separate from hard stops, E-stop, watchdog, and cable management.
 
 ---
 

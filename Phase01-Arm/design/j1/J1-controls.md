@@ -81,17 +81,21 @@ Because J1 uses rubber-sealed 6807-2RS and 6001-2RS rollers running on a 3D-prin
 
 Without velocity-sign Coulomb feedforward and clamped integral anti-windup, J1 may exhibit stick-slip hunting around the target.
 
-### 6. Multi-Turn Unwrapping and Safe Homing (540° Travel)
+### 6. Encoder Rollover, Safe Homing, and J1 Travel Limits
 
-The MT6701 is a single-turn absolute sensor (0–360°).
-
-The single Hall magnet triggers once per 360°.
+J1 uses a single-turn MT6701 output encoder and a separate Hall sensor/magnet home reference. Mechanical hard stops limit total J1 travel to 350° (nominally −175° to +175° from calibrated home). Rehome after power loss; do not enable normal motion or software limits until homing succeeds.
 
 Software requirements:
 
-- Continuously unwrap MT6701 rollovers.
+- Unwrap the MT6701 0°/360° transition using signed deltas between consecutive samples.
+- Reject implausible encoder jumps and invalidate the home reference if tracking continuity is lost.
+- Enforce software travel limits inboard of the hard stops by the validated stopping-distance and tolerance margin.
+- Use the absolute encoder reading and calibrated home offset to select a homing direction toward the Hall reference without crossing the nearer hard stop; fail closed if a safe path cannot be established.
+- Bound homing by the available safe path and timeout. The homing utility rejects travel budgets above 350°, but a global travel cap alone does not guarantee clearance from a hard stop.
+- Use a two-pass Hall homing sequence: stop on first detection, back off until release and clearance, then approach slowly and capture the MT6701 reference after a confirmed stop.
+- Report homing faults explicitly; never treat the Hall event as a hard stop or E-stop.
 - Verify the 3.3 V-safe logic interface for the 5 V HiLetgo 3144E/A3144 Hall module.
-- Establish a known startup region or multi-turn branch check before enabling ±270° (540°) travel limits.
+- Verify hard-stop strength, Hall repeatability, homing stopping distance, cable clearance, and the final software-limit margin on hardware.
 
 ### 7. Hardware Fail-Safes
 

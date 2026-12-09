@@ -10,6 +10,7 @@ namespace
 
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kTwoPi = 2.0 * kPi;
+constexpr double kJ1MaxTravelRad = 175.0 * kPi / 180.0;
 const std::chrono::milliseconds kSamplePeriod{100};
 
 robot_control::J1HomingConfig make_config()
@@ -21,7 +22,7 @@ robot_control::J1HomingConfig make_config()
   config.approach_speed_rad_s = 0.02;
   config.backoff_clearance_rad = 0.05;
   config.max_backoff_travel_rad = 0.3;
-  config.max_total_travel_rad = 7.0;
+  config.max_total_travel_rad = 2.0 * kJ1MaxTravelRad;
   config.max_encoder_delta_per_sample_rad = 0.2;
   config.stable_samples = 3;
   config.timeout = std::chrono::seconds{20};
@@ -123,6 +124,20 @@ TEST(J1HomingTest, RequiresExplicitSensorPolarity)
   EXPECT_TRUE(output.request_controlled_stop);
 }
 
+TEST(J1HomingTest, RejectsHomingTravelBudgetBeyondMechanicalRange)
+{
+  auto config = make_config();
+  config.max_total_travel_rad = kTwoPi;
+  robot_control::J1Homing homing(config);
+  homing.start({});
+
+  const auto output = homing.update({}, true, 0.0, true, true, true);
+
+  EXPECT_EQ(output.state, robot_control::J1HomingState::Failed);
+  EXPECT_EQ(output.failure, robot_control::J1HomingFailure::InvalidConfiguration);
+  EXPECT_TRUE(output.request_controlled_stop);
+}
+
 TEST(J1HomingTest, SearchesDebouncesBacksOffAndCapturesEncoderReference)
 {
   HomingHarness harness;
@@ -196,7 +211,7 @@ TEST(J1HomingTest, FailsIfSensorRemainsActiveDuringBackoff)
 {
   HomingHarness harness;
   harness.config.max_backoff_travel_rad = 0.15;
-  harness.config.max_total_travel_rad = 7.0;
+  harness.config.max_total_travel_rad = 2.0 * kJ1MaxTravelRad;
   harness.homing = robot_control::J1Homing(harness.config);
   harness.homing.start(harness.now);
 
@@ -284,16 +299,20 @@ TEST(J1PositionTrackerTest, InvalidEncoderContinuityRequiresRehoming)
   EXPECT_FALSE(tracker.target_within_limits(0.0, -1.0, 1.0));
 }
 
-TEST(J1PositionTrackerTest, TracksMultipleTurnsAcrossRepeatedEncoderWraps)
+TEST(J1PositionTrackerTest, TracksEncoderRolloverWithinJ1TravelLimits)
 {
   robot_control::J1PositionTracker tracker{0.2};
-  ASSERT_TRUE(tracker.establish_home_reference(0.5));
+  ASSERT_TRUE(tracker.establish_home_reference(6.2));
 
-  double angle = 0.5;
-  for (int sample = 0; sample < 70; ++sample) {
-    angle = std::fmod(angle + 0.1, kTwoPi);
-    ASSERT_TRUE(tracker.update(angle));
-  }
+  const double minimum_rad = -kJ1MaxTravelRad;
+  const double maximum_rad = kJ1MaxTravelRad;
+  ASSERT_TRUE(tracker.update(0.1));
+  EXPECT_NEAR(tracker.position_from_home_rad(), 0.1 + (kTwoPi - 6.2), 1e-12);
+  EXPECT_TRUE(tracker.target_within_limits(
+      tracker.position_from_home_rad(), minimum_rad, maximum_rad));
+  EXPECT_FALSE(tracker.target_within_limits(
+      maximum_rad + 0.01, minimum_rad, maximum_rad));
 
-  EXPECT_NEAR(tracker.position_from_home_rad(), 7.0, 1e-10);
+  ASSERT_TRUE(tracker.update(6.2));
+  EXPECT_NEAR(tracker.position_from_home_rad(), 0.0, 1e-12);
 }

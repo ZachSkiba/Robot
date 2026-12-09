@@ -101,7 +101,7 @@
 
 **Nicholas**
 - Mount the J1 Hall sensor and rotating reference magnet; use separately specified limit hardware for other joints if required
-- Test mechanical stops
+- Design and test J1 hard stops for 350° total travel, nominally −175° to +175°
 - Verify no self-collisions
 
 **Zach**
@@ -110,8 +110,8 @@
 - Log homing data
 
 **Interaction**
-- Keep the J1 Hall home reference separate from software travel limits and any physical overtravel protection
-- Repeat homing multiple times to verify repeatability
+- Keep the J1 Hall home reference separate from software travel limits, mechanical hard stops, and E-stop protection
+- Rehome after power loss; repeat the two-pass homing cycle to verify calibrated repeatability
 
 ---
 
