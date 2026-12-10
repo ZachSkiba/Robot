@@ -74,7 +74,7 @@ Proposed orientation:
 * Small drive pulley (20T) attached to the motor shaft.
 * Larger driven pulley (120T) attached to the output shaft or its supported hub.
 
-The motor should be mounted on an adjustable bracket to permit belt installation, alignment, and tension adjustment. Use approximately 83 mm as the initial motor-axis center distance. For the 20T/120T HTD 3M pitch diameters, the open-belt geometric pitch length is approximately 403 mm at exactly 83 mm center distance (approximately 403 mm at 82.7 mm as well). A 405 mm/135-tooth belt is the requested Buy-Later candidate, but the supplied product URL identifies a 420 mm/140-tooth variation. Confirm the selected size and adjust center distance together; the geometry and belt capacity still require verification.
+The motor should be mounted on a slotted motor bracket for coarse adjustment, belt installation, and tension. The selected catalog belt is Gates 405-3M-09, 405 mm pitch length and 9 mm wide, with 135 teeth. A belt tensioner is also planned: an idler pulley in a pocket in the housing provides fine tension adjustment. The idler diameter, center coordinates, smooth-back or toothed-side contact, locking method, and final three-pulley path are not defined. The 405 mm belt corresponds to a center distance of about 83.92 mm for a two-pulley layout only; the value is not automatically correct after adding an idler. The approximately 403.47 mm length is the geometric pitch length at C = 83.00 mm for screening. Belt tooth-load capacity remains to be checked against the manufacturer's tables.
 
 #### 10.5 Maximum Assembly Height
 
@@ -106,14 +106,14 @@ Initial CAD assumption: Use a circular flange approximately 70 mm in diameter. T
 
 #### 10.7 Belt and Pulley Packaging
 
-The preliminary J1 transmission uses a 6:1 synchronous belt reduction (retaining 6:1 rather than 5:1). A 20-tooth motor pulley drives a 120-tooth output pulley, providing the required reduction while keeping the motor pulley compact. With a 3 mm belt pitch, the calculated pulley pitch diameters are approximately 19.10 mm and 114.59 mm, respectively. At the target output speed of 10 RPM, the motor operates at approximately 60 RPM. Producing the estimated $1.52\text{ N}\cdot\text{m}$ output design torque requires approximately $0.281\text{ N}\cdot\text{m}$ of motor torque, assuming 90% transmission efficiency.
+The preliminary J1 transmission uses a 6:1 synchronous belt reduction. A 20-tooth motor pulley drives a 120-tooth output pulley, providing the required reduction while keeping the motor pulley compact. With a 3 mm belt pitch, the calculated pulley pitch diameters are approximately 19.10 mm and 114.59 mm, respectively. At the target output speed of 10 RPM, the motor operates at approximately 60 RPM. The output torque sizing estimate is $1.52\text{ N}\cdot\text{m}=1.5\times1.10\times0.9232\text{ N}\cdot\text{m}$, based on an assumed 10% allowance and not a validated required torque. The motor-shaft requirement is the calculated $0.281\text{ N}\cdot\text{m}$ at 90% belt efficiency, not evidence that the motor can deliver it. Resistive torque from bearings, belt, and cables must be measured on the assembled joint.
 
 For preliminary CAD layout, the starting transmission specification uses:
 * **Belt profile:** HTD 3M (3 mm tooth pitch, curvilinear tooth profile—preferred over generic trapezoidal belts for compact, low-speed positioning).
 * **Belt width:** 9 mm (compromise between 6 mm and 15 mm widths to balance load capacity and axial space).
 * **Belt pitch length & center distance:** For an open belt drive, approximate pitch length is:
   $$L = 2C + \frac{\pi}{2}(D + d) + \frac{(D - d)^2}{4C}$$
-  At $C=83\text{ mm}$, this gives $L\approx403.5\text{ mm}$ (about 403 mm). A 300 mm belt is not compatible with this center distance. The requested 405 mm belt is a candidate close to this estimate; verify the supplied listing's selected variation and set the final center distance with the adjustable motor mount.
+  At $C=83\text{ mm}$, this gives $L\approx403.47\text{ mm}$. A 300 mm belt is not compatible with this center distance. The Gates 405-3M-09 catalog belt corresponds to about C = 83.92 mm in a two-pulley layout only; its center distance and path must be recalculated after the idler is placed.
 
 The 120T pulley (~115 mm pitch diameter) fits nominally within the $\varnothing 300\text{ mm}$ base footprint. These dimensions are preliminary CAD starting values—not a released manufacturing specification—and remain subject to manufacturer torque/tooth-loading ratings, actual belt catalog availability, tension adjustment, and CAD packaging verification.
 
@@ -149,7 +149,7 @@ The preliminary design will provide:
 * Positive mechanical hard stops on the stationary base and rotating platform at the nominal travel endpoints.
 * Clearance between moving cables and the belt transmission.
 
-The Hall sensor is the home reference; the MT6701 measures output angle. The controller must rehome after power loss and correctly unwrap the encoder's 0°/360° transition. Since the total travel is less than 360°, the allowed position range has no repeated single-turn angle. The Hall sensor does not replace hard stops, E-stop, watchdog, or cable protection.
+The Hall sensor is the home reference; the MT6701 measures output angle. The MT6701 is an absolute single-turn encoder and does not track multi-turn position. It retains an absolute angle reading across power loss, but the controller still performs a startup Hall-reference homing sequence to verify the mechanical reference and establish calibrated zero. Since travel is limited to 350 degrees, every permitted position has a unique encoder angle. The hard stops are a tab on the rotating platform and a post on the base at each limit, leaving a 10-degree excluded zone opposite home. The Hall sensor is not an overtravel device and does not replace the hard stops.
 
 #### 10.10 Preliminary Design Envelope Summary
 
@@ -175,7 +175,7 @@ In the status column, “preliminary” and “candidate” describe the current
 | **Belt pitch** | 3 mm | Preliminary candidate |
 | **Belt profile** | HTD 3M | Preliminary selection |
 | **Belt width** | 9 mm | Preliminary selection |
-| **Belt pitch length** | Approximately 403 mm at 83 mm center distance; 405 mm candidate | Geometric calculation; verify catalog variation and final center distance |
+| **Belt pitch length** | 405 mm catalog belt (Gates 405-3M-09, 135 teeth) | $403.47\text{ mm}$ geometric length at C = 83 mm; 83.92 mm center distance is a two-pulley catalog estimate only |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout; adjust with selected belt |
 | **Belt location** | Inside J1 housing | Preliminary layout |
 | **Encoder** | MT6701 | Preferred J1 output-encoder candidate |
@@ -198,7 +198,7 @@ The first CAD model should contain simplified component envelopes rather than de
 3. Preliminary bearing housing.
 4. NEMA 17 motor envelope.
 5. Motor (20T) and output (120T) pulley envelopes at ~83 mm center distance.
-6. HTD 3M, 9 mm timing-belt path; use approximately 403 mm as the geometric estimate and validate the 405 mm candidate/selected variation.
+6. HTD 3M, 9 mm timing-belt path using the Gates 405-3M-09 catalog belt; retain the two-pulley geometry as screening only and define the final three-pulley path.
 7. Top mounting flange ($\varnothing 70\text{ mm}$).
 8. MT6701 PCB and magnet envelopes.
 9. Stationary Hall sensor, rotating reference magnet, and non-interfering detection clearance.
@@ -208,7 +208,7 @@ The first CAD model should contain simplified component envelopes rather than de
 
 ### Step 10 Conclusion
 
-The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) candidate HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the 405 mm, 9 mm-wide belt is a candidate only, its supplied URL identifies a 420 mm variant, and the geometric belt pitch length is approximately 403 mm at an 83 mm center distance.
+The preliminary J1 packaging concept uses a centered vertical output axis and rotating platform supported by a central radial locator and peripheral rollers on a captured track, an offset stationary 17HS19-2004S NEMA 17 motor, a 20T/120T (6:1) HTD 3M belt drive, a coaxial MT6701 output encoder, and a separate stationary Hall sensor with rotating reference magnet. The envelope targets are $\varnothing 300\text{ mm}$ diameter and 120 mm height. The support concept and belt system are not validated; the Gates 405-3M-09, 9 mm-wide belt has 135 teeth, and the geometric pitch length is approximately 403.47 mm at C = 83 mm before idler integration.
 
 Remaining validation items include bearing and track reactions, printed-part stresses and deflection, base stability, belt/tooth capacity and availability, motor torque at 60 RPM under the actual driver/supply conditions, hard-stop strength and stopping margin, cable safety through 350 degrees, Hall/encoder integration, and CAD/physical validation. The available NEMA 17 curve begins at 90 RPM and therefore does not verify torque at the 60 RPM required for 10 RPM J1 output.
 
@@ -266,14 +266,14 @@ The printed boss and housing need sufficient wall thickness and reinforcement to
 
 #### 11.4. Peripheral Support Rollers
 
-Use four `608-2RS` bearings as lower supports, positioned evenly around the central axis, and four `608-2RS` bearings as upper retaining rollers in the captured-track assembly.
+Use eight `608-2RS` bearings (8 x 22 x 7 mm) as peripheral support: four lower and four upper around a horizontal annular flange on the rotating platform, at 90-degree spacing. The layout captures the flange between upper and lower rollers.
 
 Preliminary layout:
-* Four lower rollers spaced $90^\circ$ apart, with the upper rollers positioned to capture the track and share uplift loads.
-* Roller centerline radius: approximately 120 mm.
-* Roller arrangement diameter: approximately 240 mm.
-* Each 608 bearing is mounted on an 8 mm axle or a validated bearing-compatible support.
-* The bearing outer race contacts a circular track underneath the rotating platform.
+* The lower and upper sets are each spaced $90^\circ$ apart.
+* Each 608 bearing is mounted on an 8 mm axle matching the inner-race bore.
+* Axles are supported on both sides rather than cantilevered.
+* The actual roller pitch radius, flange thickness, and axle-support geometry are still to be set in CAD.
+* The bearing outer races capture a horizontal annular flange on the rotating platform.
 
 The roller axes should point radially toward the center of the platform. This allows the outer races to roll tangentially as the platform rotates.
 
@@ -306,17 +306,17 @@ The upper retaining rollers use the other four 608-2RS bearings. Verify that the
 
 #### 11.6. Preliminary Load Considerations
 
-The earlier J1 analysis estimated an overturning moment of approximately $20.92\text{ N}\cdot\text{m}$. Applying the previous 1.5 design factor gives:
+The eight-roller layout is statically indeterminate. The governing planned checks are printed flange indentation or creep, 8 mm axle bending, housing deflection, and unequal load sharing; they are not screening checks of the steel bearing ratings. The checks will use hand calculations based on actual CAD dimensions, with FEA only if needed.
 
-$$M_{\text{design}} = 20.92(1.5) = 31.38\text{ N}\cdot\text{m}$$
+The existing $20.92\text{ N}\cdot\text{m}$ overturning estimate may be used only as an illustrative screening example. With $R_r=0.090\text{ m}$:
 
-For a support radius of 0.12 m, a simplified opposing-force couple is:
+$$M_{ot}/(2R_r)=20.92/(2\times0.090)\approx116\text{ N}$$
 
-$$F = \frac{M_{\text{design}}}{2r} = \frac{31.38}{2(0.12)} = 130.8\text{ N}$$
-
-This is the approximate force at each side of an opposing support couple, not the load on every bearing.
+This force is a simplified couple term, not a bearing load or a design reaction.
 
 The estimated moving-arm weight is $7.62(9.81)\approx74.7\text{ N}$; this is separate from the overturning couple. Neither value establishes actual bearing reactions. Actual individual roller loads depend on roller placement, track stiffness, platform stiffness, preload/clearance, and arm orientation. Bearing ratings, life, reactions, and load sharing have not been verified.
+
+Indicative static ratings are about 1370 N for 608-2RS, 2360 N for 6001-2RS, and 4100 N for 6807-2RS. Ratings vary by manufacturer and must be confirmed for the purchased parts. The 6001-2RS is a retained fallback, not the primary peripheral design.
 
 ---
 
@@ -331,7 +331,7 @@ The following components should be designed as printed parts:
 | **Central locating boss** | Short, reinforced printed cylindrical feature |
 | **Rotating platform** | Printed structural plate with ribs |
 | **Peripheral roller brackets** | Reinforced printed fork brackets |
-| **Roller axles** | Short, double-supported printed axles |
+| **Roller axles** | 8 mm axles, supported on both sides; axle material and support construction remain to be established |
 | **Circular support track** | Printed track, with wear and stiffness evaluated |
 | **Upper retaining structure** | Printed brackets and retaining rollers |
 | **Arm mounting interface** | Reinforced printed mounting flange |
@@ -367,7 +367,7 @@ Before finalizing the CAD model, verify:
 | **Central bearing** | $1 \times \text{6807-2RS}$ |
 | **Peripheral rollers** | $8 \times \text{608-2RS}$ |
 | **Central support** | Printed locating boss and housing |
-| **Roller axles** | Printed, double-supported |
+| **Roller axles** | 8 mm axles, supported on both sides |
 | **Rotating platform** | Reinforced printed structure |
 | **Support track** | Printed circular track |
 | **Lift prevention** | Captured track with upper retaining rollers |
@@ -401,7 +401,7 @@ The current J1 concept uses a synchronous toothed-belt drive with a NEMA 17 moto
 | **Required output torque** | $1.52\text{ N}\cdot\text{m}$ | Preliminary design value |
 | **Required motor torque** | $0.281\text{ N}\cdot\text{m}$ | Calculated at 90% efficiency |
 | **Pulley material** | 3D-printed engineering plastic | Candidate; strength unverified |
-| **Belt pitch length** | Approximately 403 mm; 405 mm candidate | Geometric estimate; verify catalog variation and center distance |
+| **Belt pitch length** | 405 mm catalog belt (Gates 405-3M-09, 135 teeth) | Geometric two-pulley pitch length is about 403.47 mm at C = 83 mm |
 | **Pulley center distance** | Approximately 83 mm | Preliminary layout |
 | **Belt location** | Inside J1 housing | Preliminary layout |
 | **Tensioning** | Adjustable motor mount | Proposed |
@@ -446,11 +446,11 @@ Using:
 * $D_1 = 19.10\text{ mm}$
 * $D_2 = 114.59\text{ mm}$
 
-$$L \approx 403.5\text{ mm}$$
+$$L \approx 403.47\text{ mm}$$
 
-The calculated geometric pitch length is approximately 403 mm. The prior 300 mm belt estimate is incorrect for this pulley arrangement and center distance. A 405 mm, 135-tooth belt is now the requested candidate, but the supplied product URL identifies a 420 mm, 140-tooth variant; confirm the selected size and set the adjustable center distance/tension range to match it.
+The two-pulley geometric pitch length is approximately 403.47 mm at C = 83.00 mm. The 405 mm catalog belt (Gates 405-3M-09, 135 teeth) corresponds to about C = 83.92 mm in a two-pulley layout only. This center distance is not automatically correct once an idler is included.
 
-At 60 RPM motor speed, the 20T pulley gives a nominal belt linear speed of approximately $60\text{ mm/s}$ using the 3 mm pitch. At 83 mm center distance, the small-pulley wrap angle is approximately $110^\circ$, or about 6.1 teeth geometrically in contact; this is not an effective-tooth or torque-capacity rating. For $1.52\text{ N}\cdot\text{m}$ at the 120T pulley pitch radius, the ideal net belt-tension difference is approximately $26.5\text{ N}$. Pretension adds radial load, and actual tight/slack-side tensions require the selected belt manufacturer's data and a defined tensioning method.
+At 60 RPM motor speed, the 20T pulley gives a nominal belt linear speed of approximately $60\text{ mm/s}$ using the 3 mm pitch. At C = 83 mm in a no-idler layout, the small-pulley wrap angle is approximately $110^\circ$, or about 6.10 teeth geometrically in contact; this value is marginal and is not an effective-tooth or torque-capacity rating. Adding the planned idler may not fix wrap and must not be assumed to do so. The final three-pulley path, wrap angle, idler contact side, and tooth load remain open. For $1.52\text{ N}\cdot\text{m}$ at the 120T pulley pitch radius, the ideal net belt-tension difference is approximately $26.5\text{ N}$. Pretension adds radial load, and actual tight/slack-side tensions require the selected belt manufacturer's tables.
 
 ---
 
@@ -508,6 +508,8 @@ Before finalizing the transmission, verify:
 
 The J1 drive motor will be a NEMA 17 stepper motor, with the STEPPERONLINE `17HS19-2004S` retained as the preliminary candidate.
 
+The vendor-published torque curve is for the `17HS19-2004S1`, described by the vendor as an updated version with a 1 m cable and connector. An open item is to verify that the winding and torque characteristics of the 17HS19-2004S and 17HS19-2004S1 are equivalent before applying the S1 curve. The curve begins at 90 RPM and does not cover 60 RPM. The NEMA 17 plus TMC2209 pairing remains a candidate until a loaded bench test confirms it.
+
 The proposed mounting arrangement is:
 * Motor mounted vertically inside the stationary J1 housing.
 * Motor shaft pointing downward.
@@ -542,6 +544,8 @@ The motor mount will use slotted mounting holes or an equivalent linear adjustme
 The adjustment should allow the motor to move slightly toward or away from the output pulley. This provides two functions:
 1. Allows the timing belt to be installed without forcing it over the pulley teeth.
 2. Allows belt tension to be adjusted after installation.
+
+The motor slot provides coarse adjustment for belt installation and baseline tension. A separate idler pulley in a pocket in the housing is planned for fine tension adjustment. The idler diameter, center coordinates, smooth-back or toothed-side contact, locking method, resulting three-pulley belt path, wrap angle, and slot range are not yet defined.
 
 Once the desired tension is established, the motor bracket must be securely clamped to the stationary base using mechanical fasteners. The adjustment slots should be oriented along the line connecting the motor and output pulley centers.
 
@@ -659,7 +663,7 @@ The following conditions must be maintained:
 4. The magnet must not contact the PCB or sensor components.
 5. The mounting arrangement must prevent the sensor from moving relative to the stationary housing.
 
-The final magnet dimensions and air gap will be selected after identifying the exact MT6701 board and magnet being purchased.
+The MT6701 is an absolute 14-bit, single-turn encoder with no multi-turn tracking. The nominal magnet-to-chip gap is 1 mm. Concentricity and gap tolerance must be controlled; the final magnet dimensions and board mounting details remain open.
 
 ---
 
@@ -667,9 +671,13 @@ The final magnet dimensions and air gap will be selected after identifying the e
 
 Use a non-contact Hall sensor fixed to the stationary J1 housing and a separate reference magnet attached to the rotating J1 platform. The magnet/sensor pair must remain mechanically clear throughout rotation. The Hall sensor is the primary homing reference; the coaxial MT6701 remains the separate output-position sensor.
 
-The homing controller must use a bounded, configurable search speed and travel/time limit, stable input filtering, controlled stopping, and explicit success/failure reporting. Use a two-pass sequence: detect the Hall reference, stop, back away until the sensor releases and clearance is reached, then approach slowly and capture the MT6701 angle after the stop is confirmed. Fail rather than report success when the event is missed, the input remains active through back-off, the encoder is invalid, or E-stop/watchdog interruption occurs. Sensor edge polarity must be configurable until the actual module behavior is verified. Rehome after power loss.
+Initially use a 5 mm diameter x 3 mm thick neodymium magnet, one pole facing the sensor, with a nominal 3 mm air gap and an adjustable sensor mount. The reference is detected by the first LOW transition during a slow final approach in a fixed direction. The switching position depends on magnet geometry, orientation, and field strength; the sensor is not assumed most accurate when centered over the magnet path, and the switching point must be measured. The reference is seen only once in the 350-degree range and must sit far enough from both hard stops to be approached from either side.
 
-Mechanical hard stops shall constrain total travel to 350 degrees, nominally −175 to +175 degrees from calibrated home. Since this range is less than one revolution, each permitted position maps to a unique MT6701 single-turn angle relative to the calibrated home offset. The controller must unwrap the 0°/360° transition between samples and stop normal motion at software limits set inboard of the hard stops. The Hall sensor is not a hard stop, software limit, E-stop, or cable-winding protection.
+On startup, the controller is UNHOMED and motion is disabled. It checks that the MT6701 reading is valid. With a valid reading, it uses the calibrated encoder position to choose a direction toward the Hall reference without approaching a hard stop, then performs a slow two-pass sequence: approach, back off until release and reposition for the fixed final-approach direction, and re-approach slowly. It latches the MT6701 reading as calibrated home and enables normal motion with software limits inboard of the stops.
+
+If the encoder reading is invalid, motion remains disabled and a controlled recovery is required: clear the fault, reposition the joint by hand with the motor unpowered, and repeat startup. No automatic search is permitted without a valid encoder reading. Software limits do not protect the joint when the encoder is unavailable; the hard stops are the only protection, so no powered motion is allowed in that state.
+
+Mechanical hard stops shall constrain total travel to 350 degrees, nominally −175 to +175 degrees from calibrated home, with a tab on the rotating platform contacting a post on the stationary base at each limit. The 10-degree excluded zone opposite home remains outside the permitted range. Since this range is less than one revolution, each permitted position maps to a unique MT6701 single-turn angle relative to the calibrated home offset. The controller sets software limits inboard of the hard stops. The Hall sensor is not a hard stop, software limit, E-stop, or cable-winding protection. Tab and post strength remain to be verified.
 
 ---
 
@@ -685,7 +693,7 @@ The preliminary encoder specifications include:
 
 The selected breakout board must be checked for its actual interface, supply voltage, output configuration, and pinout before designing the PCB mounting and wiring. The encoder's nominal resolution should not be confused with absolute measurement accuracy. Actual accuracy depends on magnet alignment, air gap, magnetic field quality, and sensor calibration.
 
-The Hall module candidate (HiLetgo 3144E/A3144 module listing) is labeled 5 V, but its output stage, pull-up arrangement, polarity, and pinout have not been verified. Do not connect its output directly to an ESP32 or other 3.3 V GPIO until the actual module circuit and electrical levels are checked. Select and document a 3.3 V-safe interface (or appropriate level conditioning) before wiring; no J1 GPIO pin assignment is established. Verify the module on the bench, including its active state and behavior with the target magnet. The ROS2 homing component is currently hardware-independent and is not connected to a GPIO, motor driver, or MT6701 interface.
+The bare A3144 is rated for 4.5 to 24 V supply and has an open-collector output. It cannot run from the Teensy's 3.3 V rail. The planned interface is to power it from 5 V and pull its output up to 3.3 V so the GPIO sees only 3.3 V. If a breakout module is used, any on-board pull-up must also be to 3.3 V, not 5 V. The module output stage, pull-up arrangement, polarity, pinout, and active state must be verified on the bench with the target magnet. No J1 GPIO pin assignment is established. The ROS2 homing component is currently hardware-independent and is not connected to a GPIO, motor driver, or MT6701 interface.
 
 ---
 
@@ -734,7 +742,7 @@ Before finalizing the encoder mounting system, verify:
 * The magnet holder cannot loosen during repeated rotation.
 * The sensor bracket maintains alignment under vibration.
 * The encoder wiring does not interfere with the rotating assembly.
-* The sensor produces a consistent angle measurement throughout the 350-degree range, including the 0°/360° transition.
+* The sensor produces a consistent absolute single-turn angle measurement throughout the 350-degree range.
 * The Hall sensor reliably detects the reference magnet through the complete speed/air-gap tolerance range and gives repeatable home readings with the selected approach direction.
 * Hard stops restrict travel to the nominal −175° and +175° endpoints and withstand the credible overtravel loads without loosening or damaging the assembly.
 * Software limits stop motion inboard of hard-stop contact by the validated stopping-distance and tolerance margin.
@@ -742,7 +750,7 @@ Before finalizing the encoder mounting system, verify:
 * Electrical levels and active polarity are verified before connection to the controller.
 * Filtering rejects brief noise without missing valid transitions at homing speed.
 * Homing fails safely on missed/stuck-active sensor, timeout, invalid encoder, or E-stop/watchdog interruption.
-* The homing sequence remains bounded and succeeds only after a confirmed stop and encoder-reference capture.
+* The homing sequence succeeds only after a confirmed stop and encoder-reference capture.
 
 > **Important Travel-Control Distinction:** The Hall sensor establishes a reference only. Software travel limits are enabled only after a valid reference and are set inboard of independent mechanical hard stops. Both remain distinct from the E-stop/watchdog. Validate the cable loop throughout the full travel range; neither the Hall sensor nor software limits physically prevent overtravel or cable damage.
 

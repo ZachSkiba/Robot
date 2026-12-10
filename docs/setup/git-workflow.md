@@ -90,10 +90,12 @@ git fetch --prune
 
 ```bash
 cd /workspace/Robot
+
 git switch main
 git pull origin main
 git merge dev
 git push origin main
+git swith dev
 ```
 
 ---

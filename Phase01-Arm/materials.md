@@ -28,8 +28,9 @@
 - [ ] Spur gears  
 
 #### Safety & Referencing
-- [ ] J1 Hall-effect sensor module and separate rotating reference magnet
-- [ ] Verified 3.3 V-safe Hall input interface; module output stage/pull-up/polarity must be checked before wiring
+- [ ] J1 A3144 Hall-effect sensor and separate 5 mm diameter x 3 mm thick neodymium rotating reference magnet
+- [ ] Adjustable Hall sensor mount; nominal 3 mm magnet-to-sensor gap and measured switching point
+- [ ] Verified 3.3 V-safe Hall input interface: 5 V sensor supply with pull-up to 3.3 V; breakout module pull-up must not go to 5 V
 - [ ] Separate limit/reference hardware for other joints only if their designs require it
 
 #### Tools
